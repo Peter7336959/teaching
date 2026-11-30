@@ -51,9 +51,12 @@ website:
           - text: 甲業安全RA
             href: 甲業＿風險評估詳實版.qmd
             target: _blank            
-          - text: 營甲_施工安全RA
-            href: 營甲＿施工風險評估.qmd
-            target: _blank    
+#          - text: 營甲_施工安全RA
+#            href: 營甲＿施工風險評估.qmd
+#            target: _blank    
+          - text: 營甲_施工安全RA(補充教材)
+            href: DS_營造業風險評估課程補充all.html
+            target: _blank                
           - text: RA研究導讀
             href: RA研究導讀.qmd
             target: _blank                   

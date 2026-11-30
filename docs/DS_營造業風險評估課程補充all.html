@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>營造業風險管理教學分享｜ISO 31000 × OHS BoK × 高氣溫 × 職場霸凌 × 法規速查</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+            background: #f5f7fa;
+            color: #1e2b3a;
+            line-height: 1.6;
+        }
+
+        /* ===== 頂部導覽 ===== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #0b2c4a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 0 20px;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-brand {
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 14px 16px 14px 0;
+            white-space: nowrap;
+            border-right: 1px solid rgba(255,255,255,0.2);
+            margin-right: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.75);
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 16px 18px;
+            cursor: pointer;
+            font-family: inherit;
+            border-bottom: 4px solid transparent;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover { color: white; background: rgba(255,255,255,0.06); }
+        .nav-btn.active { color: #ffb74d; border-bottom-color: #ffb74d; font-weight: 700; }
+
+        /* ===== 頁面容器 ===== */
+        .page { display: none; padding: 30px 20px 40px; }
+        .page.active { display: block; }
+
+        .container { max-width: 1300px; margin: 0 auto; }
+
+        /* ===== 共用元件 ===== */
+        .header {
+            background: linear-gradient(135deg, #0b2c4a, #1a4a6e);
+            color: white;
+            padding: 28px 35px;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 20px rgba(0, 20, 40, 0.15);
+            border-left: 10px solid #ffb74d;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 span {
+            background: #ffb74d;
+            color: #0b2c4a;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+
+        .header p { font-size: 1.08rem; opacity: 0.92; max-width: 90%; }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            padding: 26px 30px;
+            margin-bottom: 30px;
+            border: 1px solid #e9edf2;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2c4a;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #ffb74d;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a4a6e;
+            margin: 22px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card h3 i {
+            font-style: normal;
+            background: #1a4a6e;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .summary-box {
+            background: #eef3f9;
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin: 16px 0;
+            border-left: 6px solid #1a4a6e;
+            font-size: 1rem;
+        }
+
+        .summary-box strong { color: #0b2c4a; }
+
+        .scenario {
+            background: #f9fcff;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            border-left: 6px solid #ffb74d;
+        }
+
+        .scenario .label {
+            display: inline-block;
+            background: #ffb74d;
+            color: #0b2c4a;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 14px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+        }
+
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ff5252;
+            color: white;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 1rem;
+            margin: 8px 0;
+        }
+
+        .risk-badge.after { background: #2e7d32; }
+        .risk-badge .num { font-size: 1.4rem; font-weight: 800; }
+
+        .control-list { list-style: none; margin: 14px 0 0; }
+
+        .control-list li {
+            background: white;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-left: 5px solid #1a4a6e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .control-list li .tag {
+            display: inline-block;
+            background: #e1ecf5;
+            color: #0b2c4a;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-right: 8px;
+            margin-bottom: 4px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 18px;
+            border: 1px solid #dfe6ed;
+            margin: 18px 0 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            min-width: 700px;
+        }
+
+        th {
+            background: #1e3e5c;
+            color: white;
+            font-weight: 600;
+            padding: 13px 12px;
+            text-align: left;
+            border-right: 1px solid #2d5375;
+        }
+
+        th:last-child { border-right: none; }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e9edf2;
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fafcfe; }
+
+        .alert {
+            background: #fff3e0;
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-left: 6px solid #ffb74d;
+            font-size: 1rem;
+        }
+
+        .alert strong { color: #a15800; }
+
+        .tip {
+            background: #e6f2fa;
+            border-radius: 24px;
+            padding: 22px 30px;
+            margin-top: 20px;
+            border-left: 10px solid #ffb74d;
+        }
+
+        .tip h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b2c4a;
+            margin-bottom: 10px;
+        }
+
+        .tip ul { padding-left: 24px; list-style: none; }
+
+        .tip li {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            position: relative;
+            padding-left: 26px;
+        }
+
+        .tip li::before {
+            content: "▹";
+            color: #ffb74d;
+            font-weight: 700;
+            font-size: 1.3rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b7a8a;
+            margin-top: 18px;
+            padding: 10px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* ===== 法規速查專用 ===== */
+        .filter-bar {
+            background: white;
+            border-radius: 18px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+        }
+
+        .filter-bar span { font-weight: 600; color: #0b2c4a; margin-right: 8px; }
+
+        .filter-btn {
+            background: #eef3f9;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1e3e5c;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover { background: #dce7f2; }
+        .filter-btn.active { background: #1a4a6e; color: white; }
+
+        .law-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+            margin-bottom: 18px;
+            border: 1px solid #e9edf2;
+            overflow: hidden;
+        }
+
+        .law-card-header {
+            padding: 18px 24px;
+            background: #f9fcff;
+            border-bottom: 1px solid #e9edf2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .law-card-header .num {
+            background: #1a4a6e;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .law-card-header .law-name { font-size: 1.15rem; font-weight: 700; color: #0b2c4a; }
+
+        .law-card-header .law-date {
+            background: #eef3f9;
+            color: #3a5a7a;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .law-card-header .type-badge {
+            font-size: 0.75rem;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .type-law { background: #e3f2fd; color: #0d47a1; }
+        .type-rule { background: #fff3e0; color: #a15800; }
+        .type-guide { background: #e8f5e9; color: #1e5e2e; }
+
+        .law-card-body { display: block; }
+        .law-card-body.collapsed { display: none; }
+
+        .article-item {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0f3f7;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .article-item:last-child { border-bottom: none; }
+
+        .article-item .art-no {
+            font-weight: 700;
+            color: #1a4a6e;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            min-width: 110px;
+            padding-top: 2px;
+        }
+
+        .article-item .art-content-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .article-item .content { font-size: 0.95rem; color: #2c3e50; }
+        .article-item .content strong { color: #0b2c4a; }
+        .article-item .source { font-size: 0.78rem; color: #7a8b9c; margin-top: 6px; }
+
+        .highlight-red {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .note-box {
+            background: #fff8e7;
+            border-left: 5px solid #ffb74d;
+            padding: 14px 20px;
+            margin: 16px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #5a4a2a;
+        }
+
+        /* 數字矩陣樣式 */
+        .hier-badge {
+            display: inline-block;
+            background: #e1ecf5;
+            color: #0b2c4a;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-right: 6px;
+        }
+
+        .control-item {
+            background: #f9fcff;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-left: 4px solid #1a4a6e;
+        }
+
+        .control-item strong { color: #0b2c4a; }
+
+        /* ===== APA 參考文獻專用樣式 ===== */
+        .apa-list {
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .apa-item {
+            padding: 14px 20px 14px 44px;
+            text-indent: -24px;
+            background: #f9fcff;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border-left: 4px solid #1a4a6e;
+            font-size: 0.98rem;
+            color: #1e2b3a;
+            line-height: 1.75;
+            word-break: break-word;
+            transition: background 0.15s;
+        }
+
+        .apa-item:hover {
+            background: #eef4fa;
+        }
+
+        .apa-item a {
+            color: #1a4a6e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .apa-item a:hover {
+            color: #0b2c4a;
+        }
+
+        .apa-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .copy-apa-btn {
+            background: #1a4a6e;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s;
+        }
+
+        .copy-apa-btn:hover {
+            background: #0b2c4a;
+        }
+
+        .copy-apa-btn.copied {
+            background: #2e7d32;
+        }
+
+        @media (max-width: 800px) {
+            .two-col { grid-template-columns: 1fr; gap: 12px; }
+            .header p { max-width: 100%; }
+            .nav-btn { padding: 12px 12px; font-size: 0.85rem; }
+            .nav-brand { padding: 12px 10px 12px 0; font-size: 0.95rem; }
+            
+            .article-item {
+                flex-direction: column;
+                gap: 4px;
+                padding: 16px 20px;
+            }
+            .article-item .art-no {
+                min-width: auto;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== 頂部導覽 ===== -->
+<nav class="top-nav">
+    <div class="nav-inner">
+        <div class="nav-brand">🏗️ 營造業風險管理教學</div>
+        <button class="nav-btn active" data-page="page-iso">🌐 國際標準 ISO 31000</button>
+        <button class="nav-btn" data-page="page-bok">📚 研究機構 OHS BoK</button>
+        <button class="nav-btn" data-page="page-heat">🌡️ 高氣溫 × 職場霸凌</button>
+        <button class="nav-btn" data-page="page-law">📋 風險評估法規速查</button>
+        <button class="nav-btn" data-page="page-ref">📖 參考資料</button>
+    </div>
+</nav>
+
+<!-- ================= 頁面一：國際標準 ISO 31000 ================= -->
+<div id="page-iso" class="page active">
+<div class="container">
+
+    <div class="header">
+        <h1>🛡️ 營造業風險管理速覽 <span>ISO 31000 / Z690.2</span></h1>
+        <p>給安全衛生主管的實戰重點 · 架構 + 流程 · 以工地現場為例</p>
+    </div>
+
+    <div class="card" style="padding: 16px 28px; background: #eef3f9;">
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <div style="font-size: 2rem;">⚖️</div>
+            <div style="font-weight: 500; font-size: 1.05rem;">
+                <span class="badge" style="background:#ffb74d; color:#0b2c4a; font-weight:600; padding:2px 12px; border-radius:30px; font-size:0.9rem;">危害 Hazard</span> 是客觀的傷害來源（如未設護欄的開口）
+                &nbsp;|&nbsp;
+                <span class="badge" style="background:#1a4a6e; color:white; font-weight:600; padding:2px 12px; border-radius:30px; font-size:0.9rem;">風險 Risk</span> 是不確定性對目標的影響（如墜落可能性 × 後果）
+            </div>
+        </div>
+    </div>
+
+    <!-- 架構 -->
+    <div class="card">
+        <h2>🧱 一、風險管理架構 (Framework)</h2>
+        <p style="margin-bottom: 6px; font-size: 1.05rem; color: #2c3e50;">高層帶頭、制度設計、實際執行、監督修正 —— 讓風險管理變成日常。</p>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:22%;">架構核心環節</th>
+                        <th style="width:28%;">營造企業落實重點</th>
+                        <th style="width:50%;">工地實例（參考）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>授權與承諾</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Mandate & commitment</span></td>
+                        <td>老闆公開宣示安全承諾，給足預算與資源。</td>
+                        <td>總經理簽署「零重大職安事故」政策，專款編列合約造價 <span style="background:#fff4e5; font-weight:600; color:#a15800; border-radius:6px; padding:2px 8px;">3%</span> 作為風險管理預算。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>架構設計</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Design of framework</span></td>
+                        <td>依公司規模、法規、分包結構設計制度與權責。</td>
+                        <td>建立「工務所-分包商」雙層溝通機制，明定所長為案件風險擁有者 (Risk Owner)。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>實施架構</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Implementing</span></td>
+                        <td>把風險管理嵌入每日進度、採購、會議中。</td>
+                        <td>分包商進場前須提交「施工安全風險評估報告」，否則不發施工許可證。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>監督與審查</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Monitoring & review</span></td>
+                        <td>定期稽核、檢視控制措施有效性。</td>
+                        <td>總公司安衛部每季工地巡檢，統計各工區「虛驚事件」改善率。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>持續改進</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Continual improvement</span></td>
+                        <td>從事故與稽核結果修訂SOP與政策。</td>
+                        <td>針對吊掛盲區問題，全面更新手冊，強制引進電子盲區警示系統。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 流程 -->
+    <div class="card">
+        <h2>🔄 二、風險管理流程 (Process)</h2>
+        <p style="margin-bottom: 6px; font-size: 1.05rem; color: #2c3e50;">從溝通、情境設定、評估、處置到監督，不斷循環。</p>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:22%;">流程步驟</th>
+                        <th style="width:30%;">營造作業執行內涵</th>
+                        <th style="width:48%;">實例：深基坑開挖工程</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>溝通與諮詢</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Communication</span></td>
+                        <td>貫穿全程，與業主、居民、班組雙向溝通。</td>
+                        <td>開工前鄰房說明會；每日工具箱會議宣導當日地下水位與支撐重點。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>確立情境</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Establishing context</span></td>
+                        <td>界定地質、管線、工期、風險準則。</td>
+                        <td>依鑽探報告，設定擋土壁變形容許上限（沉陷量＜20mm）及停工警戒值。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>風險評估</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Risk assessment</span></td>
+                        <td>包含識別、分析、評價。</td>
+                        <td>分析湧水、流砂、支撐變形之機率與後果，判斷是否超標。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>風險處置</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Risk treatment</span></td>
+                        <td>消除、降低機率、減輕後果或轉移。</td>
+                        <td>加設抽水觀測井（降機率）、預備高壓灌漿機（減後果）、投保營造綜合險（轉移）。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>監督與審查</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Monitoring & review</span></td>
+                        <td>持續監測環境與控制措施有效性。</td>
+                        <td>24小時連續讀取水壓計與傾斜計；豪雨地震後立即複檢開挖面。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="text-align:right; font-size:0.85rem; color:#6b7a8a;">↻ 流程是循環的，不是做完就結束。</div>
+    </div>
+
+    <!-- 評估技術 -->
+    <div class="card">
+        <h2>🛠️ 三、風險評估技術 (依 Z690.3 / ISO 31010)</h2>
+        <p style="margin-bottom: 8px; font-size: 1.05rem; color: #2c3e50;">識別 → 分析 → 評價，選擇工具時考慮不確定性、複雜度與資源。</p>
+
+        <h3><i>1</i> 風險識別</h3>
+        <div class="two-col">
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">📋 檢查表法 Checklists</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">低資源 · 低複雜度</span></p>
+                <p>快速檢視法規與常見失誤，防止遺漏。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：吊裝前工務員依「吊車進場安全檢查表」逐項確認吊鉤防滑舌片、外伸支腿墊木等。</span></p>
+            </div>
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">💬 What-If 結構化「假設分析」</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">中等資源 · 團隊研討</span></p>
+                <p>以「如果…會怎樣？」推演非常規工況。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：團隊討論「如果吊掛一半遇強風？」「如果夜間照明故障？」找出突發危害。</span></p>
+            </div>
+        </div>
+
+        <h3><i>2</i> 風險分析</h3>
+        <div class="two-col">
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">🔧 FMEA 失效模式與效應分析</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">中等資源 · 系統化分解</span></p>
+                <p>拆解工序，分析失效模式、成因、後果，計算RPN。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：吊掛作業拆成「掛索、起升、回轉、就位」，分析「鋼索未雙套結」的後果與發生率。</span></p>
+            </div>
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">🎀 領結圖分析 Bow Tie</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">中-高資源 · 因果屏障視覺化</span></p>
+                <p>左側原因 + 預防屏障；右側後果 + 減緩屏障。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：核心事件「吊裝構件脫落」；左側：超載、鋼索疲勞（預防：過載限制器、每日量測）；右側：人員傷亡（減緩：下方淨空、救護待命）。</span></p>
+            </div>
+        </div>
+
+        <h3><i>3</i> 風險評價</h3>
+        <div class="two-col">
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">📊 後果/機率風險矩陣</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">快速定級 · 決策溝通</span></p>
+                <p>後果1~5級 × 機率A~E級，決定處置優先權。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：「鋼箱梁翻落阻斷高鐵」後果5級、機率極罕見 → 判定「不可接受風險」，須總公司技師審查。</span></p>
+            </div>
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">⚖️ ALARP 原則</div>
+                <p style="font-size: 0.98rem; margin-bottom: 10px;"><span style="background:#e1ecf5; padding:2px 10px; border-radius:20px;">法規與經濟平衡</span></p>
+                <p>不可容忍區 / ALARP區 / 廣泛可接受區。<br><span style="font-size:0.95rem; color:#2e4b6b;">例：全面加裝百萬鋼構防護網成本過高，改採簡易防護網 + 警戒監視，將殘餘風險降至合理可行最低 (ALARP)。</span></p>
+            </div>
+        </div>
+
+        <!-- 5×5 顏色矩陣 -->
+        <h3 style="margin-top: 32px;"><i>📐</i> 範例：5×5 後果/機率風險矩陣</h3>
+        <p style="margin-bottom: 14px; font-size: 1.02rem; color: #2c3e50;">以下以「橋梁鋼箱梁吊裝工程」為例，將後果嚴重度（1~5 級）與發生機率（A~E 級）交叉對照，判定風險等級與處置優先權。</p>
+
+        <div class="table-responsive">
+            <table style="min-width: 780px; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="width:14%; background:#0b2c4a;">後果嚴重度 ↓<br><span style="font-weight:400; font-size:0.8rem;">機率等級 →</span></th>
+                        <th style="background:#0b2c4a;">A<br><span style="font-weight:400; font-size:0.8rem;">極罕見</span></th>
+                        <th style="background:#0b2c4a;">B<br><span style="font-weight:400; font-size:0.8rem;">罕見</span></th>
+                        <th style="background:#0b2c4a;">C<br><span style="font-weight:400; font-size:0.8rem;">可能</span></th>
+                        <th style="background:#0b2c4a;">D<br><span style="font-weight:400; font-size:0.8rem;">很可能</span></th>
+                        <th style="background:#0b2c4a;">E<br><span style="font-weight:400; font-size:0.8rem;">幾乎確定</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">5 · 災難性</td>
+                        <td style="background:#ffe0b2; font-weight:600; color:#7a4a00;">中高</td>
+                        <td style="background:#ffb74d; font-weight:600; color:#4a2800;">高</td>
+                        <td style="background:#ff8a65; font-weight:700; color:#6b1a00;">極高</td>
+                        <td style="background:#ff5252; font-weight:700; color:white;">極高</td>
+                        <td style="background:#ff5252; font-weight:700; color:white;">極高</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">4 · 重大</td>
+                        <td style="background:#fff3e0; font-weight:600; color:#7a4a00;">中</td>
+                        <td style="background:#ffe0b2; font-weight:600; color:#7a4a00;">中高</td>
+                        <td style="background:#ffb74d; font-weight:600; color:#4a2800;">高</td>
+                        <td style="background:#ff8a65; font-weight:700; color:#6b1a00;">極高</td>
+                        <td style="background:#ff5252; font-weight:700; color:white;">極高</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">3 · 中度</td>
+                        <td style="background:#e8f5e9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#fff3e0; font-weight:600; color:#7a4a00;">中</td>
+                        <td style="background:#ffe0b2; font-weight:600; color:#7a4a00;">中高</td>
+                        <td style="background:#ffb74d; font-weight:600; color:#4a2800;">高</td>
+                        <td style="background:#ff8a65; font-weight:700; color:#6b1a00;">極高</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">2 · 輕微</td>
+                        <td style="background:#c8e6c9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#e8f5e9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#fff3e0; font-weight:600; color:#7a4a00;">中</td>
+                        <td style="background:#ffe0b2; font-weight:600; color:#7a4a00;">中高</td>
+                        <td style="background:#ffb74d; font-weight:600; color:#4a2800;">高</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">1 · 可忽略</td>
+                        <td style="background:#c8e6c9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#c8e6c9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#e8f5e9; font-weight:600; color:#1e5e2e;">低</td>
+                        <td style="background:#fff3e0; font-weight:600; color:#7a4a00;">中</td>
+                        <td style="background:#ffe0b2; font-weight:600; color:#7a4a00;">中高</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; font-size: 0.95rem;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:22px; height:22px; background:#c8e6c9; border-radius:6px; border:1px solid #a5c9a8;"></span><span><strong>低風險</strong>：可接受，日常監督即可</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:22px; height:22px; background:#fff3e0; border-radius:6px; border:1px solid #e6c9a0;"></span><span><strong>中風險</strong>：需採控制措施，列入巡檢重點</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:22px; height:22px; background:#ffb74d; border-radius:6px;"></span><span><strong>高風險</strong>：應立即改善，提報主管審查</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:22px; height:22px; background:#ff5252; border-radius:6px;"></span><span><strong>極高風險</strong>：不可接受，停工改善後方可作業</span></div>
+        </div>
+
+        <div class="alert" style="margin-top: 22px;">
+            <strong>📌 矩陣應用實例：</strong><br>
+            以「鋼箱梁翻落阻斷高鐵運行」為例 —— 後果嚴重度評為 <strong>第5級（災難性）</strong>，發生機率評為 <strong>A級（極罕見 Remote）</strong>，對照矩陣落在「<strong style="color:#a15800;">中高風險</strong>」區塊。雖機率極低，但因後果極嚴重，仍須提報總公司技師審查核可後方得施工，並採行下方淨空、緊急救護待命等減緩屏障。
+        </div>
+
+        <!-- 數字相乘矩陣 -->
+        <h3 style="margin-top: 34px;"><i>✖️</i> 範例：數字相乘版風險矩陣（後果 × 機率）</h3>
+        <p style="margin-bottom: 14px; font-size: 1.02rem; color: #2c3e50;">將後果嚴重度（1~5）與發生機率（1~5）直接相乘，得到 <strong>風險分數（1~25）</strong>，再依分數區間判定風險等級。此方法簡單、量化，適合工地現場快速溝通。</p>
+
+        <div class="table-responsive">
+            <table style="min-width: 780px; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="width:14%; background:#0b2c4a;">後果 ↓ &nbsp; 機率 →</th>
+                        <th style="background:#0b2c4a;">1<br><span style="font-weight:400; font-size:0.8rem;">極罕見</span></th>
+                        <th style="background:#0b2c4a;">2<br><span style="font-weight:400; font-size:0.8rem;">罕見</span></th>
+                        <th style="background:#0b2c4a;">3<br><span style="font-weight:400; font-size:0.8rem;">可能</span></th>
+                        <th style="background:#0b2c4a;">4<br><span style="font-weight:400; font-size:0.8rem;">很可能</span></th>
+                        <th style="background:#0b2c4a;">5<br><span style="font-weight:400; font-size:0.8rem;">幾乎確定</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">5 · 災難性</td>
+                        <td style="background:#fff3e0; font-weight:700; color:#7a4a00;">5</td>
+                        <td style="background:#ffe0b2; font-weight:700; color:#7a4a00;">10</td>
+                        <td style="background:#ffb74d; font-weight:700; color:#4a2800;">15</td>
+                        <td style="background:#ff8a65; font-weight:700; color:#6b1a00;">20</td>
+                        <td style="background:#ff5252; font-weight:700; color:white;">25</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">4 · 重大</td>
+                        <td style="background:#e8f5e9; font-weight:700; color:#1e5e2e;">4</td>
+                        <td style="background:#fff3e0; font-weight:700; color:#7a4a00;">8</td>
+                        <td style="background:#ffe0b2; font-weight:700; color:#7a4a00;">12</td>
+                        <td style="background:#ffb74d; font-weight:700; color:#4a2800;">16</td>
+                        <td style="background:#ff8a65; font-weight:700; color:#6b1a00;">20</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">3 · 中度</td>
+                        <td style="background:#e8f5e9; font-weight:700; color:#1e5e2e;">3</td>
+                        <td style="background:#e8f5e9; font-weight:700; color:#1e5e2e;">6</td>
+                        <td style="background:#fff3e0; font-weight:700; color:#7a4a00;">9</td>
+                        <td style="background:#ffe0b2; font-weight:700; color:#7a4a00;">12</td>
+                        <td style="background:#ffb74d; font-weight:700; color:#4a2800;">15</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">2 · 輕微</td>
+                        <td style="background:#c8e6c9; font-weight:700; color:#1e5e2e;">2</td>
+                        <td style="background:#c8e6c9; font-weight:700; color:#1e5e2e;">4</td>
+                        <td style="background:#e8f5e9; font-weight:700; color:#1e5e2e;">6</td>
+                        <td style="background:#fff3e0; font-weight:700; color:#7a4a00;">8</td>
+                        <td style="background:#ffe0b2; font-weight:700; color:#7a4a00;">10</td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f2f6fa; font-weight:700; text-align:left; padding-left:16px;">1 · 可忽略</td>
+                        <td style="background:#c8e6c9; font-weight:700; color:#1e5e2e;">1</td>
+                        <td style="background:#c8e6c9; font-weight:700; color:#1e5e2e;">2</td>
+                        <td style="background:#c8e6c9; font-weight:700; color:#1e5e2e;">3</td>
+                        <td style="background:#e8f5e9; font-weight:700; color:#1e5e2e;">4</td>
+                        <td style="background:#fff3e0; font-weight:700; color:#7a4a00;">5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; font-size: 0.95rem;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#c8e6c9; border-radius:6px; border:1px solid #a5c9a8;"></span><span><strong>1~4 分（低）</strong>：可接受，日常監督</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#e8f5e9; border-radius:6px; border:1px solid #c5ddc7;"></span><span><strong>5~8 分（中）</strong>：採控制措施並列入巡檢</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#fff3e0; border-radius:6px; border:1px solid #e6c9a0;"></span><span><strong>9~12 分（中高）</strong>：限期改善，提報主管</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#ffb74d; border-radius:6px;"></span><span><strong>13~16 分（高）</strong>：立即改善，技師審查</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#ff5252; border-radius:6px;"></span><span><strong>17~25 分（極高）</strong>：不可接受，停工改善</span></div>
+        </div>
+
+        <div class="alert" style="margin-top: 22px; background:#f0f6fd;">
+            <strong>🧮 數字相乘應用實例：</strong><br>
+            以「鋼箱梁翻落阻斷高鐵運行」為例 —— 後果嚴重度 = <strong>5（災難性）</strong>，發生機率 = <strong>1（極罕見）</strong>，相乘得 <strong>風險分數 5 分</strong>，對照區間屬於「<strong style="color:#a15800;">中風險</strong>」。但因後果屬災難性，實務上仍應提報總公司技師審查，並採行下方淨空、救護待命等減緩屏障，以符合 ALARP 原則。
+        </div>
+    </div>
+
+    <div class="tip">
+        <h4>💡 給安全衛生主管的帶班提醒</h4>
+        <ul>
+            <li><strong>先建立核心概念：</strong>危害是客觀的物理源頭，風險是「不確定性 × 後果」，無法完全消除危害時，要設法降低風險。</li>
+            <li><strong>架構＋流程雙軌並行：</strong>高層承諾與制度設計（架構）支持現場的評估與處置（流程），兩者缺一不可。</li>
+            <li><strong>工具選用要有層次：</strong>日常用檢查表快速把關；重要工序用高階分析技術(FTA，FMEA或領結圖)深入分析；最後用矩陣與ALARP做決策。</li>
+            <li><strong>全員參與、持續循環：</strong>從工具箱會議到高層稽核，讓風險管理成為工地DNA。</li>
+        </ul>
+    </div>
+
+    <div class="footer-note">依據 ANSI/ASSE Z690.2-2011 (ISO 31000) 重點整理 · 適合營造業安全衛生主管快速參考</div>
+</div>
+</div>
+
+<!-- ================= 頁面二：OHS BoK ================= -->
+<div id="page-bok" class="page">
+<div class="container">
+
+    <div class="header">
+        <h1>🏗️ 營造業危害・風險・控制階層速覽 <span>OHS BoK 重點整理</span></h1>
+        <p>給安全衛生主管的實戰指引 · 危害辨識 × 風險評估 × 控制措施 · 以工地現場為例</p>
+    </div>
+
+    <div class="card" style="padding: 16px 28px; background: #eef3f9;">
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <div style="font-size: 2rem;">⚖️</div>
+            <div style="font-weight: 500; font-size: 1.05rem;">
+                <span style="background:#ffb74d; color:#0b2c4a; font-weight:600; padding:2px 12px; border-radius:30px; font-size:0.85rem;">危害 Hazard</span> 是潛在傷害的來源（能量、物質、狀態、行為）
+                &nbsp;|&nbsp;
+                <span style="background:#1a4a6e; color:white; font-weight:600; padding:2px 12px; border-radius:30px; font-size:0.85rem;">風險 Risk</span> 是不確定性對目標的影響（機率 × 後果）
+                &nbsp;|&nbsp;
+                <span style="background:#2e7d32; color:white; font-weight:600; padding:2px 12px; border-radius:30px; font-size:0.85rem;">控制 Control</span> 是改變機率或後果的措施
+            </div>
+        </div>
+    </div>
+
+    <!-- 危害分類 -->
+    <div class="card">
+        <h2>🔍 一、危害的本質與分類（BoK 15、19、21）</h2>
+        <p style="margin-bottom: 6px; font-size: 1.05rem; color: #2c3e50;">危害不只是「實體物品」，還包括工作設計不良所產生的心理社會危害。以下為營造業常見類型：</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:16%;">危害類型</th>
+                        <th style="width:30%;">核心概念</th>
+                        <th style="width:54%;">營造業簡單實例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>物理性危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Physical</span></td><td>能量損害模型：破壞性能量源（動能、位能、電能、熱能、噪音等）。</td><td>屋頂邊緣未設護欄（位能）、塔吊吊掛重物（動能）、電焊火花（熱能）、長時間噪音（聽力損傷）。</td></tr>
+                    <tr><td><strong>化學性危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Chemical</span></td><td>有害物質暴露，經由吸入、皮膚接觸或食入造成傷害。</td><td>油漆溶劑揮發（吸入）、混凝土添加劑接觸皮膚（灼傷）、焊接煙霧（金屬煙熱）。</td></tr>
+                    <tr><td><strong>生物性危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Biological</span></td><td>致病微生物、寄生蟲或過敏原。</td><td>工地積水滋生蚊蟲（登革熱）、污水處理區細菌暴露、潮濕環境黴菌。</td></tr>
+                    <tr><td><strong>人因性危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Ergonomic</span></td><td>工作設計與人體能力不匹配，造成肌肉骨骼傷害。</td><td>長時間彎腰搬運鋼筋、重複性鎖螺絲、高處作業姿勢不良。</td></tr>
+                    <tr><td><strong>心理社會危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Psychosocial</span></td><td>工作設計不良（負荷過高、控制度低、孤立）導致壓力與身心疾病。</td><td>趕工壓力過大、日夜輪班疲勞、司機長時間孤立駕駛、工地霸凌或言語暴力。</td></tr>
+                    <tr><td><strong>系統性危害</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Systemic</span></td><td>組織管理缺陷、系統漂移（Drift into failure）。</td><td>分包商層層轉包導致安全責任不清、趕工文化使安全程序被跳過。</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert" style="background:#fff8e7;">
+            <strong>⚠️ 破除迷思：</strong>「防護罩缺失」是控制失效，不是危害本身；危害是「未防護的旋轉機械」。控制失效是風險升高的原因，兩者要分清楚。
+        </div>
+    </div>
+
+    <!-- 風險本質 -->
+    <div class="card">
+        <h2>📊 二、風險的本質與評估（BoK 31）</h2>
+        <p style="margin-bottom: 6px; font-size: 1.05rem; color: #2c3e50;">風險 = 不確定性對目標的影響。核心是「理解成因與後果」，而非迷信精準數字。</p>
+
+        <div class="two-col">
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">🎯 風險的雙重維度</div>
+                <p><strong>情境描述：</strong>什麼會出錯？後果是什麼？<br><strong>程度度量：</strong>發生機率有多高？後果有多嚴重？</p>
+            </div>
+            <div style="background: #f9fcff; border-radius: 18px; padding: 18px 20px;">
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: #0b2c4a;">🔗 領結模型（Bow-tie）</div>
+                <p>左側：原因 + 預防屏障；右側：後果 + 減緩屏障。清楚展示風險的因果路徑與控制點。</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 24px;"><i>📐</i> 營造業風險評估實例：數字相乘矩陣</h3>
+        <p style="margin-bottom: 14px; font-size: 1.02rem;">將後果嚴重度（1~5）與發生機率（1~5）相乘，得到風險分數（1~25）。以下為工地常見情境：</p>
+
+        <div class="table-responsive">
+            <table style="min-width: 780px; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="width:22%; background:#0b2c4a;">危害情境</th>
+                        <th style="background:#0b2c4a;">後果<br>(1~5)</th>
+                        <th style="background:#0b2c4a;">機率<br>(1~5)</th>
+                        <th style="background:#0b2c4a;">風險分數<br>(相乘)</th>
+                        <th style="background:#0b2c4a;">風險等級</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>屋頂邊緣未設護欄</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">工人失足墜落</span></td>
+                        <td>5<br><span style="font-size:0.8rem; color:#5a6b7c;">死亡/重傷</span></td>
+                        <td>4<br><span style="font-size:0.8rem; color:#5a6b7c;">很可能</span></td>
+                        <td style="background:#ff8a65; font-weight:800; color:#6b1a00; font-size:1.3rem;">20</td>
+                        <td style="background:#ff5252; color:white; font-weight:700;">極高</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left;"><strong>塔吊吊掛重物</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">吊帶斷裂砸傷下方人員</span></td>
+                        <td>5<br><span style="font-size:0.8rem; color:#5a6b7c;">多人傷亡</span></td>
+                        <td>2<br><span style="font-size:0.8rem; color:#5a6b7c;">罕見</span></td>
+                        <td style="background:#ffe0b2; font-weight:800; color:#7a4a00; font-size:1.3rem;">10</td>
+                        <td style="background:#ffb74d; color:#4a2800; font-weight:700;">中高</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left;"><strong>深開挖土壁崩塌</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">工人遭掩埋</span></td>
+                        <td>5<br><span style="font-size:0.8rem; color:#5a6b7c;">窒息死亡</span></td>
+                        <td>3<br><span style="font-size:0.8rem; color:#5a6b7c;">可能</span></td>
+                        <td style="background:#ffb74d; font-weight:800; color:#4a2800; font-size:1.3rem;">15</td>
+                        <td style="background:#ff8a65; color:#6b1a00; font-weight:700;">高</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left;"><strong>長時間搬運鋼筋</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">肌肉骨骼傷害</span></td>
+                        <td>3<br><span style="font-size:0.8rem; color:#5a6b7c;">可復原重傷</span></td>
+                        <td>4<br><span style="font-size:0.8rem; color:#5a6b7c;">很可能</span></td>
+                        <td style="background:#ffe0b2; font-weight:800; color:#7a4a00; font-size:1.3rem;">12</td>
+                        <td style="background:#ffb74d; color:#4a2800; font-weight:700;">中高</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left;"><strong>趕工壓力過大</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">心理壓力、注意力下降</span></td>
+                        <td>3<br><span style="font-size:0.8rem; color:#5a6b7c;">身心疾病</span></td>
+                        <td>3<br><span style="font-size:0.8rem; color:#5a6b7c;">可能</span></td>
+                        <td style="background:#fff3e0; font-weight:800; color:#7a4a00; font-size:1.3rem;">9</td>
+                        <td style="background:#ffe0b2; color:#7a4a00; font-weight:700;">中</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; font-size: 0.95rem;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#c8e6c9; border-radius:6px; border:1px solid #a5c9a8;"></span><span><strong>1~4 分（低）</strong>：可接受，日常監督</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#e8f5e9; border-radius:6px; border:1px solid #c5ddc7;"></span><span><strong>5~8 分（中）</strong>：採控制措施並列入巡檢</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#fff3e0; border-radius:6px; border:1px solid #e6c9a0;"></span><span><strong>9~12 分（中高）</strong>：限期改善，提報主管</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#ffb74d; border-radius:6px;"></span><span><strong>13~16 分（高）</strong>：立即改善，技師審查</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="display:inline-block; width:34px; height:24px; background:#ff5252; border-radius:6px;"></span><span><strong>17~25 分（極高）</strong>：不可接受，停工改善</span></div>
+        </div>
+
+        <div class="alert" style="margin-top: 22px;">
+            <strong>📌 風險評估的重點提醒：</strong><br>
+            風險分數是溝通的工具，不是絕對真理。重點是「理解成因與後果」，並針對高風險情境優先投入資源。低機率但高災難的風險（如塔吊倒塌）不能因為分數低就輕忽。
+        </div>
+    </div>
+
+    <!-- 控制階層 -->
+    <div class="card">
+        <h2>🛡️ 三、控制階層與控制措施建議（BoK 34.1）</h2>
+        <p style="margin-bottom: 6px; font-size: 1.05rem; color: #2c3e50;">控制階層是優先順序的指引：越上面的控制越有效、越不依賴人的行為。但底層控制（培訓、監督）是高階控制不可或缺的基石。</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:18%;">控制層級</th>
+                        <th style="width:28%;">說明</th>
+                        <th style="width:54%;">營造業實例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="background:#e8f5e9;"><strong>1. 消除</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Elimination</span></td><td>完全移除危害，最有效。</td><td>改以預鑄工法取代高處作業、移除不必要的高處作業需求。</td></tr>
+                    <tr><td style="background:#e8f5e9;"><strong>2. 取代</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Substitution</span></td><td>以較低危害取代。</td><td>以水性漆取代溶劑型油漆、以電動工具取代柴油引擎工具。</td></tr>
+                    <tr><td style="background:#fff3e0;"><strong>3. 工程控制</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Engineering</span></td><td>隔離危害或增設安全裝置。</td><td>屋頂設置護欄與安全網、機械加裝防護罩與過載限制器、開挖設置擋土支撐。</td></tr>
+                    <tr><td style="background:#fff3e0;"><strong>4. 行政管理</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">Administrative</span></td><td>改變工作方式與程序。</td><td>訂定安全作業程序、實施輪班與休息、工具箱會議宣導、作業許可證制度。</td></tr>
+                    <tr><td style="background:#ffe0b2;"><strong>5. 個人防護</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">PPE</span></td><td>最後防線，保護個人。</td><td>安全帽、安全帶、防護手套、護目鏡、耳塞。</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert" style="background:#fff8e7;">
+            <strong>⚠️ BoK 關鍵提醒：</strong>控制階層不是唯一真理。底層控制（培訓、監督）是高階控制能否落實的基石；自動化可能引入新風險；管理制度與屏障會隨時間「漂移至失效」，需定期檢視。
+        </div>
+
+        <h3 style="margin-top: 28px;"><i>🏗️</i> 營造業危害情境 × 控制措施建議</h3>
+        <p style="margin-bottom: 14px; font-size: 1.02rem;">以下針對前述風險評估表中的情境，給出對應的控制措施建議（依控制階層優先順序排列）：</p>
+
+        <div class="control-item" style="border-left-color:#d32f2f;">
+            <div style="font-weight: 700; font-size: 1.1rem; color: #0b2c4a; margin-bottom: 8px;">🔴 情境一：屋頂邊緣未設護欄（風險分數 20，極高）</div>
+            <p style="margin-bottom: 10px;"><strong>後果：</strong>工人失足墜落，導致重傷或死亡（後果5）× <strong>機率：</strong>很可能（機率4）</p>
+            <div style="background: white; border-radius: 12px; padding: 14px 18px;">
+                <p><span class="hier-badge">工程控制</span> 設置符合法規之護欄（高度90cm以上、中間欄杆、踢腳板）與安全網。</p>
+                <p><span class="hier-badge">行政管理</span> 實施高處作業許可證制度、每日作業前檢查護欄完整性。</p>
+                <p><span class="hier-badge">個人防護</span> 使用雙鉤安全帶，並確實掛置於穩固錨點。</p>
+                <p style="margin-top: 8px; color: #2e4b6b; font-size: 0.95rem;">💡 優先以工程控制消除墜落風險，PPE 為最後防線。</p>
+            </div>
+        </div>
+
+        <div class="control-item" style="border-left-color:#e65100;">
+            <div style="font-weight: 700; font-size: 1.1rem; color: #0b2c4a; margin-bottom: 8px;">🟠 情境二：塔吊吊掛重物（風險分數 10，中高）</div>
+            <p style="margin-bottom: 10px;"><strong>後果：</strong>吊帶斷裂砸傷下方人員，多人傷亡（後果5）× <strong>機率：</strong>罕見（機率2）</p>
+            <div style="background: white; border-radius: 12px; padding: 14px 18px;">
+                <p><span class="hier-badge">工程控制</span> 加裝過載限制器、每日檢查鋼索磨損與吊鉤防滑舌片。</p>
+                <p><span class="hier-badge">行政管理</span> 吊掛作業下方全面淨空、設置封閉警戒區、派駐指揮人員。</p>
+                <p><span class="hier-badge">個人防護</span> 下方作業人員配戴安全帽、吊掛指揮人員使用無線電溝通。</p>
+                <p style="margin-top: 8px; color: #2e4b6b; font-size: 0.95rem;">💡 低機率但高後果，仍須以工程控制與行政控制雙重屏障管理。</p>
+            </div>
+        </div>
+
+        <div class="control-item" style="border-left-color:#ffb74d;">
+            <div style="font-weight: 700; font-size: 1.1rem; color: #0b2c4a; margin-bottom: 8px;">🟡 情境三：深開挖土壁崩塌（風險分數 15，高）</div>
+            <p style="margin-bottom: 10px;"><strong>後果：</strong>工人遭掩埋窒息（後果5）× <strong>機率：</strong>可能（機率3）</p>
+            <div style="background: white; border-radius: 12px; padding: 14px 18px;">
+                <p><span class="hier-badge">工程控制</span> 設置擋土支撐、加設抽水觀測井降低地下水壓、預備高壓灌漿機。</p>
+                <p><span class="hier-badge">行政管理</span> 每日監測水壓計與傾斜計、豪雨地震後立即複檢、設定停工警戒值（沉陷量＜20mm）。</p>
+                <p><span class="hier-badge">個人防護</span> 開挖作業人員配戴安全帽與反光背心，緊急救護待命。</p>
+                <p style="margin-top: 8px; color: #2e4b6b; font-size: 0.95rem;">💡 工程控制（擋土支撐）為主要屏障，監測與警戒值為輔助。</p>
+            </div>
+        </div>
+
+        <div class="control-item" style="border-left-color:#ffb74d;">
+            <div style="font-weight: 700; font-size: 1.1rem; color: #0b2c4a; margin-bottom: 8px;">🟡 情境四：長時間搬運鋼筋（風險分數 12，中高）</div>
+            <p style="margin-bottom: 10px;"><strong>後果：</strong>肌肉骨骼傷害（後果3）× <strong>機率：</strong>很可能（機率4）</p>
+            <div style="background: white; border-radius: 12px; padding: 14px 18px;">
+                <p><span class="hier-badge">工程控制</span> 使用機械輔助搬運（吊車、堆高機）、調整工作台高度減少彎腰。</p>
+                <p><span class="hier-badge">行政管理</span> 實施輪班與休息、編排工作輪調減少重複性動作、教導正確搬運姿勢。</p>
+                <p><span class="hier-badge">個人防護</span> 配戴護腰、防滑手套。</p>
+                <p style="margin-top: 8px; color: #2e4b6b; font-size: 0.95rem;">💡 人因性危害應從工作設計源頭改善，而非只靠護具。</p>
+            </div>
+        </div>
+
+        <div class="control-item" style="border-left-color:#2e7d32;">
+            <div style="font-weight: 700; font-size: 1.1rem; color: #0b2c4a; margin-bottom: 8px;">🟢 情境五：趕工壓力過大（風險分數 9，中）</div>
+            <p style="margin-bottom: 10px;"><strong>後果：</strong>心理壓力、注意力下降，導致身心疾病或衍生事故（後果3）× <strong>機率：</strong>可能（機率3）</p>
+            <div style="background: white; border-radius: 12px; padding: 14px 18px;">
+                <p><span class="hier-badge">工程控制</span> 合理編排工期與人力、避免不合理加班、提供休息區與飲水。</p>
+                <p><span class="hier-badge">行政管理</span> 建立匿名申訴管道、主管定期關懷訪談、實施工作負荷評估（JD-R模型）。</p>
+                <p><span class="hier-badge">個人防護</span> 提供心理諮商資源（EAP）、推廣身心健康資訊。</p>
+                <p style="margin-top: 8px; color: #2e4b6b; font-size: 0.95rem;">💡 心理社會危害必須從工作組織與工作設計源頭控制，不能只靠事後輔導。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tip">
+        <h4>💡 給安全衛生主管的帶班提醒</h4>
+        <ul>
+            <li><strong>危害不只物理性：</strong>心理社會危害（趕工壓力、霸凌、孤立疲勞）已是現代工地的主流風險源，必須納入危害辨識清單。</li>
+            <li><strong>風險評估重在理解因果：</strong>風險分數是溝通工具，不是絕對真理。低機率但高災難的風險不能因分數低就輕忽。</li>
+            <li><strong>控制階層是優先順序，不是教條：</strong>優先採用工程控制，但底層的培訓與監督是高階控制能否落實的基石。</li>
+            <li><strong>警惕系統漂移：</strong>管理制度與屏障會隨時間失效，需定期稽核與持續改進，避免「漂移至失效」。</li>
+            <li><strong>從技術人員升級為變革影響者：</strong>辨識決策偏誤、引導管理層重視安全，從組織架構與管理壓力中找出系統性弱點。</li>
+        </ul>
+    </div>
+
+    <div class="footer-note">依據 OHS BoK（BoK 15、19、21、31、34.1）重點整理 · 適合營造業安全衛生主管快速參考</div>
+</div>
+</div>
+
+<!-- ================= 頁面三：高氣溫 × 職場霸凌 ================= -->
+<div id="page-heat" class="page">
+<div class="container">
+
+    <div class="header">
+        <h1>🌡️ 營造業兩大危害速覽 <span>高氣溫 × 職場霸凌</span></h1>
+        <p>夏季熱危害與職場霸凌是營造業最常被忽略的兩大風險。學會辨識、評估與控制，保護自己也保護同事。</p>
+    </div>
+
+    <div class="card">
+        <h2>⚠️ 為什麼營造業特別危險？</h2>
+        <div class="summary-box">
+            營造工程有五大特性：<strong>戶外動態作業、高度勞力密集、工期緊迫、層層轉包、指揮階層嚴明</strong>。這些特性讓現場人員同時暴露在<strong>物理性危害</strong>（如高溫）與<strong>社會心理危害</strong>（如霸凌）之下，而且兩者會互相加重，絕對不能分開看。
+        </div>
+        <div class="alert">
+            <strong>🔗 關鍵觀念：</strong>高溫會讓人情緒暴躁，增加霸凌發生機率；被霸凌的人在高溫下不敢喊休息，反而更容易熱中暑。兩大危害是交織的！
+        </div>
+    </div>
+
+    <!-- 高氣溫 -->
+    <div class="card">
+        <h2>🌡️ 主題一：高氣溫熱危害</h2>
+        <div class="scenario">
+            <span class="label">📌 情境範例</span>
+            <p>夏天 7 月午後，高架橋面進行鋼筋綁紮與混凝土澆置。氣溫 34°C、濕度 75%，熱指數高達 48.3（第 3 級危險），因為陽光直射又從事重體力作業，風險等級再升一級，變成<strong>第 4 級（極度危險）</strong>。</p>
+        </div>
+
+        <h3><i>1</i> 會發生什麼事？</h3>
+        <p>在高溫高濕環境下，身體的熱排不出去、水分和電解質快速流失，會依序出現：</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0;">
+            <span style="background:#e8f5e9; padding:6px 16px; border-radius:30px; font-weight:600;">熱痙攣</span>
+            <span style="background:#fff3e0; padding:6px 16px; border-radius:30px; font-weight:600;">熱水腫</span>
+            <span style="background:#ffe0b2; padding:6px 16px; border-radius:30px; font-weight:600;">熱衰竭</span>
+            <span style="background:#ff8a65; color:white; padding:6px 16px; border-radius:30px; font-weight:700;">熱中暑（可能致死）</span>
+        </div>
+        <p>最嚴重會核心體溫超過 40°C，意識不清、抽搐、休克，甚至死亡。</p>
+
+        <h3><i>2</i> 風險評估（5×5 矩陣）</h3>
+        <div class="table-responsive">
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="background:#0b2c4a;">危害情境</th>
+                        <th style="background:#0b2c4a;">可能性 P</th>
+                        <th style="background:#0b2c4a;">嚴重度 S</th>
+                        <th style="background:#0b2c4a;">風險值 RV</th>
+                        <th style="background:#0b2c4a;">風險等級</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>橋面鋼筋綁紮與澆置</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">高溫重體力作業</span></td>
+                        <td>5</td><td>5</td>
+                        <td style="background:#ff5252; color:white; font-weight:800; font-size:1.2rem;">25</td>
+                        <td style="background:#ff5252; color:white; font-weight:700;">極高</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:10px 0;">
+            <span class="risk-badge">改善前 RV <span class="num">25</span> 極高風險</span>
+            <span style="font-size:1.5rem;">→</span>
+            <span class="risk-badge after">改善後 RV <span class="num">4</span> 低風險</span>
+        </div>
+
+        <h3><i>3</i> 控制措施建議（依控制階層）</h3>
+        <ul class="control-list">
+            <li><span class="tag">消除／取代</span> 設計階段改用預鑄鋼筋籠或預鑄混凝土，減少現場高溫作業時間與人數。</li>
+            <li><span class="tag">工程控制</span> 作業區上方架設抗 UV 遮陽網；配置細水霧噴霧風扇與大功率鼓風機；橋下設置有空調的專用休息室。</li>
+            <li><span class="tag">管理控制</span> 避開 11:00～14:00 高溫時段，改清晨或傍晚施作；重體力作業每小時強制休息 20 分鐘；提供淡鹽水與運動飲料，每 15～20 分鐘喝一次；新進人員實施熱適應（第 1 天只暴露 20%，逐日增加）；2 人 1 組互相監測，核心體溫達 38°C 強制休息。</li>
+            <li><span class="tag">個人防護</span> 配發涼感袖套、遮陽寬簷帽簾、雙風扇冷卻背心。</li>
+            <li><span class="tag">緊急應變</span> 訂定熱中暑急救 SOP：移至陰涼處、解開衣物、冰敷頸部腋下、噴水搧風，並與鄰近醫院建立通報管道。</li>
+        </ul>
+    </div>
+
+    <!-- 職場霸凌 -->
+    <div class="card">
+        <h2>😔 主題二：職場霸凌（社會心理危害）</h2>
+        <div class="scenario">
+            <span class="label">📌 情境範例</span>
+            <p>大型建案因鄰房抗爭與地質問題導致進度落後，工務主任因壓力大，長期在晨會與通訊群組用「無能、垃圾、不想做就滾」等言語辱罵新進工程師；還刻意隱瞞圖說變更、指派做不完的夜間巡查，讓被害者焦慮、憂鬱、睡不著，甚至巡檢時恍神，增加墜落風險。</p>
+        </div>
+
+        <h3><i>1</i> 霸凌的常見樣態</h3>
+        <div class="two-col">
+            <div style="background:#f9fcff; border-radius:16px; padding:16px 20px;">
+                <strong style="color:#0b2c4a;">🗣️ 言語威脅與名譽侵害</strong>
+                <p style="margin-top:6px;">公開辱罵、貶損、咆哮、威脅。</p>
+            </div>
+            <div style="background:#f9fcff; border-radius:16px; padding:16px 20px;">
+                <strong style="color:#0b2c4a;">🚫 惡意排擠與刁難</strong>
+                <p style="margin-top:6px;">隱瞞重要資訊、不讓參與會議、指派不合理任務。</p>
+            </div>
+        </div>
+
+        <h3><i>2</i> 風險評估（5×5 矩陣）</h3>
+        <div class="table-responsive">
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="background:#0b2c4a;">危害情境</th>
+                        <th style="background:#0b2c4a;">可能性 P</th>
+                        <th style="background:#0b2c4a;">嚴重度 S</th>
+                        <th style="background:#0b2c4a;">風險值 RV</th>
+                        <th style="background:#0b2c4a;">風險等級</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>主管長期言語辱罵與刁難</strong><br><span style="font-size:0.85rem; color:#5a6b7c;">每週反覆發生</span></td>
+                        <td>4</td><td>4</td>
+                        <td style="background:#ff8a65; color:#6b1a00; font-weight:800; font-size:1.2rem;">16</td>
+                        <td style="background:#ff8a65; color:#6b1a00; font-weight:700;">高</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:10px 0;">
+            <span class="risk-badge" style="background:#ff8a65; color:#6b1a00;">改善前 RV <span class="num">16</span> 高風險</span>
+            <span style="font-size:1.5rem;">→</span>
+            <span class="risk-badge after">改善後 RV <span class="num">3</span> 低風險</span>
+        </div>
+
+        <h3><i>3</i> 控制措施建議（依組織管理制度）</h3>
+        <ul class="control-list">
+            <li><span class="tag">源頭政策</span> 高層簽署「反霸凌宣言」，明確定義霸凌樣態；30 人以上公司須訂定防治規範、申訴與懲戒機制，並公開揭示申訴信箱與專線。</li>
+            <li><span class="tag">立即保護</span> 接獲申訴後立即調整工作或隔離雙方，嚴禁對申訴人不利對待；15 日內成立獨立調查小組（外部委員至少 1/2、任一性別至少 1/3），2 個月內完成調查。</li>
+            <li><span class="tag">支持關懷</span> 提供 EAP 心理諮商、職業醫學科醫師轉介與法律扶助。</li>
+            <li><span class="tag">教育訓練</span> 全員心理健康與溝通課程；主管加開「情緒控管與糾正部屬技巧」專班。</li>
+            <li><span class="tag">事後懲戒</span> 調查屬實依情節記過、調職、拔主管職，嚴重者依法終止契約；所有紀錄保存至少 3 年。</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🔗 兩大危害會互相加重！</h2>
+        <div class="two-col">
+            <div style="background:#fff3e0; border-radius:18px; padding:18px 22px;">
+                <strong style="color:#a15800;">🌡️ 高溫 → 霸凌</strong>
+                <p style="margin-top:8px;">高溫讓人交感神經亢奮、情緒耐受度下降，主管更容易暴躁咆哮、出現不當管理行為。</p>
+            </div>
+            <div style="background:#e8f5e9; border-radius:18px; padding:18px 22px;">
+                <strong style="color:#1e5e2e;">😔 霸凌 → 高溫傷害</strong>
+                <p style="margin-top:8px;">被霸凌的勞工即使出現熱衰竭初期症狀，也因害怕被罵而不敢喊休息，最終惡化成熱中暑。</p>
+            </div>
+        </div>
+        <div class="alert" style="margin-top:18px;">
+            <strong>💡 結論：</strong>安全衛生規劃不能把「熱危害」和「霸凌」分開處理。要同時改善環境、調整工期、建立友善溝通文化，才能真正降低整體風險。
+        </div>
+    </div>
+
+    <div class="tip">
+        <h4>📝 學員重點回顧</h4>
+        <ul>
+            <li><strong>高氣溫：</strong>熱指數達第 3 級就要警覺，陽光直射重體力作業再升一級。記住「遮陽、降溫、補水、休息、熱適應、互相照應」六大口訣。</li>
+            <li><strong>職場霸凌：</strong>不是「個人摩擦」，而是系統性危害。公司要有政策、申訴管道、獨立調查、保護措施與懲戒，缺一不可。</li>
+            <li><strong>兩者交織：</strong>高溫會助長霸凌，霸凌會加重熱傷害。要一起評估、一起控制。</li>
+            <li><strong>風險評估：</strong>用 5×5 矩陣算出風險值，確認改善前後變化，並依控制階層優先採用工程控制。</li>
+            <li><strong>法規責任：</strong>熱危害預防與職場霸凌防治都是法定義務，紀錄要保存，不能馬虎。</li>
+        </ul>
+    </div>
+
+    <div class="footer-note">依據勞動部《高氣溫作業熱危害預防指引》第三版、《職場霸凌防治指導手冊》與《營造工程風險評估技術指引》第三版整理 · 教學簡化版</div>
+</div>
+</div>
+
+<!-- ================= 頁面四：法規速查 ================= -->
+<div id="page-law" class="page">
+<div class="container">
+
+    <div class="header">
+        <h1>📋 風險評估法規速查表</h1>
+        <p>營造業安全衛生主管學習版 · 依整理表查證後製作 · 點擊法規名稱可展開／收合條文</p>
+    </div>
+
+    <div class="filter-bar">
+        <span>快速篩選：</span>
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="law">法律</button>
+        <button class="filter-btn" data-filter="rule">法規命令</button>
+        <button class="filter-btn" data-filter="guide">行政規則／指引</button>
+        <button class="filter-btn" data-filter="construction">🏗️ 營造直接相關</button>
+    </div>
+
+    <!-- 1 職安法 -->
+    <div class="law-card" data-type="law" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">1</span><span class="law-name">職業安全衛生法</span><span class="law-date">114.12.19 修正</span><span class="type-badge type-law">法律</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第5條第2項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">機械、設備、器具、原料、材料等物件之設計、製造或輸入者及<strong>工程之設計或施工者</strong>，應於設計、製造、輸入或<strong>施工規劃階段實施風險評估</strong>，致力防止職業災害。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060001）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第15條之1第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">事業單位將一定規模以上之工程交付規劃、設計時，應依其工程特性，<strong>分析潛在施工危害</strong>，編製安全衛生圖說及規範，量化編列安全衛生費用，並製作工程規劃設計安全分析報告。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060001）· 風險評估義務授權子法規範</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第26條第1項、第2項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">事業單位以其事業交付承攬時，應於<strong>事前</strong>就交付承攬之事業<strong>實施風險評估</strong>，將工作環境、危害因素與應採取之安全衛生設備及措施等評估結果<strong>告知承攬人</strong>，並於承攬期間使承攬人依評估結果確實執行（再承攬亦同）。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060001）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 工程安全設計 -->
+    <div class="law-card" data-type="rule" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">2</span><span class="law-name">工程安全設計及整體工程統合管理辦法</span><span class="law-date">115.06.30 訂定</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第2條第5款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">定義「安全設計」：於工程規劃、設計階段，依工程特性分析潛在施工危害，優先透過設計消除或降低風險，<strong>就剩餘風險實施風險評估</strong>，規劃預防設備與措施。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第5條</div>
+                <div class="art-content-wrapper">
+                    <div class="content">工程業主交付<strong>規劃</strong>時，應就各規劃方案進行<strong>潛在施工危害辨識</strong>，就選定方案提出工程規劃安全分析（含工址環境潛在危害及風險對策）。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第6條第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">工程業主交付<strong>設計</strong>時，應分析潛在施工危害、研訂安全設計方案，並<strong>實施風險評估及提出風險對策</strong>，納入工程規劃設計安全分析報告。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第10條第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">工程業主交付<strong>施工</strong>時，招標文件或契約應明定：<strong>實施風險評估</strong>，並將施工風險評估報告所提必要安全衛生設備及措施<strong>納入施工計畫書</strong>確實執行。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第11條</div>
+                <div class="art-content-wrapper">
+                    <div class="content">工程業主交付規劃、設計及施工時，應依工程特性與風險性質<strong>選擇適當之分析及評估方法</strong>，得參照中央主管機關公告指引或附表二方法辦理。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第16條</div>
+                <div class="art-content-wrapper">
+                    <div class="content">主施工者應依據各施工者之施工計畫，調查各施工者間之工作介面，<strong>辨識潛在危害，評估施工風險</strong>並將評估結果告知相關施工者。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060088）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 營造安全衛生設施標準 -->
+    <div class="law-card" data-type="rule" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">3</span><span class="law-name">營造安全衛生設施標準</span><span class="law-date">115.06.30 修正</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第3條第1項第1、2款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">雇主於<strong>施工規劃階段</strong>，應依設計階段之風險評估及圖說等資料，<strong>實施風險評估</strong>，並將必要安全衛生設施納入考量；須有施工計畫者，應將設施納入施工計畫內。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060014）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第6條第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">雇主使勞工於營造工程工作場所作業<strong>前</strong>，應指派職業安全衛生人員、工作場所負責人、專任工程人員等專業人員（或委託專業單位），依施工規劃階段之風險評估及施工計畫等資料，<strong>再實施風險評估</strong>，並採適當防護設施。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060014）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 設施規則 -->
+    <div class="law-card" data-type="rule" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">4</span><span class="law-name">職業安全衛生設施規則</span><span class="law-date">115.06.30 修正（部分條文 116.01.01 施行）</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第21條之3第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">雇主使勞工從事下列作業<strong>前</strong>，應依中央主管機關公告之內容及方式，<strong>實施風險評估及採取預防措施</strong>，並<strong>留存紀錄或文件三年</strong>：<br>一、具墜落危險之作業（易踏穿屋頂、繩索作業、塔吊升高拆卸、吊籠等）。<br>二、具倒塌崩塌危險之作業（模板支撐7m以上且面積100m²以上灌漿、50m以上施工架組拆、開挖18m以上且面積500m²以上等）。<br>三、具火災爆炸危險之作業。<br>四、具缺氧中毒危險之局限空間作業。<br>五、開放水域溺水危險作業。<br>六、其他經中央主管機關指定之作業。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060009）· <span class="highlight-red">116.01.01 施行</span></div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第185條之1～185條之4</div>
+                <div class="art-content-wrapper">
+                    <div class="content">對於四氫化矽（矽甲烷）、硝酸銨、有機過氧化物之處理及熱媒油加熱系統，<strong>作業前</strong>應依中央主管機關發布之指引<strong>實施風險評估</strong>，並<strong>製作風險評估報告</strong>，留存紀錄或文件三年。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060009）· <span class="highlight-red">116.01.01 施行</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5 管理辦法 -->
+    <div class="law-card" data-type="rule" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">5</span><span class="law-name">職業安全衛生管理辦法</span><span class="law-date">115.06.29 修正</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第12條之1第1項、第2項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">1. 雇主使勞工<strong>從事工作前</strong>，應就工作場所內之建築物、機械、設備、器具、原料、材料等或作業活動及其他可能引起之危害因素<strong>實施風險評估</strong>，並依評估結果採取必要之預防設備及措施。<br>2. 依事業單位規模、性質及風險評估結果，<strong>訂定職業安全衛生管理計畫</strong>（未達一定規模者得以執行紀錄代替），紀錄保存三年。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060027）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6 勞工健康服務專業機構 -->
+    <div class="law-card" data-type="rule" data-construction="false">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">6</span><span class="law-name">勞工健康服務專業機構管理規則</span><span class="law-date">115.06.26 訂定</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第10條第1項第2款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">專業機構應使其勞工健康服務人員接受在職教育訓練，課程包含「<strong>職場健康風險評估及管理實務</strong>」，每三年合計至少12小時，每類課程至少2小時（職醫免受本款限制）。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060087）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第11條第3項第1款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">專業機構辦理勞工健康服務事項，應會同事業單位相關部門，依其<strong>危害風險特性</strong>及工作相關疾病預防之健康管理需求，擬定服務規劃。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060087）</div>
+                </div>
+            </div>
+            <div class="note-box">💡 本規則之「風險評估」主要指<strong>健康服務層面</strong>（職場健康風險評估），與工程施工安全風險評估之對象不同。</div>
+        </div>
+    </div>
+
+    <!-- 7 勞工健康保護規則 -->
+    <div class="law-card" data-type="rule" data-construction="false">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">7</span><span class="law-name">勞工健康保護規則</span><span class="law-date">115.06.26 修正</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第8條第1項第2款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">雇主應使其勞工健康服務人員接受在職教育訓練，課程包含「<strong>職場健康風險評估及管理實務</strong>」（職醫除外）。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060022）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第11條第1款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">雇主應使勞工健康服務人員配合職安衛等部門訪視現場，辦理「<strong>辨識與評估工作場所環境、作業及組織內部影響勞工身心健康之危害因子</strong>，並提出改善措施之建議」。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060022）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第12條第1項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">事業單位僱用勞工健康服務人員辦理健康服務事項，應依勞工作業環境特性及性質訂定勞工健康服務計畫，<strong>每年評估成效及檢討</strong>。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060022）</div>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="art-no">第13條第1項、第2項第3款</div>
+                <div class="art-content-wrapper">
+                    <div class="content">第二類／第三類事業且未具特別危害健康作業，符合特定條件者得訂定勞工健康管理方案，內容包括工作環境危害性質、勞工作業型態及分布、<strong>高風險群勞工健康檢查情形評估</strong>等。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060022）</div>
+                </div>
+            </div>
+            <div class="note-box">💡 本規則之「風險評估」為<strong>身心健康危害因子評估</strong>，與工程風險評估不同。</div>
+        </div>
+    </div>
+
+    <!-- 8 施行細則 -->
+    <div class="law-card" data-type="rule" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">8</span><span class="law-name">職業安全衛生法施行細則</span><span class="law-date">115.06.26 修正</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第8條第2項</div>
+                <div class="art-content-wrapper">
+                    <div class="content">定義本法第5條第2項及第26條第1項所稱<strong>風險評估</strong>，指<strong>辨識、分析及評量風險之程序</strong>。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060002）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9 危險性機械 -->
+    <div class="law-card" data-type="rule" data-construction="false">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">9</span><span class="law-name">危險性機械及設備安全檢查規則</span><span class="law-date">114.12.23 修正</span><span class="type-badge type-rule">法規命令</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">第5條第2項 <span class="highlight-red">（經查證修正）</span></div>
+                <div class="art-content-wrapper">
+                    <div class="content">對於構造或安裝方式特殊之地下式LNG儲槽、混凝土製外槽與鋼製內槽之液化天然氣雙重槽、覆土式儲槽等，事業單位應於事前辦理<strong>風險評估報告</strong>送中央主管機關審查，內容包括<strong>風險情境描述、量化風險評估、評估結果、風險控制對策及承諾之風險控制措施</strong>，並經設計者、製造者簽認。</div>
+                    <div class="source">出處：全國法規資料庫（PCode: N0060039）</div>
+                </div>
+            </div>
+            <div class="note-box">⚠️ 經查證，風險評估報告送審規定之條號為<strong>第5條第2項</strong>，非第6條。</div>
+        </div>
+    </div>
+
+    <!-- 10 風險評估指引 -->
+    <div class="law-card" data-type="guide" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">10</span><span class="law-name">風險評估指引</span><span class="law-date">115.09.18 修正</span><span class="type-badge type-guide">行政規則</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">全部</div>
+                <div class="art-content-wrapper">
+                    <div class="content">依職安法第5條第2項及第26條規定，機械、設備、器具、工程等之設計、製造、施工者應於設計、製造、施工規劃等階段<strong>實施風險評估</strong>；事業單位交付承攬時應<strong>事前進行風險評估並告知承攬人</strong>。另配合管理辦法第12條之1，雇主使勞工從事工作前應事前進行風險評估，並據以訂定職業安全衛生管理計畫。</div>
+                    <div class="source">出處：勞動部職業安全衛生署（115.09.18 勞職綜1字第1151200956號函）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11 營造工程風險評估技術指引 -->
+    <div class="law-card" data-type="guide" data-construction="true">
+        <div class="law-card-header" onclick="toggleLawCard(this)">
+            <span class="num">11</span><span class="law-name">營造工程風險評估技術指引（第三版）</span><span class="law-date">114.02.12 第2次修訂</span><span class="type-badge type-guide">行政規則／技術指引</span>
+        </div>
+        <div class="law-card-body">
+            <div class="article-item">
+                <div class="art-no">全部</div>
+                <div class="art-content-wrapper">
+                    <div class="content">提供營造工程風險評估之<strong>5W1H危害推衍機制、5M1E辨識原則</strong>及<strong>二階段風險分析評量模式</strong>（法定防護設施評量 → 新增防護設施與機會對策評量），作為營造業實施風險評估之技術參考。</div>
+                    <div class="source">出處：勞動部職業安全衛生署（114.02.12 勞職安2字第1141400097號函）</div>
+                </div>
+            </div>
+            <div class="note-box">💡 本指引為<strong>行政指導性質</strong>，非法律授權之法規命令，但為勞動部推薦之技術方法，實務上常被引用為風險評估執行依據。</div>
+        </div>
+    </div>
+
+    <div class="card" style="background: #e6f2fa; border-left: 6px solid #ffb74d;">
+        <div style="padding: 20px 28px;">
+            <h3 style="font-size: 1.2rem; color: #0b2c4a; margin-bottom: 12px;">📌 營造業安衛主管必記重點</h3>
+            <ul style="padding-left: 20px; color: #1e2b3a;">
+                <li style="margin-bottom: 8px;"><strong>最直接相關的風險評估義務：</strong>職安法第5條第2項、第26條；工程安全設計辦法第5、6、10、11、16條；營造安全衛生設施標準第3、6條；設施規則第21條之3（116.01.01施行）；管理辦法第12條之1。</li>
+                <li style="margin-bottom: 8px;"><strong>法定定義：</strong>風險評估 = 辨識、分析及評量風險之程序（施行細則第8條第2項）。</li>
+                <li style="margin-bottom: 8px;"><strong>紀錄保存：</strong>設施規則第21條之3、管理辦法第12條之1均要求留存紀錄或文件<strong>三年</strong>。</li>
+                <li><strong>健康服務層面的風險評估：</strong>勞工健康保護規則與專業機構管理規則中的「風險評估」是<strong>職場健康風險評估</strong>，與工程風險評估不同，不要混淆。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-note">依整理表查證後製作 · 法規內容以全國法規資料庫及勞動部職業安全衛生署公告為準 · 教學簡化版</div>
+</div>
+</div>
+
+<!-- ================= 頁面五：參考資料（APA 7th） ================= -->
+<div id="page-ref" class="page">
+<div class="container">
+
+    <div class="header">
+        <h1>📖 參考資料 <span>APA 第 7 版引用格式</span></h1>
+        <p>彙整本課程網頁引用之國內法律、法規命令、行政規則／技術指引，以及國際風險管理標準與安全衛生知識體系文獻</p>
+    </div>
+
+    <div class="card" id="apa-references-container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;">
+            <h2 style="margin-bottom: 0;">📚 參考文獻清單（References）</h2>
+            <button class="copy-apa-btn" id="copy-apa-btn" onclick="copyAllApa()">📋 一鍵複製全部 APA 文獻</button>
+        </div>
+
+        <div class="summary-box">
+            <strong>格式說明：</strong>依 APA 第 7 版（Publication Manual of the American Psychological Association, 7th ed.）規範編排，年份採<strong>西元年</strong>紀年。中文文獻依性質分為「法律與法規命令」及「行政規則與技術指引」並按筆畫排序；英文文獻依作者（機構）名稱字母順序排序。
+        </div>
+
+        <!-- 一、中文文獻（一）法律與法規命令 -->
+        <h3><i>1</i> 中文文獻：法律與法規命令</h3>
+        <ul class="apa-list">
+            <li class="apa-item">
+                工程安全設計及整體工程統合管理辦法（2026年6月30日訂定）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060088" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060088</a>
+            </li>
+            <li class="apa-item">
+                危險性機械及設備安全檢查規則（2025年12月23日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060039" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060039</a>
+            </li>
+            <li class="apa-item">
+                勞工健康保護規則（2026年6月26日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022</a>
+            </li>
+            <li class="apa-item">
+                勞工健康服務專業機構管理規則（2026年6月26日訂定）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060087" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060087</a>
+            </li>
+            <li class="apa-item">
+                營造安全衛生設施標準（2026年6月30日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060014" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060014</a>
+            </li>
+            <li class="apa-item">
+                職業安全衛生法（2025年12月19日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001</a>
+            </li>
+            <li class="apa-item">
+                職業安全衛生法施行細則（2026年6月26日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060002" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060002</a>
+            </li>
+            <li class="apa-item">
+                職業安全衛生設施規則（2026年6月30日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009</a>
+            </li>
+            <li class="apa-item">
+                職業安全衛生管理辦法（2026年6月29日修正）。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027</a>
+            </li>
+        </ul>
+
+        <!-- 一、中文文獻（二）行政規則與技術指引 -->
+        <h3><i>2</i> 中文文獻：行政規則與技術指引</h3>
+        <ul class="apa-list">
+            <li class="apa-item">
+                勞動部職業安全衛生署（2025年2月12日）。<em>營造工程風險評估技術指引</em>（第3版，勞職安2字第1141400097號函）。<a href="https://www.osha.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.osha.gov.tw/</a>
+            </li>
+            <li class="apa-item">
+                勞動部職業安全衛生署（2025年6月20日）。<em>高氣溫作業熱危害預防指引</em>（第3版）。<a href="https://www.osha.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.osha.gov.tw/</a>
+            </li>
+            <li class="apa-item">
+                勞動部職業安全衛生署（2026年6月）。<em>職場霸凌防治指導手冊</em>。<a href="https://www.osha.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.osha.gov.tw/</a>
+            </li>
+            <li class="apa-item">
+                勞動部職業安全衛生署（2026年9月18日）。<em>風險評估指引</em>（勞職綜1字第1151200956號函）。<a href="https://www.osha.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.osha.gov.tw/</a>
+            </li>
+        </ul>
+
+        <!-- 二、英文文獻：國際標準與知識體系 -->
+        <h3><i>3</i> 英文文獻：國際標準與知識體系</h3>
+        <ul class="apa-list">
+            <li class="apa-item">
+                American National Standards Institute / American Society of Safety Engineers. (2011). <em>Risk management—Principles and guidelines</em> (ANSI/ASSE Standard No. Z690.2-2011; Identical adoption of ISO 31000:2009). <a href="https://www.assp.org/" target="_blank" rel="noopener noreferrer">https://www.assp.org/</a>
+            </li>
+            <li class="apa-item">
+                American National Standards Institute / American Society of Safety Engineers. (2011). <em>Risk management—Risk assessment techniques</em> (ANSI/ASSE Standard No. Z690.3-2011; Identical adoption of IEC/ISO 31010:2009). <a href="https://www.assp.org/" target="_blank" rel="noopener noreferrer">https://www.assp.org/</a>
+            </li>
+            <li class="apa-item">
+                Australian Institute of Health &amp; Safety. (n.d.). <em>The OHS Body of Knowledge</em> (Chapters 15, 19, 21, 31, &amp; 34.1). <a href="https://www.ohsbok.org.au/" target="_blank" rel="noopener noreferrer">https://www.ohsbok.org.au/</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer-note">共收錄 16 筆參考文獻 · 依 APA 第 7 版格式編排 · 適合簡報與講義引用</div>
+</div>
+</div>
+
+<script>
+    // ===== 頁面切換 =====
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+
+    function switchPage(pageId) {
+        pages.forEach(p => p.classList.remove('active'));
+        navBtns.forEach(b => b.classList.remove('active'));
+
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) targetPage.classList.add('active');
+
+        const targetBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            switchPage(this.dataset.page);
+        });
+    });
+
+    // ===== 法規卡片收合 =====
+    function toggleLawCard(header) {
+        const body = header.nextElementSibling;
+        body.classList.toggle('collapsed');
+    }
+
+    // 預設全部展開
+    document.querySelectorAll('.law-card-body').forEach(b => b.classList.remove('collapsed'));
+
+    // ===== 法規篩選 =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            document.querySelectorAll('.law-card').forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'construction') {
+                    card.style.display = card.dataset.construction === 'true' ? 'block' : 'none';
+                } else {
+                    card.style.display = card.dataset.type === filter ? 'block' : 'none';
+                }
+            });
+        });
+    });
+
+    // ===== 一鍵複製 APA 參考文獻 =====
+    function copyAllApa() {
+        try {
+            const items = document.querySelectorAll('#apa-references-container .apa-item');
+            const textList = Array.from(items).map(el => el.innerText.trim()).join('\n\n');
+            navigator.clipboard.writeText(textList).then(() => {
+                const btn = document.getElementById('copy-apa-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ 已複製到剪貼簿';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('copied');
+                }, 2200);
+            });
+        } catch (err) {
+            console.error('複製失敗：', err);
+        }
+    }
+</script>
+</body>
+</html>
