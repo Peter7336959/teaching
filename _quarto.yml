@@ -104,9 +104,15 @@ website:
           - text: 局部排氣控制與設計
             href: 局部排氣控制與設計.qmd
             target: _blank            
+          - text: 局部排氣控制與設計(web)
+            href: 第四十五章_局部排氣控制與設計_專業教學簡報.html
+            target: _blank                        
           - text: 工業毒物學概論
             href: H_工業毒物學概論.qmd
             target: _blank 
+          - text: 工業毒物學概論(web)
+            href: 第三十六章_工業毒物學概論_含OEL完整版教學簡報.html
+            target: _blank             
           - text: 勞工作業環境監測及暴露評估訓練班
             href: 監測及暴露評估案例實作.qmd
             target: _blank            

@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三十六章 工業毒物學概論（含 PEL/OEL 理解）｜職安衛人員教學用</title>
+
+<!-- =========================================================================
+     【教師自訂設定區】可用記事本或編輯器開啟修改配色、字級、課程資訊
+     本簡報依循《教材_第三十六章 工業毒物學概論.pdf》章節目錄順序編排，
+     整合《ＯＥＬ理解.html》專章與《勘誤表_第三十六章_工業毒物學概論.pdf》，
+     並擷取資料目錄內原教材、毒理學專書及國際 OEL 文獻之真實圖表（共 21 幅）。
+     ========================================================================= -->
+<style>
+:root {
+  /* 教室亮色主題（預設，投影最清晰） */
+  --bg-app: #e2e8f0;
+  --bg-slide: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-card: #f1f5f9;
+  --text-main: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #64748b;
+  --border-color: #cbd5e1;
+
+  --accent-primary: #0f3d6e;   /* 主色：深海藍 */
+  --accent-secondary: #0284c7; /* 輔色：專業藍 */
+  --accent-teal: #0d9488;      /* 生理/健康綠 */
+  --accent-warn: #d97706;      /* 警示/法規橘 */
+  --accent-danger: #dc2626;    /* 勘誤/危害紅 */
+  --accent-oel: #1d4ed8;       /* OEL 專章靛藍 */
+
+  --font-scale: 1;
+  --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --shadow-slide: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="dark"] {
+  /* 深色專注主題 */
+  --bg-app: #020617;
+  --bg-slide: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+
+  --accent-primary: #38bdf8;
+  --accent-secondary: #0ea5e9;
+  --accent-teal: #2dd4bf;
+  --accent-warn: #fbbf24;
+  --accent-danger: #f87171;
+  --accent-oel: #60a5fa;
+  --shadow-slide: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-app);
+  color: var(--text-main);
+  overflow: hidden;
+  user-select: text;
+}
+
+/* 主舞台 */
+.deck-stage {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px 56px 16px;
+}
+
+.slide {
+  display: none;
+  width: min(1280px, 96vw);
+  height: min(740px, calc(100vh - 76px));
+  background: var(--bg-slide);
+  border-radius: 16px;
+  box-shadow: var(--shadow-slide);
+  border: 1px solid var(--border-color);
+  padding: 26px 38px 20px 38px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  position: relative;
+  font-size: calc(15.5px * var(--font-scale));
+}
+
+.slide.active {
+  display: flex;
+  animation: fadeSlide 0.2s ease-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 投影片頁首與頁尾 */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.unit-tag {
+  display: inline-block;
+  font-size: 0.76em;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent-primary);
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.unit-tag.oel-tag {
+  background: var(--accent-oel);
+}
+.unit-tag.errata-tag {
+  background: var(--accent-danger);
+}
+html[data-theme="dark"] .unit-tag {
+  color: #0f172a;
+}
+
+.slide-title {
+  margin: 4px 0 0 0;
+  font-size: 1.48em;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.24;
+}
+
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.slide-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74em;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 7px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+/* 封面專屬樣式 */
+.slide.cover-slide {
+  background: linear-gradient(135deg, #0b2948 0%, #0f3d6e 52%, #0369a1 100%);
+  color: #ffffff;
+  border: none;
+  justify-content: center;
+  padding: 46px 58px;
+}
+.slide.section-divider {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  justify-content: center;
+  padding: 46px 58px;
+}
+.cover-kicker {
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.cover-title {
+  font-size: 2.4em;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0 0 14px 0;
+  color: #ffffff;
+}
+.cover-sub {
+  font-size: 1.18em;
+  color: #e0f2fe;
+  margin: 0 0 24px 0;
+  line-height: 1.55;
+}
+.cover-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cover-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.86em;
+  color: #f8fafc;
+}
+
+/* 版面網格與卡片 */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.grid-12 { display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 16px; }
+.grid-21 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+.grid-fig { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center; }
+.grid-fig-r { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: center; }
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+.card h3 {
+  margin: 0 0 7px 0;
+  font-size: 1.02em;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card p, .card li {
+  margin: 0 0 5px 0;
+  color: var(--text-sub);
+  line-height: 1.48;
+  font-size: 0.9em;
+}
+.card ul, .card ol { margin: 3px 0 0 0; padding-left: 18px; }
+
+/* 圖表卡片（點擊放大） */
+.fig-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 12px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+.fig-card img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: zoom-in;
+  transition: transform 0.15s ease;
+}
+.fig-card img:hover {
+  transform: scale(1.015);
+}
+.fig-card.tall img { max-height: 410px; }
+.fig-card.compact img { max-height: 245px; }
+.fig-card.mini img { max-height: 195px; }
+.fig-caption {
+  margin-top: 6px;
+  font-size: 0.74em;
+  color: #475569;
+  line-height: 1.35;
+}
+.fig-zoom-hint {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  font-size: 0.68em;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  padding: 2px 7px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* 重點提示框與公式框 */
+.callout {
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 0.88em;
+  line-height: 1.48;
+  border-left: 5px solid var(--accent-secondary);
+  background: rgba(2, 132, 199, 0.08);
+  color: var(--text-main);
+}
+.callout.warn {
+  border-left-color: var(--accent-warn);
+  background: rgba(217, 119, 6, 0.1);
+}
+.callout.danger {
+  border-left-color: var(--accent-danger);
+  background: rgba(220, 38, 38, 0.09);
+}
+.callout.teal {
+  border-left-color: var(--accent-teal);
+  background: rgba(13, 148, 136, 0.09);
+}
+
+.formula-box {
+  background: rgba(2, 132, 199, 0.08);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05em;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-align: center;
+}
+
+.errata-pill {
+  display: inline-block;
+  background: var(--accent-danger);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.law-pill {
+  display: inline-block;
+  background: var(--accent-warn);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.oel-pill {
+  display: inline-block;
+  background: var(--accent-oel);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* 表格 */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83em;
+}
+table.data-table th {
+  background: var(--accent-primary);
+  color: #ffffff;
+  text-align: left;
+  padding: 7px 9px;
+  border: 1px solid var(--border-color);
+}
+html[data-theme="dark"] table.data-table th {
+  color: #0f172a;
+}
+table.data-table td {
+  padding: 6px 9px;
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+  vertical-align: top;
+  line-height: 1.42;
+}
+table.data-table tr:nth-child(even) td {
+  background: var(--bg-surface);
+}
+
+/* 互動按鈕與控制項 */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.btn-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-chip.active, .btn-chip:hover {
+  background: var(--accent-secondary);
+  color: #ffffff;
+  border-color: var(--accent-secondary);
+}
+
+/* 相加效應計算機 */
+.calc-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.9fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.86em;
+}
+.calc-input {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-slide);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95em;
+}
+
+/* APA 參考文獻 */
+.apa-list {
+  font-size: 0.7em;
+  line-height: 1.42;
+  color: var(--text-sub);
+  columns: 2;
+  column-gap: 22px;
+}
+.apa-list p {
+  margin: 0 0 5px 0;
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+  break-inside: avoid;
+}
+
+/* 圖片放大燈箱 Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.88);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 82vh;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  object-fit: contain;
+}
+.lightbox-cap {
+  color: #e2e8f0;
+  margin-top: 12px;
+  font-size: 0.95em;
+  text-align: center;
+  max-width: 85vw;
+}
+
+/* 底部控制列 */
+.toolbar {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  z-index: 100;
+  font-size: 13px;
+}
+.toolbar button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.toolbar button:hover {
+  background: rgba(255,255,255,0.18);
+}
+.toolbar .counter {
+  font-weight: 700;
+  padding: 0 6px;
+  min-width: 62px;
+  text-align: center;
+}
+
+/* 進度條 */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--accent-secondary);
+  transition: width 0.25s ease;
+  z-index: 101;
+}
+
+/* 側邊目錄抽屜 & 講者備忘錄抽屜 */
+.drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 380px;
+  max-height: calc(100vh - 86px);
+  background: var(--bg-slide);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  padding: 14px 16px;
+  z-index: 110;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.drawer.open { display: flex; }
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+.toc-item {
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.83em;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+.toc-item:hover, .toc-item.active {
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* 列印 / 匯出 PDF 樣式 */
+@media print {
+  @page { size: A4 landscape; margin: 7mm; }
+  body { background: #ffffff !important; overflow: visible !important; }
+  .deck-stage { display: block !important; width: auto !important; height: auto !important; padding: 0 !important; }
+  .slide {
+    display: flex !important;
+    width: 100% !important;
+    height: 190mm !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    margin-bottom: 0 !important;
+  }
+  .toolbar, .progress-bar, .drawer, .lightbox, .fig-zoom-hint { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="deck-stage" id="deckStage">
+
+  <!-- ==================== P.1 封面 ==================== -->
+  <section class="slide cover-slide active" data-title="P.1 課程封面" data-note="歡迎各位職業衛生專業夥伴。本簡報嚴格依循《教材_第三十六章 工業毒物學概論.pdf》壹至捌之章節目錄順序編排，於『柒、工業毒物學在職業衛生之應用』後完整擴充『PEL / OEL 深度理解』專章，並逐頁標註原教材勘誤修正及嵌入 21 幅原書與國際權威文獻圖表（點擊任意圖片皆可全螢幕放大）。">
+    <div>
+      <div class="cover-kicker">Occupational Safety &amp; Health Training · Chapter 36 + PEL/OEL Deep Dive</div>
+      <h1 class="cover-title">第三十六章 工業毒物學概論</h1>
+      <p class="cover-sub">依教材章節順序 × 圖表視覺<br>暨 <strong>PEL / OEL 應用</strong>（從科學到實務）</p>
+      <div class="cover-badges">
+        <span class="cover-badge">講師：何明信 成大環醫所／職安衛技師</span>
+        <span class="cover-badge">對象：職業衛生管理師／職安衛專業人員</span>
+        <span class="cover-badge">使用教材與國際文獻，圖表點擊可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== P.2 講師簡介與課程目錄 ==================== -->
+  <section class="slide" data-title="P.2 講師簡介與教材章節地圖" data-note="介紹講師背景，並向學員說明本簡報完全按照原教材《第三十六章 工業毒物學概論》壹～捌的章節順序展開，同時在第柒節後無縫接軌『PEL/OEL 理解』30 分鐘專題內容，所有錯誤處均以紅色『勘誤』標籤即時修正並備註來源。">
+    <div class="slide-header">
+      <div><span class="unit-tag">課程導覽</span><h2 class="slide-title">講師簡介 × 全章目錄結構（依教材順序）</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-12">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,rgba(15,61,110,0.08),rgba(2,132,199,0.06));">
+          <div style="width:76px;height:76px;border-radius:50%;background:var(--accent-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.85em;font-weight:900;margin-bottom:10px;">Ho</div>
+          <h3 style="font-size:1.22em;justify-content:center;">何明信 講師</h3>
+          <p style="font-weight:700;color:var(--accent-secondary);">職安衛技師｜資深勞檢員（30 年）</p>
+          <p style="font-size:0.84em;">成大環醫所<br>歷任製造、營造、化工職衛（退休）</p>
+          <p style="font-size:0.82em;margin-top:4px;">📧 msho7336959@gmail.com</p>
+        </div>
+        <div class="card">
+          <h3>本簡報章節順序（對應教材 pp. 835–850 ＋ OEL 專章）</h3>
+          <div class="grid-2" style="gap:8px;margin-top:4px;">
+            <ul>
+              <li><strong>壹、何謂「毒」</strong>（P.3–P.6）：概論、毒性作用、五大影響因子</li>
+              <li><strong>貳、劑量－效應關係</strong>（P.7–P.8）：Dose-Effect/Response、NOAEL/BMDL</li>
+              <li><strong>參、吸收、分布、代謝與排泄</strong>（P.9–P.15）：ADME 全圖、呼吸/皮膚/腸胃、增毒迷思、BEI</li>
+              <li><strong>肆、重金屬與其毒性效應</strong>（P.16–P.17）：九大系統損傷與重金屬不代謝勘誤</li>
+            </ul>
+            <ul>
+              <li><strong>伍、有機溶劑與其毒性效應</strong>（P.18–P.19）：神經、肝腎、苯 vs 甲苯造血勘誤</li>
+              <li><strong>陸、粒狀物與其毒性效應</strong>（P.20–P.21）：五大沉積機制與奈米微粒曲線</li>
+              <li><strong>柒、職業衛生應用＋<span style="color:var(--accent-oel);">PEL/OEL概念</span></strong>（P.22–P.31）：風險評估、POD/BMD/UF、暴露統計、實務限制</li>
+              <li><strong>捌、SDS 與標示＋研討／勘誤</strong>（P.32–P.38）：115 年修法、問題研討、全章勘誤表、參考文獻</li>
+            </ul>
+          </div>
+          <div class="callout teal" style="margin-top:8px;">
+            <strong>使用提示：</strong>所有圖表均取參考資料中原書與期刊文獻，<strong>點擊圖片可放大檢視</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>第三十六章 工業毒物學概論（含 OEL 專章）</span><span>P.2 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.3 壹、何謂「毒」與毒物學概論 ==================== -->
+  <section class="slide" data-title="壹、何謂「毒」與毒物學概念" data-note="對應原教材 p.835『壹、何謂「毒」』與『一、毒物學概論』。務必糾正 Paracelsus 國籍為瑞士醫師／煉金術師（招名威, 2023, p.31），並幫學員釐清 Toxicant vs Toxin 及 Hazard vs Risk。">
+    <div class="slide-header">
+      <div><span class="unit-tag">壹、何謂「毒」？</span><h2 class="slide-title">何謂「毒」、毒物學概論與詞彙</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>毒物學字源與 Paracelsus 名言</h3>
+          <ul>
+            <li><strong>Toxicology 字源：</strong>字首源自希臘文 <em>toxikon</em>（箭矢浸泡之毒液），字尾 <em>ology</em> 為研究學問。</li>
+            <li><strong>毒理學之父 Paracelsus (1493–1541)：</strong><br><span class="errata-pill">勘誤</span>原教材寫「德國醫師」，實出生於瑞士 Einsiedeln，應為<strong>瑞士醫師／煉金術師</strong>（招名威, 2023, p.31）。</li>
+          </ul>
+          <div class="callout" style="margin-top:8px; color:red; font-size:16px;">
+              「所有物質皆有毒性，<strong>劑量 (Dose)</strong> 決定該物質為毒還是藥。」<br>
+            <small style="margin-top:8px; color:black; font-size:10px;">教材實例：短時間飲用過量水會導致水中毒（低血鈉）；阿斯匹靈過量則會造成胃出血。</small>
+          </div>
+        </div>
+        <div class="card">
+          <h3>工業毒物學範疇與 4 個重要詞彙</h3>
+          <ul>
+            <li><strong>工業毒物學目標：</strong>探討勞工受僱作業時之暴露方式、致毒機轉、劑量－反應關係與閾值劑量，據以訂定職業環境可接受暴露濃度（並考量多重暴露、健康、遺傳、生活嗜好等因素）。</li>
+            <li><strong>毒物 (Toxicant)</strong> vs. <strong>毒素 (Toxin)</strong>：前者指人造／工業化學品或混合物（如苯、鉛），後者指生物體產生（如蛇毒、肉毒桿菌毒素）。</li>
+            <li><strong>危害 (Hazard)</strong> vs. <strong>風險 (Risk)</strong>：物質的毒性（傷害潛力）與是否造成危害不同—-密封隔絕即不構成毒性傷害。<br> <strong style="margin-top:8px; color:red; font-size:16px;">風險 = 危害 × 暴露</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>壹、何謂「毒」｜對照原教材 p.835</span><span>P.3 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.4 壹-二、毒性作用 ==================== -->
+  <section class="slide" data-title="壹-二、毒性作用與暴露時間" data-note="對應原教材 pp.835–836『二、毒性作用』。強調生理恆定狀態 (Homeostasis)、可逆 vs 不可逆毒性，以及急性毒性的標準時間界線為『24 小時內單次或多次暴露』，而非僅『單次高濃度』。">
+    <div class="slide-header">
+      <div><span class="unit-tag">壹、何謂「毒」｜教材 pp.835–836</span><h2 class="slide-title">二、毒性作用：恆定補償、可逆性與暴露時間分類</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="callout teal">
+          <strong>恆定狀態 (Homeostasis)：</strong>生物體受外來物質刺激時會啟動生理補償、代謝變化或行為適應；一旦超出負荷，即產生<strong>不良健康效應 (Adverse health effects)</strong>。
+        </div>
+        <div class="callout warn">
+          <strong>可逆 vs. 不可逆毒性：</strong>中止暴露並治療休養後可恢復正常者為<strong>可逆</strong>；造成永久性器官傷害者（如再生力差之<strong>神經系統</strong>）為<strong>不可逆</strong>。
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>暴露時間分類</th><th>標準毒理定義與備註</th><th>教材與職場代表實例</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>急性 (Acute)</strong></td>
+            <td><span class="errata-pill">勘誤</span>原教材寫「單次高濃度暴露」，標準定義為 <strong>24 小時內單次或多次暴露</strong>。</td>
+            <td><strong>砷化氫</strong>（半導體業強烈溶血→急性腎衰竭）、神經毒氣<strong>沙林</strong>（有機磷）、<strong>無機氰化物</strong>、高濃度 <strong>TMAH（氫氧化四甲基銨，25% 經皮致命）</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>亞急性 (Subacute)</strong></td>
+            <td>重複暴露 <strong>&le; 1 個月</strong>（常見試驗 14–28 天）。</td>
+            <td>短期趕工於未設有效排氣通風裝置重複接觸高揮發性有機溶劑。</td>
+          </tr>
+          <tr>
+            <td><strong>亞慢性 (Subchronic)</strong></td>
+            <td>重複暴露 <strong>1 至 3 個月</strong>（常見 90 天試驗）。</td>
+            <td>新產線連續數月暴露正己烷出現早期神經傳導異常。</td>
+          </tr>
+          <tr>
+            <td><strong>慢性 (Chronic)</strong></td>
+            <td>長期重複暴露 <strong>&gt; 3 個月</strong>（數年至數十年低劑量累積）。</td>
+            <td><strong>石綿肺/矽肺症 (Asbestosis/Silicosis)</strong>（長期累積始現肺功能損害）、職業性<strong>致癌物質</strong>（潛伏期長）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>壹、何謂「毒」｜對照原教材 pp.835–836</span><span>P.4 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.5 壹-三、影響毒性作用的因子 (一~四) ==================== -->
+  <section class="slide" data-title="P.5 壹-三、影響毒性作用的因子（暴露/宿主/毒物/環境）" data-note="原教材 pp.836–837『三、影響毒性作用的因子』之(一)至(四)。這兩頁集中了三個重要勘誤：液態汞蒸發/揮發（非昇華）、G6PD 誘發溶血為萘與苯胺（非萘胺與砷化氫）、固態鉛塊具手口食入風險。">
+    <div class="slide-header">
+      <div><span class="unit-tag">壹、何謂「毒」? </span><h2 class="slide-title">三、影響毒性作用的因子（一）～（四）</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>(一) 暴露因素（時間、頻率、途徑）</h3>
+          <ul>
+            <li>暴露時間與頻率決定總暴露量；重複低劑量接觸仍會累積致慢性中毒。</li>
+            <li><strong>同物質不同途徑吸收落差極大：</strong><br><span class="errata-pill">勘誤</span>教材稱液態無機汞「昇華」屬物理狀態變化錯誤，宜修正為<strong>蒸發／揮發 (Vaporization)</strong>（固態直接轉氣態才叫昇華）。</li>
+            <li><strong>元素汞 (Hg<sup>0</sup>)</strong> 吸入吸收率達 70–80%，食入幾乎不吸收 (&lt;0.01%)；<strong>無機汞鹽 (HgCl<sub>2</sub>)</strong> 食入吸收率約 2–15% 且具腐蝕與腎毒性；<strong>有機汞</strong>則可經皮膚吸收（Williams et al., 2000 Ch.16；招名威, 2023 Ch.10）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>(二) 宿主因素（物種、性別、年齡、健康、遺傳）</h3>
+          <ul>
+            <li><strong>物種、性別、年齡、健康狀況：</strong>代謝酵素活性、內分泌及防禦力差異（中老年代謝下降；新生兒／幼兒酵素未成熟）。</li>
+            <li><strong>遺傳因素（G6PD 缺乏症／蠶豆症）：</strong><br><span class="errata-pill">勘誤</span>原教材 p.837 寫接觸「萘胺與砷化氫」會導致溶血性貧血有誤！<strong>2-萘胺</strong>是典型膀胱致癌物，且砷化氫對一般人亦會嚴重溶血；正確誘發 G6PD 溶血之工業毒物為<strong>萘 (Naphthalene) 與苯胺 (Aniline)</strong>（Williams et al., 2000 Table 1.11, p.25；招名威, 2023, p.98）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>(三) 毒物因素（物態、溶解性、化學結構、粒徑）</h3>
+          <ul>
+            <li>同劑量下一般氣體較液體易吸收，固體經粉碎粒徑變小吸收加快。</li>
+            <li><span class="errata-pill">勘誤</span>原教材稱「固態鉛塊沒有危險性」過於簡化，應修正為：<strong>完整固態時吸入風險極低，但仍具接觸後「手口食入」污染風險</strong>（切割鉛粉塵具中等危害；受熱鉛燻煙毒性較強）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>(四) 環境因素（氣壓、溫度、濕度）</h3>
+          <ul>
+            <li>高溫、高濕環境易使皮膚流汗潮濕、表層微血管擴張血流增加，大幅促進化學品經皮吸收。</li>
+            <li>皮膚若有機械擦傷或化學受損，角質層屏障失效，吸收量更急劇上升。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>壹、何謂「毒」｜對照原教材 pp.836–837</span><span>P.5 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.6 壹-三(五)、多重暴露因素 ==================== -->
+  <section class="slide" data-title="P.6 壹-三(五)、多重暴露：交互作用" data-note="原教材 pp.837–838『(五)多重暴露因素』。此處是全章錯誤密度最高處之一：漏列『增強作用』、誤植『錫』解汞毒、誤植『二硫基丙醇』與『有機氣』，務必逐一釐清。">
+    <div class="slide-header">
+      <div><span class="unit-tag">壹、何謂「毒」？</span><h2 class="slide-title">(五) 多重暴露因素：四種交互作用</h2></div>
+    </div>
+    <div class="slide-body">
+      <table class="data-table">
+        <thead>
+          <tr><th>交互作用類型</th><th>比喻</th><th>工業毒理經典實例（Williams et al., 2000 Table 1.8）</th><th>原教材 p.838 備註</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>相加作用<br>(Additive)</strong></td>
+            <td><strong>2 + 3 = 5</strong></td>
+            <td><strong>有機氯</strong>與含氯溶劑對肝臟毒性；有機磷農藥對乙醯膽鹼酯酶抑制；同標靶器官有機溶劑混合（對應《容許暴露標準》第 9 條）。</td>
+            <td><span class="errata-pill">勘誤</span>教材 p.838 誤植「有機<strong>氣</strong>」，應修正為「有機<strong>氯</strong>」。</td>
+          </tr>
+          <tr>
+            <td><strong>協同作用<br>(Synergistic)</strong></td>
+            <td><strong>2 + 3 = 20</strong></td>
+            <td><strong>石綿 ＋ 吸菸</strong>（肺癌風險大幅倍增）；酒精／吸菸與咀嚼檳榔對口腔癌作用。</td>
+            <td><span class="errata-pill">勘誤</span>教材誤列「酒精＋CCl<sub>4</sub>」（屬增強）及「codeine＋安非他命」（屬藥物濫用，非工業毒物）。</td>
+          </tr>
+          <tr>
+            <td><strong>增強作用<br>(Potentiation)</strong></td>
+            <td><strong>0 + 2 = 10</strong></td>
+            <td><strong>飲酒（酒精在此劑量下本身非肝毒物）＋ 四氯化碳 (CCl<sub>4</sub>)</strong>，大幅放大 CCl<sub>4</sub> 肝毒性。</td>
+            <td><span class="errata-pill">勘誤</span>教材<strong>漏列</strong>此分類！</td>
+          </tr>
+          <tr>
+            <td><strong>拮抗作用<br>(Antagonism)</strong></td>
+            <td><strong>4 + 6 = 2</strong></td>
+            <td><strong>硒 (Selenium, Se)</strong> 拮抗汞毒；有機磷中毒以阿托品 (Atropine) 解毒；螯合劑 <strong>BAL（二巰基丙醇）</strong>、鉛中毒第一線 <strong>EDTA / DMSA</strong>。</td>
+            <td><span class="errata-pill">勘誤</span>原誤植「<strong>錫 (Sn)</strong>」解汞毒；BAL 誤植「二硫基丙醇」，且 <strong>BAL 禁用於甲基汞中毒</strong>（會增加腦部蓄積；Williams et al., 2000, p.330）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>壹、何謂「毒」｜對照原教材 pp.837–838</span><span>P.6 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.7 貳、劑量-效應 vs 劑量-反應 ==================== -->
+  <section class="slide" data-title="貳、劑量－效應 vs 劑量－反應與閾值圖解" data-note="對應教材 pp.838–839『貳、劑量-效應關係』。先用圖 1.2（Williams et al., 2000）取代原教材 p.847 嚴重重疊截斷的圖，並清楚釐清 Dose-Effect（個體嚴重度）與 Dose-Response（群體發生率）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">貳、劑量－效應關係｜教材 pp.838–839</span><h2 class="slide-title">劑量－效應 vs. 劑量－反應與「閾值」</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout warn">
+        <span class="errata-pill">勘誤</span>原教材 p.838 將 <em>dose-response</em> 一律譯為「劑量-效應關係」，未區分個體與群體層次，且 p.847 原圖 1 與圖 2 嚴重重疊圖。下右圖改採權威原著 Williams et al. (2000) 清晰圖示。
+      </div>
+      <div class="grid-fig">
+        <div class="card">
+          <h3>名詞區分</h3>
+          <ul>
+            <li><strong style="color:red">劑量－效應 (Dose-Effect)：</strong>針對<strong>單一個體</strong>，隨劑量增加而呈現連續性、漸進式的症狀嚴重度變化（例：同一勞工血鉛上升 → 疲倦 → 貧血 → 垂腕）。</li>
+            <li><strong style="color:red" >劑量－反應 (Dose-Response)：</strong>針對<strong>一群暴露對象</strong>，在特定劑量下出現「有或無」毒性結果的<strong>群體發生百分比 (%)</strong>（即 S 型曲線與 LD<sub>50</sub>）。</li>
+          </ul>
+          <h3 style="margin-top:10px;">非致癌性毒物的「臨界劑量 (Threshold)」</h3>
+          <p>動物實驗透過控制飼料、溫濕度、品種、性別與暴露途徑，觀察單一因子因果關係。非致癌性效應（肝、腎、神經、生殖等）存在<strong>無效應區 (No Effect Region)</strong>，閾值劑量可作為推論職業暴露限值之基礎。</p>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_06_dose_response_threshold.png" alt="劑量反應曲線與閾值圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：劑量－反應 S 型曲線與閾值 (Threshold)</strong><br>來源：Williams et al. (2000), <em>Principles of Toxicology</em>, Fig. 1.2, p.16（取代原教材 p.847 圖）</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>貳、劑量－效應關係｜對照原教材 pp.838, 847</span><span>P.7 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.8 貳、關鍵參數與互動曲線 ==================== -->
+  <section class="slide" data-title="貳、劑量參數、曲線形態與致癌無閾值" data-note="對應教材 pp.838–839 五大參數（NOEL, LOEL, NOAEL, LOAEL, LD50/LC50）。比較有閾值 S 型曲線與致癌物無閾值線性模式，並搭配 Williams et al. (2000) Fig. 1.3 展示多種曲線形態（含 U 型毒物興奮效應 Hormesis）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">貳、劑量－效應關係｜教材 pp.838–839</span><h2 class="slide-title">五大劑量參數、曲線形態與致癌無閾值</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="btn-group">
+        <button class="btn-chip active" onclick="setDoseMode('threshold', this)">有閾值（非致癌 S 型曲線）</button>
+        <button class="btn-chip" onclick="setDoseMode('cancer', this)">無閾值（如：基因毒性致癌物線性模式）</button>
+      </div>
+      <div class="grid-3" style="align-items:stretch;">
+        <div class="card" style="padding:8px;display:flex;flex-direction:column;justify-content:center;">
+          <svg id="doseSvg" viewBox="0 0 440 250" width="100%" height="230" aria-label="劑量反應曲線圖">
+            <line x1="50" y1="208" x2="415" y2="208" stroke="currentColor" stroke-width="2"/>
+            <line x1="50" y1="20" x2="50" y2="208" stroke="currentColor" stroke-width="2"/>
+            <text x="232" y="238" text-anchor="middle" font-size="11.5" fill="currentColor" font-weight="700">劑量 (mg/kg，對數尺度) </text>
+            <text x="16" y="118" text-anchor="middle" font-size="11.5" fill="currentColor" font-weight="700" transform="rotate(-90 16 118)">群體反應百分比 (%)</text>
+            <g id="svgThreshold">
+              <path d="M 60 206 L 138 206 C 175 206, 205 148, 235 114 C 265 80, 295 28, 348 26 L 405 26" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+              <line x1="50" y1="114" x2="235" y2="114" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="1.5"/>
+              <line x1="235" y1="114" x2="235" y2="208" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="1.5"/>
+              <circle cx="235" cy="114" r="5" fill="#dc2626"/>
+              <text x="244" y="111" font-size="11.5" fill="#dc2626" font-weight="700">LD₅₀ / LC₅₀ (50%)</text>
+              <circle cx="138" cy="205" r="5" fill="#0d9488"/>
+              <text x="110" y="191" font-size="10.5" fill="#0d9488" font-weight="700">NOAEL</text>
+              <circle cx="170" cy="196" r="5" fill="#d97706"/>
+              <text x="174" y="184" font-size="10.5" fill="#d97706" font-weight="700">LOAEL</text>
+            </g>
+            <g id="svgCancer" style="display:none;">
+              <line x1="50" y1="208" x2="395" y2="34" stroke="#dc2626" stroke-width="3.5"/>
+              <circle cx="50" cy="208" r="5" fill="#dc2626"/>
+              <text x="66" y="192" font-size="11.5" fill="#dc2626" font-weight="700">理論上無安全閾值 (0 劑量 = 0 風險)</text>
+              <text x="192" y="102" font-size="11.5" fill="#0284c7" font-weight="700">極低劑量仍具機率性致癌的風險</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card" id="doseExplain">
+          <h3>教材五大參數</h3>
+          <ul>
+            <li><strong>NOEL / LOEL：</strong>不造成／引發「任何指標生物反應」之最高／最低劑量。</li>
+            <li><strong>NOAEL / LOAEL：</strong>不造成／引起「不良毒性效應」之最高／最低劑量。</li>
+            <li><strong>LD<sub>50</sub> / LC<sub>50</sub>：</strong>半數致死劑量／濃度（僅作爲急性劇毒強度比較，<strong style="color:red">不可直接當安全標準</strong>）。</li>
+          </ul>
+          <p style="margin-top:6px;"><span class="errata-pill">勘誤</span>原教材 p.847 單位誤植 <code>mg/Kg</code>（公斤符號 <code>k</code> 應小寫），且漏提致癌物無閾值模式。</p>
+        </div>
+        <div class="fig-card compact">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_07_dose_response_shapes.png" alt="多種劑量反應曲線形態" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：曲線形態差異</strong>（線性/次線性/超線性及 U 型 Hormesis）<br>來源：Williams et al. (2000), Fig. 1.3, p.16</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>貳、劑量－效應關係｜對照原教材 pp.838–839, 847</span><span>P.8 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.9 參、ADME 全景圖 ==================== -->
+  <section class="slide" data-title="參、ADME 體內旅程全景（原教材圖 2）" data-note="對應原教材 p.839『參、吸收、分布、代謝與排泄』與 p.847 圖 2。我們將原教材 p.847 的圖 2 乾淨擷取呈現，讓學員一眼看懂食入、吸入、皮膚接觸如何匯入血液與淋巴，再經肝、腎、肺、脂肪、骨骼分布與排泄。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、吸收、分布、代謝與排泄｜教材 pp.839, 847</span><h2 class="slide-title">毒物進出人體的四大處理關卡（ADME 毒物動力學概念）</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>毒物動力學 (ADME) 核心骨架</h3>
+          <ul>
+            <li><strong style="color:red">A 吸收 (Absorption)：</strong>毒物突破人體外在障壁進入體內——職場三大主要路徑為<strong>吸入、皮膚接觸、食入</strong>。</li>
+            <li><strong style="color:red">D 分布 (Distribution)：</strong>隨血液與淋巴循環運往組織液、標靶器官，或滯留於<strong>脂肪組織、骨骼</strong>等倉庫。</li>
+            <li><strong style="color:red">M 代謝 (Metabolism)：</strong>主要在<strong>肝臟</strong>進行生物轉化（改變水溶性），但可能也會<strong>生物活化／增毒</strong>。</li>
+            <li><strong style="color:red">E 排泄 (Excretion)：</strong>主要經<strong>腎臟（尿液）、肺（呼氣）、肝膽（糞便）</strong>排除，通常亦為生物偵測窗口。</li>
+          </ul>
+          <div class="callout teal" style="margin-top:8px;">
+            <strong>觀念區分：</strong><em>毒物動力學 (Toxicokinetics)</em> 探討「身體對毒物做了什麼 (ADME)」；<em>毒物效應學 (Toxicodynamics)</em> 探討「毒物對身體做了什麼」。
+          </div>
+        </div>
+        <div class="fig-card tall">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_01_adme_routes.png" alt="毒物進入人體的主要管道與排泄途徑" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>原教材圖 2：毒物進入人體的主要管道與代謝與排泄等途徑</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.839, 847</span><span>P.9 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.10 參-一(一)、呼吸道暴露與吸收 ==================== -->
+  <section class="slide" data-title="P.10 參-一(一)、經由呼吸道的暴露與吸收（圖 3 + Kuempel 圖 1）" data-note="對應原教材 pp.839–840『(一)經由呼吸道的暴露與吸收』與圖 3。同步對照 Kuempel et al. (2015) Fig. 1 彩色解剖圖，並指出原教材兩處概念不精準處：氣膠 (aerosol) 為總稱，以及靜息呼吸 12–20 次/分與重體力勞動換氣量倍增。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、吸收｜教材 pp.839–840, 848</span><h2 class="slide-title">一(一) 經由呼吸道的暴露與吸收：最快速直接的途徑</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3" style="align-items:stretch;">
+        <div class="card">
+          <h3>氣體與蒸氣的吸收關鍵</h3>
+          <ul>
+            <li><strong>水溶性決定作用深度：</strong>
+              <ul>
+                <li><strong style="color:red">親水性</strong>（如氨氣、氯化氫、乙醇）：易溶於鼻咽黏膜薄水層吸收 → 立即刺痛警訊。</li>
+                <li><strong style="color:red">親脂性／低水溶性</strong>（如苯、光氣、NO<sub>2</sub>）：直入肺泡微血管，擴散極快（低水溶性刺激氣體易致遲發性肺水腫）。</li>
+              </ul>
+            </li>
+            <li><strong>血中運送：</strong>親水性溶於血漿（乙醇）；親脂性附著血漿蛋白（苯）。</li>
+            <li><span class="errata-pill">勘誤</span>原教材將「燻煙、粉塵、氣膠」並列，實則<strong>氣膠 (Aerosol)</strong> 為總稱；成人靜息呼吸為 <strong>12–20 次/分</strong>，且重體力作業換氣量可倍增數倍，直接拉高吸入總劑量。</li>
+          </ul>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_02_respiratory.png" alt="原教材圖3 呼吸系統示意圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>原教材圖 3：呼吸系統三區示意圖</strong><br>頭區（鼻腔到咽喉）、氣管/支氣管區、肺泡區</div>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_09_kuempel_resp_regions.png" alt="Kuempel 2015 呼吸系統解剖區域" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>文獻對照：呼吸系統分區與微血管交換床</strong><br>來源：Kuempel et al. (2015), Fig. 1, p.S22</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.839–840, 848</span><span>P.10 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.11 參-一(二)、經由皮膚的暴露與吸收 ==================== -->
+  <section class="slide" data-title="P.11 參-一(二)、經由皮膚的暴露與吸收（原教材圖 4）" data-note="對應原教材 p.840『(二)經由皮膚的暴露與吸收』與 p.848 圖 4。結合現場實務提醒法規『皮』標記與 ACGIH 2026 新增的 TLV-SL（表面限值）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、吸收｜教材 pp.840, 848</span><h2 class="slide-title">一(二) 經由皮膚的暴露與吸收：角質層障壁與「皮」字警訊</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>皮膚構造與兩大穿透途徑</h3>
+          <ul>
+            <li><strong>主要障壁：</strong>表皮最外層之<strong>角質層</strong>（15–20 層無細胞核死亡細胞）。</li>
+            <li><strong>途徑一（細胞間親脂擴散）：</strong>絕大部分為<strong>親脂性物質</strong>（有機溶劑、殺蟲劑等）。</li>
+            <li><strong>途徑二（直接破壞角質層）：</strong>具腐蝕性之強酸、強鹼直接破壞細胞進入體內。</li>
+            <li><strong>附屬結構通道與促進因子：</strong>毛囊、汗腺形成通道；機械外傷、熱力、化學受損、皮膚疾病、流汗潮濕均大幅提升經皮吸收。</li>
+          </ul>
+          <div class="callout warn" style="margin-top:8px;">
+            <strong>實務延伸：</strong><span class="law-pill">法規</span>《容許暴露標準》附表一標註「<strong>皮</strong>」字（如 TMAH、DMF、酚類、二硫化碳、苯胺）代表單測空氣會嚴重低估暴露；<strong>ACGIH (2026)</strong> 亦新增 <strong>TLV-SL（表面限值）</strong>規範表面殘留接觸。
+          </div>
+        </div>
+        <div class="fig-card tall">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_03_skin.png" alt="原教材圖4 皮膚截面示意圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>原教材圖 4：皮膚截面示意圖</strong><br>角質層、表皮、真皮、皮下組織與毛囊／汗腺附屬通道（教材 p.848）</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.840, 848</span><span>P.11 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.12 參-一(三)、經由腸胃道的吸收 ==================== -->
+  <section class="slide" data-title="P.12 參-一(三)、經由腸胃道的吸收（原教材圖 5）" data-note="對應原教材 p.840『(三)經由腸胃道的吸收』與 p.849 圖 5。務必補充原教材遺漏的解剖生理重點：約 90% 吸收發生於小腸（Kent 譯本 p.49）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、吸收｜教材 pp.840, 849</span><h2 class="slide-title">一(三) 經由腸胃道的吸收：手口污染與小腸吸收</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>工廠裡毒物如何進到腸胃道？</h3>
+          <ul>
+            <li><strong>污染飲食與手口行為：</strong>於作業場所進食、喝水、嚼檳榔、抽菸（沾附手指或菸嘴直接吞入）。</li>
+            <li><strong>黏液纖毛清除後吞嚥：</strong>上呼吸道纖毛排出的粉塵微粒隨痰液吞入消化道。</li>
+            <li><strong>跨膜吸收機制：</strong>擴散通過細胞膜脂質層、孔隙過濾、主動運輸、細胞胞飲作用。</li>
+          </ul>
+          <div class="callout teal" style="margin-top:8px;">
+            <span class="errata-pill">勘誤補充</span>原教材未指出主要吸收部位——腸胃道吸收約 <strong>90% 發生於小腸</strong>（因小腸內壁具大量絨毛凸起，表面積大且停留時間長；Kent 譯本 p.49）。
+          </div>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_04_intestine_villi.png" alt="原教材圖5 小腸絨毛截面示意圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>教材圖 5：小腸絨毛截面示意圖</strong><br>大量絨毛與微血管網大幅擴大吸收表面積（教材 p.849）</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.840, 849</span><span>P.12 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.13 參-二、毒物在身體內的分布 ==================== -->
+  <section class="slide" data-title="P.13 參-二、毒物在身體內的分布與蓄積" data-note="對應原教材 pp.840–841『二、毒物在身體內的分布』。整理滲透微血管的影響因子、兩大生理障壁（血腦障壁、胎盤障壁）、半衰期定義，以及脂肪組織與骨骼兩大毒物蓄積倉庫。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、分布｜教材 pp.840–841</span><h2 class="slide-title">二、毒物在身體內的分布、生理障壁與器官蓄積</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:red">分布決定因子與兩大生理障壁</h3>
+          <ul>
+            <li><strong>微血管滲透影響因子：</strong>濃度梯度、分子量、脂溶性與極性（<strong>分子越小、非極性者越易進入器官</strong>）。</li>
+            <li><strong>組織親和力：</strong>親水性毒物迅速分布於含水量高之體液與細胞；親脂性毒物迅速進入脂肪含量高之組織。</li>
+            <li><strong>(一) 血腦障壁 (BBB)：</strong>阻擋大分子與親水性毒物，但<strong>親脂性神經毒物</strong>（有機汞、有機溶劑、麻醉劑、殺蟲劑、四乙基鉛）仍可穿透。</li>
+            <li><strong>(二) 胎盤障壁：</strong>具阻礙效應，但親脂性毒物（如多氯聯苯）仍可進入胎兒體內。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:red">滯留半衰期與「毒物儲存倉庫」</h3>
+          <ul>
+            <li><strong>半衰期 (Half-life)：</strong>指 50% 毒性物質自組織或器官中清除所需的時間。</li>
+            <li><strong>脂肪組織：</strong>血管通透率與生物轉化率低，易長期累積高脂溶性毒物（如戴奧辛、多氯聯苯）；若沉積於腦部或周邊神經<strong>髓鞘質</strong>極為危險。</li>
+            <li><strong>骨骼組織：</strong>骨骼代謝吸收鈣質的生理活動，會將性質相近之<strong>重金屬（如鉛 Pb）</strong>與氟帶入骨骼長期蓄積（懷孕或骨質疏鬆時可能再度釋入血液）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.840–841</span><span>P.13 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.14 參-三、毒性物質的代謝（生物轉化） ==================== -->
+  <section class="slide" data-title="P.14 參-三、毒性物質的代謝：Phase I 增毒迷思（Williams 圖 3.4）" data-note="對應原教材 p.841『三、毒性物質的代謝』。這頁用 Williams et al. (2000) Fig. 3.4 直接視覺化推翻原教材『第一階段主要目的是降低毒性』的觀念偏差：Phase I 常產生高化學活性的增毒中間物，Phase II 結合反應才是真正降低反應性並促進水溶性排除的關鍵。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、代謝｜教材 p.841</span><h2 class="slide-title">三、毒性物質的代謝（生物轉化）：破解肝臟必解毒迷思！</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout danger">
+        <span class="errata-pill">勘誤</span>原教材 p.841 稱第一階段生物轉化「主要目的是降低毒性」有偏差！Phase I 導入極性官能基時，常造成<strong>生物活化／增毒 (Bioactivation)</strong>，反使反應活性升高並攻擊蛋白質或 DNA！
+      </div>
+      <div class="grid-fig">
+        <div class="card">
+          <h3 style="color:red">兩階段生物轉化（肝臟為主）</h3>
+          <ul>
+            <li><strong>第一階段 (Phase I)：</strong>經 CYP450 等酵素進行<strong>氧化、還原、水解</strong>，導入或暴露極性官能基——<em>常為增毒步驟</em>：
+              <ul>
+                <li><strong>正己烷</strong> &rarr; <strong>2,5-己二酮</strong>（真正破壞周邊神經軸突）</li>
+                <li><strong>甲醇</strong> &rarr; <strong>甲醛 &rarr; 甲酸</strong>（視神經損傷、失明與酸中毒）</li>
+                <li><strong>苯</strong> &rarr; <strong>環氧化物／苯醌類</strong>（攻擊骨髓造血幹細胞）</li>
+                <li><strong>四氯化碳 (CCl<sub>4</sub>)</strong> &rarr; 自由基（劇烈肝細胞壞死）</li>
+              </ul>
+            </li>
+            <li><strong>第二階段 (Phase II 結合反應)：</strong>接上水溶性生物分子（葡萄糖醛酸、<strong>穀胱甘肽 GSH</strong>、硫酸根），真正降低活性並利於腎／膽汁排出。</li>
+          </ul>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_08_biotransformation_balance.png" alt="Phase I 與 Phase II 反應活性與排泄難易平衡圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：外來物代謝之「化學反應活性 vs. 排泄難易度」</strong><br>Phase I 產物活性反而升高，須經 Phase II 結合方降毒排泄。<br>來源：Williams et al. (2000), Fig. 3.4, p.61</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 p.841</span><span>P.14 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.15 參-四、毒性物質的排泄與生物偵測 ==================== -->
+  <section class="slide" data-title="P.15 參-四、毒性物質的排泄與生物偵測 BEI" data-note="對應原教材 pp.841–842『四、毒性物質的排泄』。將呼氣、尿液、糞便三大排泄途徑直接銜接至職安衛實務的生物暴露指標 (BEI) 與《勞工健康保護規則》特別危害健康檢查。">
+    <div class="slide-header">
+      <div><span class="unit-tag">參、排泄｜教材 pp.841–842</span><h2 class="slide-title">四、毒性物質的排泄管道 × 職場生物偵測 (BEI)</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:red">人體三大主要排泄途徑</h3>
+          <ul>
+            <li><strong>腎臟（尿液）：</strong>負責多種<strong>水溶性毒物及代謝物</strong>的最主要排泄管道。</li>
+            <li><strong>肺臟（呼出氣體）：</strong>針對<strong>高度揮發性物質</strong>（如有機溶劑）與血中低溶解性氣體／蒸氣的重要快速清除管道。</li>
+            <li><strong>肝膽與腸胃道（糞便）：</strong>經膽汁或腸黏膜分泌之毒物／代謝物可隨糞便排出，或於腸胃道再吸收（腸肝循環）。</li>
+            <li><strong>次要途徑：</strong>毛髮、指甲自然生長、汗液與乳汁。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:red">實務應用：環境監測 vs. 生物偵測 (BEI)</h3>
+          <p>空氣採樣僅測「外部濃度」，無法反映經皮吸收、呼吸量差異或口罩密合度；<strong>生物偵測（尿、血、呼氣）</strong>直接反映體內吸收總劑量（Kuempel et al., 2015, p.S33）。</p>
+          <table class="data-table" style="margin-top:6px;">
+            <thead><tr><th>《勞工健康保護規則》特危作業</th><th>法定關鍵生物／臨床檢查</th></tr></thead>
+            <tbody>
+              <tr><td><strong>鉛作業</strong></td><td>血液中鉛（血鉛）</td></tr>
+              <tr><td><strong>正己烷作業</strong></td><td>尿中 2,5-己二酮 ＋ 周邊神經檢查</td></tr>
+              <tr><td><strong>鉻酸及其鹽類作業</strong></td><td>尿中鉻 ＋ 鼻黏膜／鼻中膈穿孔檢查</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>參、吸收、分布、代謝與排泄｜對照原教材 pp.841–842</span><span>P.15 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.16 肆、重金屬與其毒性效應 (一) ==================== -->
+  <section class="slide" data-title="P.16 肆、重金屬核心鐵律與神經/心血管/血液/免疫/骨骼" data-note="對應原教材 pp.842–843『肆、重金屬與其毒性效應』。首要拔除原教材 p.842『重金屬主要在肝臟代謝』的重大根本錯誤，再依序整理神經（含水俁病有機汞勘誤）、心血管、血液、免疫、骨骼系統損傷。">
+    <div class="slide-header">
+      <div><span class="unit-tag">肆、重金屬與其毒性效應｜教材 pp.842–843</span><h2 class="slide-title">重金屬危害 × 神經、心血管、血液、免疫與骨骼損傷</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout danger">
+        <span class="errata-pill" style="color:red">勘誤</span>原教材 p.842 稱「重金屬進入人體，主要在肝臟代謝」為<strong>根本毒理錯誤</strong>！重金屬為化學元素，人體酵素<strong>無法將元素代謝分解</strong>，而是與蛋白質（如金屬硫蛋白 MT）結合（部分元素僅價態轉換或如砷甲基化），蓄積於骨、腎、肝、腦後緩慢排出（招名威, 2023, p.332；Williams et al., 2000, pp.328–330）。
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:darkred">(一) 神經系統（多為不可逆損傷）</h3>
+          <ul>
+            <li><strong>鉛 (Pb)：</strong>急性大量暴露引起<strong>急性腦病變</strong>（頭痛、精神紊亂、昏迷、妄想，兒童尤甚）；慢性亦致周邊運動神經病變（垂腕症）。</li>
+            <li><strong>水俁病：</strong><span class="errata-pill">勘誤</span>應大寫 <strong>Minamata disease</strong>，並明確指出致病物為<strong>有機汞（甲基汞）</strong>——早期四肢/臉/舌感覺異常，惡化見震顫、運動失調、發音不良、視野縮小、聽力損失。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:darkred">(二) 心血管、(六) 血液、(七) 免疫、(八) 骨骼</h3>
+          <ul>
+            <li><strong>心血管：</strong>中老年暴露<strong>鉛</strong>致血壓升高；動物食入<strong>鎘</strong>亦致高血壓。</li>
+            <li><strong>血液：</strong><strong>鉛</strong>抑制血紅素合成並縮短紅血球壽命，引發貧血。</li>
+            <li><strong>免疫：</strong>鎘、鉛、鎳、金、汞引起免疫抑制；鉛與汞可能引發自體免疫。</li>
+            <li><strong>骨骼：</strong><strong>鎘 (Cd)</strong> 長期暴露干擾鈣代謝，引發骨痛與骨質疏鬆之<strong>痛痛病</strong>；鉛亦取代鈣蓄積於骨骼。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>肆、重金屬與其毒性效應｜對照原教材 pp.842–843</span><span>P.16 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.17 肆、重金屬與其毒性效應 (二) ==================== -->
+  <section class="slide" data-title="P.17 肆、重金屬之肝腎、呼吸、皮膚與致癌效應" data-note="對應原教材 pp.842–843『肆、重金屬與其毒性效應』之(三)肝腎、(四)呼吸、(五)皮膚、(九)癌症。務必點出無機砷 IARC Group 1 確定致癌靶器官為肺、皮膚、膀胱（原教材誤列肝）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">肆、重金屬與其毒性效應｜教材 pp.842–843</span><h2 class="slide-title">重金屬之肝腎、呼吸、皮膚損傷與致癌標靶器官</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:darkred">(三) 肝臟與腎臟</h3>
+          <ul>
+            <li><strong>鎘 (Cd)：</strong>急性暴露可數小時內致實驗動物肝組織壞死／肝衰竭；吸入足量鎘燻煙或蒸氣引起<strong>急性腎小管壞死</strong>。</li>
+            <li><strong>砷 (As)：</strong>與蛋白質氫硫基 (-SH) 高度親和抑制酵素，並進入粒線體降低 ATP 生成。</li>
+            <li><strong>砷化氫 (AsH<sub>3</sub>)：</strong>低濃度即引發嚴重<strong>急性血管內溶血</strong>，大量血紅素阻塞腎小管導致<strong>急性腎小管壞死</strong>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:darkred">(四) 呼吸系統與 (五) 皮膚</h3>
+          <ul>
+            <li><strong>呼吸（六價鉻 Cr<sup>6+</sup>）：</strong>吸入高濃度致鼻發炎、<strong>鼻中膈穿孔</strong>，並提高氣喘與肺癌風險。</li>
+            <li><strong>皮膚直接接觸：</strong>
+              <ul>
+                <li>鉻酸鹽 → 皮膚呈黃色；硝酸銀 → 皮膚變黑。</li>
+                <li>砷 → 棕色細斑色素沉著。</li>
+                <li>含鎳合金（硬幣、珠寶、眼鏡）→ 接觸性皮膚過敏。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout danger">
+        <strong>(九) 癌症與 <span class="errata-pill">勘誤</span> 標靶器官修正：</strong>原教材 p.843 列砷致癌器官為「肝、皮膚、肺」有誤！依 IARC Group 1，<strong>無機砷之人類確定致癌靶器官為「肺、皮膚、膀胱」</strong>（肝癌僅屬有限證據）。另吸入性<strong>鎘</strong>及<strong>六價鉻</strong>化合物亦歸類為人類確定致癌物質 (Carcinogenic to humans)。
+      </div>
+    </div>
+    <div class="slide-footer"><span>肆、重金屬與其毒性效應｜對照原教材 pp.842–843</span><span>P.17 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.18 伍、有機溶劑與其毒性效應 (一) ==================== -->
+  <section class="slide" data-title="P.18 伍、有機溶劑：神經系統與肝腎毒性" data-note="對應原教材 p.843『伍、有機溶劑與其毒性效應』第 1、2 點。點出有機溶劑普遍具中樞神經抑制／麻醉特性，並舉台灣經典的正己烷（2,5-己二酮）與 DMF 實務案例。">
+    <div class="slide-header">
+      <div><span class="unit-tag">伍、有機溶劑與其毒性效應｜教材 p.843</span><h2 class="slide-title">有機溶劑（一）：神經系統抑制與肝腎毒性</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout">
+        <strong style="color:darkred">共同特性：</strong>有機溶劑對中樞神經系統多具抑制與麻醉作用，嚴重度視暴露程度與種類，可從輕微不適至全身麻醉甚至呼吸停止。
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:darkred">1. 神經系統毒性</h3>
+          <ul>
+            <li>抑制神經傳導、產生麻醉、神經系統障礙或神經炎。</li>
+            <li><strong>經典代表：</strong><strong>二硫化碳</strong>引起神經炎；<strong>甲醇</strong>（代謝為甲酸）影響視神經致失明；<strong>正己烷</strong>（代謝為 2,5-己二酮）引起手套－襪子型周邊神經麻木無力。</li>
+            <li>其他教材列舉：酒精、苯、氯化乙醇、二氯乙烷、汽油、二甲苯、三氯乙烯、丁醇、丙酮、酚、三氯甲烷等。<br></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:darkred">2. 肝臟與腎臟毒性</h3>
+          <ul>
+            <li><strong>肝臟傷害：</strong>引發噁心、嘔吐、發燒、黃疸與中毒性肝炎——如<strong>四氯化碳 (CCl<sub>4</sub>)、氯仿、三氯乙烯、四氯乙烷</strong>（實務亦須高度警惕具「皮」標記之 <strong>DMF</strong> 急性毒性肝炎）。</li>
+            <li><strong>腎臟傷害：</strong>有機溶劑致腎炎及腎病——如<strong>鹵化烴類</strong>、四氯化碳、乙二醇及其單醚類等。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>伍、有機溶劑與其毒性效應｜對照原教材 p.843</span><span>P.18 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.19 伍、有機溶劑與其毒性效應 (二) ==================== -->
+  <section class="slide" data-title="P.19 伍、有機溶劑：造血系統迷思破解與皮膚黏膜" data-note="對應原教材 pp.843–844『伍、有機溶劑與其毒性效應』第 3、4 點。此處為全章最致命的職場勘誤：甲苯並無造血／骨髓毒性！同時糾正二元醇誤譯及氯仿＝三氯甲烷重複並列。">
+    <div class="slide-header">
+      <div><span class="unit-tag">伍、有機溶劑與其毒性效應｜教材 pp.843–844</span><h2 class="slide-title">有機溶劑（二）：造血毒性與皮膚黏膜</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout danger">
+        <span class="errata-pill">勘誤</span>教材 p.843 將<strong>甲苯</strong>與「二元醇」列為造血毒性溶劑！另 p.844 將<strong>「氯仿」與「三氯甲烷」</strong>重複並列（實為同一化合物 CHCl<sub>3</sub>）、誤列固體殺菌劑「氯酚」及錯字「媒油」（應為煤油）。
+      </div>
+      <div class="grid-3">
+        <div class="card" style="border-top:4px solid var(--accent-danger);">
+          <h3 style="color:darkred">苯 (Benzene) — 骨髓殺手</h3>
+          <ul>
+            <li>經肝臟生物活化為苯醌等代謝物，直接破壞骨髓造血幹細胞。</li>
+            <li>導致<strong>再生不良性貧血、全血球減少與白血病</strong>（IARC Group 1）。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent-teal);">
+          <h3 style="color:darkred">甲苯 (Toluene) — 無骨髓毒性！</h3>
+          <ul>
+            <li>側鏈甲基易氧化為苯甲酸 → 馬尿酸排出，<strong>不具骨髓毒性</strong>（早期誤認係因商用甲苯摻雜「苯」不純物；Hodgson &amp; Levi p.275–276；Williams et al., 2000, p.380）。</li>
+            <li>真正具骨髓與生殖毒性者為<strong>乙二醇醚類 (Glycol ethers，如 EGME/EGEE)</strong>，非單純「二元醇」。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:darkred">4. 皮膚及黏膜毒性</h3>
+          <ul>
+            <li>溶解皮膚表面油脂保護膜，破壞屏障引發刺激、紅腫、發癢、紅斑或系統性經皮吸收。</li>
+            <li>刺激呼吸道黏膜致鼻黏膜出血、喉頭發炎、嗅覺喪失。</li>
+            <li>合併正名：<strong>三氯甲烷（俗稱氯仿，CHCl<sub>3</sub>）</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>伍、有機溶劑與其毒性效應｜對照原教材 pp.843–844</span><span>P.19 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.20 陸、粒狀物與五大沉積機制 ==================== -->
+  <section class="slide" data-title="P.20 陸、粒狀物（氣膠）與五大沉積機制（Kuempel 圖 3）" data-note="對應原教材 p.844『陸、粒狀物與其毒性效應』。透過 Kuempel et al. (2015) Fig. 3 圖解五大沉積機制，並明確糾正原教材『沈積』之循環定義（應為重力沉降）與漏列『靜電吸引』。">
+    <div class="slide-header">
+      <div><span class="unit-tag">陸、粒狀物與其毒性效應｜教材 p.844</span><h2 class="slide-title">粒狀污染物（氣膠）與呼吸道五大沉積機制</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>粒狀物定義與健康效應</h3>
+          <p><strong>粒狀污染物 (Particulate pollutant)</strong> 指懸浮於氣體中之液態或固態粒子，通稱<strong>氣膠 (Aerosol)</strong>（包含粉塵、燻煙、霧滴、纖維）。懸浮微粒可吸附多種有害物，引發咳嗽、氣喘加劇、呼吸道阻塞及心血管／呼吸道住院與死亡率上升。</p>
+          <h3 style="margin-top:8px;"><span class="errata-pill">註</span>五大沉積機制</h3>
+          <p>原教材寫「撞擊、沈積、擴散與攔截」有循環定義且漏列第 5 項，完整五大機制為（Kuempel et al., 2015, Fig. 3, p.S23）：</p>
+          <ol>
+            <li><strong style="color:darkred">慣性撞擊 (Impaction)：</strong>氣流急轉彎時，大粒子因慣性直撞氣道壁（頭區／上呼吸道）。</li>
+            <li><strong style="color:darkred">重力沉降 (Sedimentation)：</strong>取代原誤稱「沈積」；氣流變慢處靠重力下沉（細支氣管／肺泡）。</li>
+            <li><strong style="color:darkred">攔截 (Interception)：</strong>長形纖維（如石綿）隨流線觸碰氣道壁。</li>
+            <li><strong style="color:darkred">布朗擴散 (Diffusion)：</strong>極細／奈米微粒受空氣分子碰撞隨機撞壁。</li>
+            <li><strong style="color:darkred">靜電吸引 (Electrostatic precipitation)：</strong>帶電粒子受氣道壁感應電荷吸引（原教材漏列）。</li>
+          </ol>
+        </div>
+        <div class="fig-card tall">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_11_kuempel_deposition_mech.png" alt="Kuempel 2015 呼吸道五大沉積機制" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：吸入性微粒五大沉積機制與氣流速度／轉向關係</strong><br>來源：Kuempel et al. (2015), Fig. 3, p.S23</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>陸、粒狀物與其毒性效應｜對照原教材 p.844</span><span>P.20 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.21 陸、粒徑沉積曲線與奈米微粒盲點 ==================== -->
+  <section class="slide" data-title="P.21 陸、【互動圖解】粒徑沉積曲線與奈米微粒盲點（Kuempel 圖 2）" data-note="對應原教材 pp.840, 844 奈米微粒段落。用 Kuempel et al. (2015) Fig. 2 的實證 ICRP 曲線打破『粒子越小進入越深』的重大迷思：<10 nm 奈米微粒因布朗擴散劇烈，大量沉積在頭區（鼻咽／上呼吸道），總沉積最低點反而落在 300–500 nm！">
+    <div class="slide-header">
+      <div><span class="unit-tag">陸、粒狀物與其毒性效應｜教材 pp.840, 844</span><h2 class="slide-title">【互動】打破「粒子越小越深入」迷思：奈米微粒沉積曲線</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="btn-group">
+        <button class="btn-chip active" onclick="setParticle('coarse', this)">&gt; 10 μm 粗粉塵／大霧滴</button>
+        <button class="btn-chip" onclick="setParticle('fine', this)">1–4 μm 可呼吸性粉塵</button>
+        <button class="btn-chip" onclick="setParticle('nano', this)">&lt; 10 nm 奈米微粒</button>
+      </div>
+      <div class="grid-fig-r">
+        <div class="card" id="particleCard">
+          <h3 style="color:darkred">&gt; 10 μm 粗粉塵／酸霧：沉積在上呼吸道</h3>
+          <ul>
+            <li><strong>主導機制：</strong><strong>慣性撞擊 (Impaction)</strong> 與 <strong>重力沉降 (Sedimentation)</strong>。</li>
+            <li><strong>沉積部位：</strong>鼻腔、咽喉（例如：<strong>電鍍鉻酸霧滴</strong>卡於鼻腔前庭，易致鼻中膈穿孔）。</li>
+          </ul>
+          <div class="callout warn" style="margin-top:8px;">
+            <span class="errata-pill">勘誤</span>原教材 p.840 稱「粒子越小，進入呼吸道範圍越深」、p.844 僅稱奈米微粒「更容易進入肺泡區」，皆忽略 <strong>&lt;10 nm</strong> 極劇烈的布朗擴散效應！
+          </div>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_10_kuempel_particle_size.png" alt="Kuempel 2015 粒徑與呼吸道分區沉積效率曲線" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：粒徑 (μm) 與呼吸道各區沉積效率（ICRP 模型）</strong><br>注意：&lt;0.01 μm (10 nm) 在 <strong>Head airways（頭區）</strong>急遽上升；總沉積最低點約在 <strong>0.3–0.5 μm (300–500 nm)</strong>。<br>來源：Kuempel et al. (2015), Fig. 2, p.S23</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>陸、粒狀物與其毒性效應｜對照原教材 pp.840, 844</span><span>P.21 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.22 柒、工業毒物學在職業衛生之應用 ==================== -->
+  <section class="slide" data-title="P.22 柒、工業毒物學在職業衛生之應用：健康風險評估" data-note="對應原教材 pp.844–845『柒、工業毒物學在職業衛生之應用』。介紹健康風險評估四步驟與原教材指出的五類不確定性，並在此正式從『安全因子 (Safety factor)』過渡至現代『不確定性因子 (UF)』與下一節的 OEL 深度理解專章。">
+    <div class="slide-header">
+      <div><span class="unit-tag">柒、職業衛生之應用｜教材 pp.844–845</span><h2 class="slide-title">健康風險評估四步驟與暴露標準推估之不確定性</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card"><h3>① 危害鑑定</h3><p>確認化學物質是否具有特定毒性（急／慢毒、致癌性、靶器官）。</p></div>
+        <div class="card"><h3>② 劑量－反應評估</h3><p>建立暴露劑量與不良效應機率之關係（求取 NOAEL 或 BMDL）。</p></div>
+        <div class="card"><h3>③ 暴露評估</h3><p>量化作業現場勞工實際暴露濃度、時間、頻率與途徑。</p></div>
+        <div class="card"><h3>④ 風險量化／特徵化</h3><p>整合暴露與毒性，評估風險是否可接受，作為管理決策依據。</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>教材列舉之 5 大推估不確定性（p.844）</h3>
+          <ol>
+            <li>動物實驗結論推論至人類效應間之差異（UF<sub>A</sub>）</li>
+            <li>暴露族群個體間對毒害效應敏感性之差異（UF<sub>H</sub>）</li>
+            <li>毒性研究觀察期不同（非慢性推論至慢性，UF<sub>S</sub>）</li>
+            <li>由 LOAEL 推論至 NOAEL 之不確定性（UF<sub>L</sub>）</li>
+            <li>相關研究資料不齊全形成之不確定性（UF<sub>D</sub>）</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3><span class="errata-pill">勘誤</span>「安全因子」正名為「不確定性因子 (UF)」</h3>
+          <p>原教材 p.845 沿用傳統「安全因子 (Safety factor)」術語，易誤導學員以為除完後即「絕對安全」。</p>
+          <div class="callout teal" style="margin-top:8px;">
+            <strong>趨勢：</strong>現代國際毒理已改稱<strong>不確定性因子 (UF) / 評估因子 (AF)</strong> 並導入 <strong>BMDL</strong>（Dankovic et al., 2015）。接下來剖析<strong>《PEL / OEL 》</strong>！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>柒、工業毒物學在職業衛生之應用｜對照原教材 pp.844–845</span><span>P.22 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.23 OEL 專章：本質與雙軌性質 ==================== -->
+  <section class="slide" data-title="P.23【OEL 專章 1】OEL 本質、雙軌性質與風險科學×政策（Waters 圖 1）" data-note="整合《ＯＥＬ理解.html》模組一（3 min）。核心觀念：OEL 絕非安全與危險的絕對分界線（ACGIH, 2026; Hewett, 2007），而是『風險科學』與『風險政策』交會整合的產物，因此分為純健康基準與法規強制／實用性兩大軌道。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組一</span><h2 class="slide-title">OEL 的真諦、雙軌性質與「非絕對安全界線」</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout">
+        <strong>OEL（職業暴露限值）定義：</strong>一種空氣傳播濃度，代表在此條件下預期「幾乎所有」健康勞工在整個職業生涯中日復一日暴露，也不會產生不良健康效應——但<strong>絕非安全與危險的絕對分界線</strong>（ACGIH, 2026; Hewett, 2007）。
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-top:4px solid var(--accent-teal);">
+          <h3 style="color:darkred">🧪 軌道一：純健康基準 OEL (Health-Based)</h3>
+          <p>例如：<strong>歐盟 SCOEL、德國 MAK、ACGIH TLV</strong>。僅依毒理學／流行病學的濃度－反應關係設定，<strong>不向經濟成本或工程技術妥協</strong>。</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent-warn);">
+          <h3 style="color:darkred">⚙️ 軌道二：法規強制／實用性標準 (Regulatory)</h3>
+          <p>例如：<strong>美國 OSHA PEL、歐盟約束性限值 (BOELV)、台灣 PEL</strong>。除健康基礎外，還須考量<strong>分析可行性、工程控制可行性與經濟衝擊</strong>，故跨國數值常有極大差異。</p>
+        </div>
+      </div>
+      <div class="fig-card mini">
+        <span class="fig-zoom-hint">🔍 點擊放大</span>
+        <img src="images/fig_16_waters_oel_derivation.png" alt="Waters 2015 風險科學與風險政策整合產出 OEL" onclick="openLightbox(this)">
+        <div class="fig-caption"><strong>圖：一個數值 OEL 的誕生——「風險科學 (POD、UF、證據權重)」與「風險政策 (風險接受度、經濟／分析／工程可行性)」交會整合</strong><br>來源：Waters et al. (2015), Fig. 1, p.S102；並整合 Johanson (2003)、Dankovic et al. (2015)、Schneider et al. (2022)</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組一：本質與雙軌</span><span>P.23 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.24 OEL 專章：科學推導 (一) POD、BMD 與無閾值 ==================== -->
+  <section class="slide" data-title="P.24【OEL 專章 2-1】評估起點 POD、BMDL 與無閾值外推（Waters 圖 3）" data-note="整合《ＯＥＬ理解.html》模組二前半（核心公式與①評估起點 POD、無閾值特例）。搭配 Waters et al. (2015) Fig. 3 說明 Panel B (POD/UF→OEL)、Panel C (低劑量線性外推至原點)、Panel D (大數據低劑量風險曲線)。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組二</span><h2 class="slide-title">OEL 科學推導（一）：評估起點 POD（NOAEL vs. BMDL）與無閾值特例</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="formula-box">OEL = ( POD × 人體劑量學校正參數 ) ÷ UF<sub>C</sub></div>
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>① 決定評估起點 (Point of Departure, POD)</h3>
+          <ul>
+            <li><strong>NOAEL / LOAEL 法（傳統）：</strong>受限於動物實驗劑量組別設計與樣本數，且忽略曲線斜率。</li>
+            <li><strong>基準劑量模型 (BMD / BMDL，現代國際最高標準)：</strong>利用所有劑量組數據擬合曲線，取特定基準反應（如 5% 或 10%）之 <strong>95% 信賴下限 (BMDL)</strong> 作為 POD，能量化統計不確定性（Schneider et al., 2022）。</li>
+          </ul>
+          <div class="callout danger" style="margin-top:8px;">
+            <strong>⚠️ 無閾值物質的特例（Panel C）：</strong>基因毒性致癌物、突變原或呼吸道致敏物，科學上假設無安全閾值。其 OEL 通常透過<strong>低劑量線性外推</strong>，在社會可接受超額罹癌風險（如 <strong>10<sup>-4</sup> 至 10<sup>-6</sup></strong>）下制定「實用限值」。
+          </div>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_18_waters_lowdose.png" alt="Waters 2015 低劑量外推與 POD/UF 示意圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：低劑量風險外推方法比較</strong>（A: 暴露反應曲線；B: POD 除以 UF 得 OEL；C: 線性外推至原點；D: 低劑量機率曲線）<br>來源：Waters et al. (2015), Fig. 3, p.S107</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組二：科學推導 (1/3)</span><span>P.24 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.25 OEL 專章：科學推導 (二) 人體劑量學轉換 ==================== -->
+  <section class="slide" data-title="P.25【OEL 專章 2-2】人體劑量學轉換：MPPD 與途徑外推（Kuempel 圖 4 & 9）" data-note="整合《ＯＥＬ理解.html》模組二②人體劑量學轉換。搭配 Kuempel et al. (2015) Fig. 4（人類與大鼠 MPPD 沉積率比較）與 Fig. 9（口服轉吸入途徑外推決策樹），讓學員明白從動物實驗轉換為人類職場 8 小時空氣濃度的嚴謹過程。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組二</span><h2 class="slide-title">OEL 科學推導（二）：人體劑量學轉換（MPPD 模型與途徑外推）</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout teal">
+        <strong>② 為何需要人體劑量學轉換？</strong>動物實驗與勞工現場在<strong>呼吸容積、暴露工時（如大鼠 6h/天 → 人類 8h/天）、氣道解剖結構及暴露途徑</strong>皆不同，必須進行等效內劑量校正。
+      </div>
+      <div class="grid-2">
+        <div class="fig-card compact">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_12_kuempel_mppd.png" alt="Kuempel 2015 MPPD 模型人類與大鼠呼吸道沉積比較" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>顆粒物氣霧沉積動力學（MPPD 模型 v2.11）</strong><br>同一 1 μm 粒徑在人類（肺泡 0.095、總沉積 0.485）與大鼠（肺泡 0.056、總沉積 0.405）之沉積比例不同。<br>來源：Kuempel et al. (2015), Fig. 4, p.S26</div>
+        </div>
+        <div class="fig-card compact">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_13_kuempel_route_extrap.png" alt="Kuempel 2015 口服至吸入途徑外推決策流程圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>口服 &rarr; 吸入「途徑外推」決策流程</strong><br>僅限<strong>遠離接觸部位之全身性毒性</strong>、且無嚴重首渡效應時方可外推（Option 4）；若屬局部接觸危害則須收集吸入數據（Option 3）。<br>來源：Kuempel et al. (2015), Fig. 9, p.S33</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組二：科學推導 (2/3)</span><span>P.25 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.26 OEL 專章：科學推導 (三) 五大 UF 與階層架構 ==================== -->
+  <section class="slide" data-title="P.26【OEL 專章 2-3】五大不確定性因子 UF 與現代處理階層（Dankovic 圖 1 & 5）" data-note="整合《ＯＥＬ理解.html》模組二③不確定性因子 UF 與現代趨勢。左圖 Dankovic et al. (2015) Fig. 1 清楚呈現五個 UF 如何一步步將亞慢性動物 LOAEL 推向敏感人類；右圖 Fig. 5 呈現從預設因子邁向 CSAF 與 PBPK/BBDR 的科學階層。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組二</span><h2 class="slide-title">OEL 科學推導（三）：五大不確定性因子 (UF) 與現代處理階層</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig">
+        <div class="fig-card compact">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_14_dankovic_uf.png" alt="Dankovic 2015 五大不確定性因子概念圖" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>五大 UF 外推概念：</strong>UF<sub>A</sub>（物種間）、UF<sub>H</sub>（種內個體差異）、UF<sub>S</sub>（短期轉長期）、UF<sub>L</sub>（LOAEL→NOAEL）、UF<sub>D</sub>（數據庫完整性）<br>來源：Dankovic et al. (2015), Fig. 1, p.S58</div>
+        </div>
+        <div class="fig-card compact">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_15_dankovic_hierarchy.png" alt="Dankovic 2015 不確定性處理階層架構" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>現代趨勢：擺脫「10 倍預設」黑盒子</strong><br>預設因子 &rarr; 分類因子 &rarr; 化學物質特異性調整因子 (CSAFs) &rarr; 生理藥動學／生物基礎模型 (PBPK / BBDR)<br>來源：Dankovic et al. (2015), Fig. 5, p.S66</div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>🔬 關鍵洞見：</strong>越往下層（CSAFs、PBPK/BBDR）<strong>科學確定性越高</strong>，但所需的物種與化學特異性數據量也隨之增加；且使用 CSAFs 並不必然縮小係數（例如 CYP2D6 慢代謝多型性可能使實際係數高於預設值 10；Dankovic et al., 2015, p.S66）。
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組二：科學推導 (3/3)</span><span>P.26 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.27 OEL 專章：跨國 OEL 差異與機率保護水準 ==================== -->
+  <section class="slide" data-title="P.27【OEL 專章 2-4】跨國 OEL 為何差異懸殊？機率保護水準（Schneider 圖 1）" data-note="以資料目錄內 Schneider et al. (2022) p.921 Fig. 1 與 Table 8 實證展示：同樣一個 1,1,2,2-四氯乙烷的 POD，因各國／機構採用的總評估因子 (Total AF) 從 4 到 50 不等，算出的 OEL 竟相差近 10 倍（1.5 vs 14 mg/m³）！">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 跨國比較</span><h2 class="slide-title">同一毒理數據，為何各國 OEL 相差近 10 倍？</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div>
+          <div class="card" style="margin-bottom:10px;">
+            <h3>實證案例：1,1,2,2-四氯乙烷（同一 POD = 77.6 mg/m³）</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>機構／架構</th><th>總 AF</th><th>推導 OEL</th><th>&le;1% 發生率保護機率</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>德國 MAK</strong></td><td>4</td><td><strong>14 mg/m³</strong></td><td>44.5%</td></tr>
+                <tr><td><strong>ECETOC</strong></td><td>6</td><td><strong>12.9 mg/m³</strong></td><td>46.9%</td></tr>
+                <tr><td><strong>德國 AGS</strong></td><td>10</td><td><strong>7 mg/m³</strong></td><td>62.9%</td></tr>
+                <tr><td><strong>歐盟 REACH / RAC</strong></td><td>25</td><td><strong>3.1 mg/m³</strong></td><td>80.7%</td></tr>
+                <tr><td><strong>歐盟 EU BPR</strong></td><td>50</td><td><strong>1.5 mg/m³</strong></td><td>90.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn">
+            <strong>管理啟示：</strong>各國標準差異不只是「誰對誰錯」，而是反映了不同的<strong>評估因子 (AF) 政策與目標保護水準</strong>（Schneider et al., 2022, p.921）。
+          </div>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_19_schneider_af_prob.png" alt="Schneider 2022 各機構總評估因子與累積保護機率曲線" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：不同 OEL 架構所選總評估因子 (total AF) 對應之累積保護機率（發生率 &le;1%）</strong><br>來源：Schneider et al. (2022), Fig. 1 &amp; Table 8, p.921</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜跨國推導差異實證</span><span>P.27 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.28 OEL 專章：實務應用（暴露評估與風險特徵化） ==================== -->
+  <section class="slide" data-title="P.28【OEL 專章 3】實務應用：暴露評估、對數常態與風險特徵化（BOHS 圖）" data-note="整合《ＯＥＬ理解.html》模組三（7 min）。搭配 BOHS / Peter Knott 對數常態暴露分布圖，讓學員直觀看見『平均值 (AM) 遠低於 OEL，但第 95 百分位數 (95%ile) 已逼近或超過 OEL』的統計本質，並介紹 HQ、AIHA SEG 策略、頻率論與貝氏決策分析 (IHDA)。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組三</span><h2 class="slide-title">實務應用：暴露評估、對數常態分布與風險特徵化</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>📊 多層次比對方法（Waters et al., 2015）</h3>
+          <ul>
+            <li><strong style="color:darkred">危害商數 HQ</strong> = 暴露量測點估計值 / OEL（歐洲稱 RCR）；HQ &gt; 1 代表可能存在不可接受過度暴露風險。</li>
+            <li><strong style="color:darkred">AIHA 暴露控制策略：</strong>劃分<strong>相似暴露群 (SEG)</strong>，要求整個 SEG 的<strong>第 95 百分位數 (95%ile)</strong> 暴露量長期小於 OEL。</li>
+            <li><strong style="color:darkred">頻率論假設檢定：</strong>驗證「隨機一位勞工平均暴露大於 OEL 的機率是否小於 10%」。</li>
+            <li><strong style="color:darkred">貝氏決策分析：</strong>結合先驗機率與 1–3 筆現場監測數據，推導後驗機率（如 <strong>IHDA</strong> 軟體）。</li>
+          </ul>
+          <h3 style="margin-top:8px; color:darkred">🏭 連結暴露控制與健康監護</h3>
+          <p>作為加裝<strong>局部排氣 (LEV)</strong>、引入<strong>呼吸防護具</strong>及啟動特定標靶器官<strong>特危健檢</strong>的決策依據，並須確認評估目標為 15 分鐘尖峰或整年日平均。</p>
+        </div>
+        <div class="fig-card">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_20_bohs_lognormal.png" alt="BOHS 對數常態暴露分布與 95th Percentile vs OEL" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>圖：職場暴露之對數常態分布（Lognormal Distribution）</strong><br>即使推估算術平均 (est. AM) 遠低於 OEL，長尾高暴露仍可能使 <strong>95%ile</strong> 貼近或超越 OEL！<br>來源：Knott / BOHS Exposure Assessment Statistics, p.21</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組三：暴露評估與風險特徵化</span><span>P.28 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.29 台灣容許暴露標準與互動相加小算盤 ==================== -->
+  <section class="slide" data-title="P.29【實務工具】台灣三大暴露限值、變形工時" data-note="PEL《勞工作業場所容許暴露標準》（114/4/11 修正，部分項目 116/1/1 施行）。左半整理 TWA / STEL / Ceiling / 24.45 / Brief & Scala；右半提供現場互動『第 9 條相加效應小算盤』即時演練。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜台灣法規</span><h2 class="slide-title">台灣《容許暴露標準》三大限值 </h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="law-pill">114/4/11 修正</span> 三大法定暴露限值與換算</h3>
+          <table class="data-table">
+            <thead><tr><th>類型</th><th>時間基礎</th><th>實務重點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TWA</strong></td><td>8 小時日平均</td><td>&Sigma;(C<sub>i</sub>&times;T<sub>i</sub>)/8；12h 輪班須以 <strong>Brief &amp; Scala</strong> 折減！</td></tr>
+              <tr><td><strong>STEL</strong></td><td>任何 15 分鐘</td><td>防範急性刺激／麻醉（TWA &times; 變量係數）。</td></tr>
+              <tr><td><strong>Ceiling「高」</strong></td><td>任何時間不得超過</td><td>極急性物質一秒超標都不行。</td></tr>
+              <tr><td><strong>TLV-SL</strong></td><td>ACGIH 2026 新增</td><td>表面殘留限值（皮膚接觸／致敏）。</td></tr>
+            </tbody>
+          </table>
+          <div class="callout" style="margin-top:8px;">
+            <strong>25°C, 1 atm 換算（第 5 條）：</strong><code>mg/m³ = (ppm × MW) ÷ 24.45</code><br>
+            <small>※ 114/4/11 修正之部分附表項目及粉塵定義自 116/1/1 施行。</small>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="law-pill">第 9 條</span> 混合暴露相加效應 (EM = &Sigma; C<sub>i</sub>/PEL<sub>i</sub>)</h3>
+          <div class="calc-row" style="font-weight:700;color:var(--accent-primary);">
+            <div>化學品</div><div>實測 C<sub>i</sub></div><div>法定 PEL</div><div>比值</div>
+          </div>
+          <div class="calc-row">
+            <div>甲苯 (ppm)</div>
+            <div><input class="calc-input" type="number" id="c1" value="60" min="0" oninput="calcEM()"></div>
+            <div><input class="calc-input" type="number" id="p1" value="100" min="1" oninput="calcEM()"></div>
+            <div id="r1" style="font-weight:700;">0.60</div>
+          </div>
+          <div class="calc-row">
+            <div>二甲苯 (ppm)</div>
+            <div><input class="calc-input" type="number" id="c2" value="45" min="0" oninput="calcEM()"></div>
+            <div><input class="calc-input" type="number" id="p2" value="100" min="1" oninput="calcEM()"></div>
+            <div id="r2" style="font-weight:700;">0.45</div>
+          </div>
+          <div class="calc-row">
+            <div>丙酮 (ppm)</div>
+            <div><input class="calc-input" type="number" id="c3" value="50" min="0" oninput="calcEM()"></div>
+            <div><input class="calc-input" type="number" id="p3" value="200" min="1" oninput="calcEM()"></div>
+            <div id="r3" style="font-weight:700;">0.25</div>
+          </div>
+          <div id="emResult" class="callout danger" style="margin-top:8px;font-weight:700;">
+            總和 EM = 1.30 ＞ 1.00 ➔ 判定：超標違規！（單看三者皆未超標，合併卻已超標）
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜台灣法規對接與互動演算</span><span>P.29 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.30 OEL 專章：核心限制 (一) ==================== -->
+  <section class="slide" data-title="P.30【OEL 專章 4-1】核心限制（一）：個體易感性、機率黑箱與皮膚吸收" data-note="整合《ＯＥＬ理解.html》模組四前半（8 min）。剖析三大實務盲點：個體感受性與健康勞工效應、單一數值 OEL 缺乏風險機率透明度、以及空氣吸入限值忽略經皮吸收 (Skin notation) 須輔以 BEI。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組四</span><h2 class="slide-title">OEL 核心提醒與科學限制（一）：看不見的三大盲點</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card" style="border-top:4px solid var(--accent-danger);">
+          <h3 style="color:darkred">🧬 1. 個體感受性變異與健康勞工效應</h3>
+          <p>OEL 名義上保護「幾乎所有」健康成人，<strong>從未承諾保護所有人</strong>。</p>
+          <ul>
+            <li>遺傳酵素多型性、性別、年齡、懷孕期胚胎毒性、呼吸疾病（氣喘）都會劇烈放大毒性。</li>
+            <li>傳統流行病學調查易受<strong>「健康勞工效應」</strong>掩蓋，低估高敏感族群在 OEL 邊界濃度發病的真實風險。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent-warn);">
+          <h3 style="color:darkred">📉 2. 單一數值缺乏風險機率</h3>
+          <p>各國頒布的 OEL 多半只是一個「冷冰冰的單點數字」：</p>
+          <ul>
+            <li>未說明「當實測值剛好等於或略超過 OEL 時，勞工罹病機率究竟增加多少？」。</li>
+            <li>推導過程的不確定性因子被隱藏，使工衛專家難以向企業決策者精確溝通改善措施之實質健康效益。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent-secondary);">
+          <h3 style="color:darkred">🧴 3. 途徑外推侷限與忽略皮膚吸收</h3>
+          <p>OEL 本質為<strong>空氣吸入限值</strong>，不直接涵蓋經皮穿透或食入。</p>
+          <ul>
+            <li>對具 <strong>Skin notation（「皮」標記）</strong>之高脂溶性或強穿透化學品，即使空氣遠低於 OEL 仍可經皮中毒。</li>
+            <li>此時必須輔以<strong>生物暴露指標 (BEIs)</strong> 或尿液／血液生物監測。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        📌 文獻來源：Waters et al. (2015)、Dankovic et al. (2015)、Schneider et al. (2022) 模組四、五、十。
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組四：核心限制 (1/2)</span><span>P.30 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.31 OEL 專章：核心限制 (二) 與專章總結 ==================== -->
+  <section class="slide" data-title="P.31【OEL 專章 4-2】變異性 vs 不確定性、模型驗證與專章總結（Waters 圖 2 + REACH 圖 1）" data-note="整合《ＯＥＬ理解.html》模組四後半與課堂總結（4 min）。搭配 Waters et al. (2015) Fig. 2 與 Schlüter & Spinazzè (REACH) Fig. 1，講透『變異性 vs 不確定性』、1~2 樣本 200~400% 統計誤差陷阱、數據沙漠化與 REACH 模型驗證瓶頸，最後以 PROAST / IHDA 延伸思考作結。">
+    <div class="slide-header">
+      <div><span class="unit-tag oel-tag">柒（延伸專章）｜PEL / OEL 理解 · 模組四與總結</span><h2 class="slide-title">OEL 核心限制（二）：變異性 vs. 不確定性、模型驗證與總結</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:darkred">📐 變異性 vs. 不確定性與「採樣陷阱」</h3>
+          <ul>
+            <li><strong>變異性 (Variability)：</strong>大自然本質（風向、操作習慣改變），無法靠多採樣消除，只能完整特徵化。</li>
+            <li><strong>不確定性 (Uncertainty)：</strong>科學與情境認知匱乏，可藉增加採樣或靈敏技術降低。</li>
+            <li><strong>採樣陷阱：</strong>儀器分析誤差通常 &lt; &plusmn;5~25%，但僅用 <strong>1–2 個樣本</strong>草率推估整廠平均暴露，統計不確定性誤差可高達 <strong>200%–400%</strong>！</li>
+            <li><strong>數據沙漠化與模型驗證：</strong>優質實測數據多被企業封閉壟斷；REACH 等分級暴露預測模型面臨<strong>缺乏真實實測數據驗證 (Model Validation)</strong> 之隱憂。</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="fig-card mini">
+            <span class="fig-zoom-hint">🔍 點擊放大</span>
+            <img src="images/fig_17_waters_exposure_unc.png" alt="Waters 2015 暴露推估不確定性來源" onclick="openLightbox(this)" style="max-height:115px;">
+            <div class="fig-caption"><strong>暴露推估不確定性來源</strong>（採樣策略、分析方法、機率／非機率法）｜Waters et al. (2015), Fig. 2</div>
+          </div>
+          <div class="fig-card mini">
+            <span class="fig-zoom-hint">🔍 點擊放大</span>
+            <img src="images/fig_21_reach_tiered.png" alt="REACH 暴露評估分級模型 Tier 1-3" onclick="openLightbox(this)" style="max-height:135px;">
+            <div class="fig-caption"><strong>REACH 分級暴露模型 (Tier 1 &rarr; Tier 3)</strong>｜Schlüter &amp; Spinazzè, Fig. 1, p.338</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout teal">
+        <strong>🎯 OEL 專章總結：</strong>OEL 是<strong>毒理科學、統計機率與管理政策折衝下的動態產物</strong>；現代職業衛生須從「單次超標合規」跨入「理解變異性、運用機率統計、關注敏感個體」。<br>
+        <small>🔍 <strong>延伸思考：</strong>如何運用 <strong>PROAST（BMD 軟體）</strong>或 <strong>IHDA（貝氏決策分析工具）</strong>在有限現場採樣下進行精準風險特徵化？</small>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PEL / OEL 深度理解專章｜模組四與課堂總結</span><span>P.31 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.32 捌、SDS 與危害性化學品標示簡介 ==================== -->
+  <section class="slide" data-title="P.32 捌、SDS 與危害性化學品標示（原教材圖 6 + 115 年修法）" data-note="對應原教材 pp.845, 849『捌、SDS 與危害性化學品標示簡介』與圖 6。強烈提醒兩項重大法規勘誤：第 2 條『與』誤作『或』、職安署主管 8 種圖式（環境危害屬環境部），並同步更新至 115 年 8 月 26 日對齊 UN GHS 第 8 版之最新修法。">
+    <div class="slide-header">
+      <div><span class="unit-tag">捌、SDS 與危害性化學品標示｜教材 pp.845, 849</span><h2 class="slide-title">GHS 危害標示、SDS 橋梁與《標示及通識規則》115 年修正</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-fig-r">
+        <div class="card">
+          <h3>原教材重點與 <span class="errata-pill">法規勘誤</span></h3>
+          <ul>
+            <li><strong>推動背景：</strong>ILO 統計化學品危害約佔職業傷病 60%；我國危害性化學品約 19,000 種，自 105 年 1 月 1 日起全面實施 GHS，並以 <strong>SDS（安全資料表）</strong>作為供應鏈資訊橋梁。</li>
+            <li><span class="errata-pill">勘誤</span>原教材寫具有「物理性危害<strong>與</strong>健康危害者」，《危害性化學品標示及通識規則》第 2 條明定為「<strong>或</strong>」（符合任一即受規範！）。</li>
+            <li><span class="errata-pill">權責</span>右圖 6 列出 9 種圖式，但<strong>台灣職安署僅主管物理＋健康危害（共 8 種圖式）</strong>；第 9 種「環境危害（魚與枯樹）」屬<strong>環境部</strong>權責。</li>
+            <li><strong>標示 6 要素：</strong>名稱、危害成分、警示語、危害警告訊息、危害防範措施、製造／輸入／供應者資料（&le;100 mL 小容器得簡化）。</li>
+          </ul>
+          <div class="callout warn" style="margin-top:8px;">
+            <span class="law-pill">115/8/26 最新修正</span>對齊 <strong>UN GHS 第 8 版及 CNS 15030</strong>（新增<strong>退敏爆炸物</strong>、細分<strong>易燃氣體 1A/1B</strong> 等；附表一／附表四部分自 <strong>118 年 1 月 1 日</strong>施行）。
+          </div>
+        </div>
+        <div class="fig-card tall">
+          <span class="fig-zoom-hint">🔍 點擊放大</span>
+          <img src="images/fig_05_ghs_pictograms.png" alt="原教材圖6 GHS 危害圖式" onclick="openLightbox(this)">
+          <div class="fig-caption"><strong>原教材圖 6：GHS 危害圖式（教材 p.849）</strong><br>※ 備註：職安署主管物理＋健康共 8 種；「環境」屬環境部權責。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>捌、SDS 與危害性化學品標示簡介｜對照原教材 pp.845, 849</span><span>P.32 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.33 CCB、控制階層與 30 年勞檢盲點 ==================== -->
+  <section class="slide" data-title="P.33 實務整合：CCB 分級管理、控制階層與勞檢 5 大盲點" data-note="將前面所學的毒理學、OEL 與 SDS/GHS 串聯到現場管理實務：化學品分級管理 (CCB)、控制階層、以及何明信講師 30 年勞動檢查最常抓到的 5 大現場缺失。">
+    <div class="slide-header">
+      <div><span class="unit-tag">現場管理實務整合</span><h2 class="slide-title">CCB 分級管理、控制階層 × 現場可能缺失</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:darkred"><span class="law-pill">法規</span> CCB 分級管理與控制階層</h3>
+          <ul>
+            <li><strong>《危害性化學品評估及分級管理辦法》：</strong>依 SDS 決定健康危害分級 (1–4 級)，結合散布狀況與使用量進行 CCB 風險分級；有 PEL 者依法環測，無 PEL 者採 CCB、定量評估或國際 OEL。</li>
+          </ul>
+          <ol style="margin-top:6px;">
+            <li><strong>消除／取代：</strong>正庚烷取代正己烷、2.38% 取代 25% TMAH</li>
+            <li><strong>工程控制：</strong>密閉系統、槽邊局部排氣 (LEV)、抑霧劑</li>
+            <li><strong>行政管理：</strong>輪調縮短暴露、特危健檢、禁在作業區飲食</li>
+            <li><strong>個人防護具 (PPE)：</strong>最後防線（選對濾毒罐與防滲手套）</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 style="color:darkred">現場最常見缺失</h3>
+          <ol>
+            <li><strong>分裝容器變「無名瓶」：</strong>原桶有 GHS 標籤，分裝小瓶卻無標示。</li>
+            <li><strong>只測空氣不防「皮」：</strong>「皮」字物質（DMF、TMAH）未戴防滲手套，甚至戴棉紗手套吸滿溶劑貼著皮膚。</li>
+            <li><strong>局部排氣「開好玩的」：</strong>氣罩距離過遠風速暴跌或未開啟。</li>
+            <li><strong>局限空間未「先測後進」：</strong>未先通風測氧氣／H<sub>2</sub>S（&gt;100 ppm 麻痺嗅覺）／CO，盲目救人釀連環死傷。</li>
+            <li><strong>特危作業漏辦／誤判：</strong>誤把甲苯當苯，或漏列鉛／正己烷／六價鉻特危健檢。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>第三十六章 工業毒物學概論｜現場管理實務</span><span>P.33 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.34 教材問題研討解答 ==================== -->
+  <section class="slide" data-title="P.34 教材問題研討解答（原教材 p.845 兩大思考題）" data-note="完整解答原教材 p.845 最後的兩道『問題研討』，將全章的五大影響因子、粒徑沉積機制、水溶性與工程控制完美串聯。">
+    <div class="slide-header">
+      <div><span class="unit-tag">教材問題研討｜教材 p.845</span><h2 class="slide-title">教材 p.845 問題研討參考解答</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3 style="color:darkred">問題 1：影響化學物質毒性大小之因素有哪些？</h3>
+        <div class="grid-5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px;">
+          <div class="callout" style="margin:0;"><strong>① 暴露因素</strong><br>劑量、時間、頻率、途徑</div>
+          <div class="callout" style="margin:0;"><strong>② 宿主因素</strong><br>物種、性別、年齡、健康、遺傳 (G6PD)</div>
+          <div class="callout" style="margin:0;"><strong>③ 毒物因素</strong><br>物態、溶解度、化學結構、粒徑</div>
+          <div class="callout" style="margin:0;"><strong>④ 環境因素</strong><br>氣壓、溫度、濕度</div>
+          <div class="callout" style="margin:0;"><strong>⑤ 多重暴露</strong><br>相加、協同、增強、拮抗</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:darkred">問題 2：從事鍍鉻作業之勞工為何容易得到「鼻中膈穿孔與鼻黏膜潰瘍」，卻甚少發生「化學性肺炎」？</h3>
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="callout warn" style="margin:0;"><strong>1. 物理粒徑較大（慣性撞擊）</strong><br>電鍍氣泡破裂產生之<strong>鉻酸霧滴 (Mist)</strong> 粒徑偏大，主要藉<strong>慣性撞擊</strong>沉積於頭區（鼻腔前庭），極少抵達深部肺泡。</div>
+          <div class="callout danger" style="margin:0;"><strong>2. 高水溶＋強氧化腐蝕</strong><br>六價鉻酸具高水溶性與強腐蝕性，接觸鼻黏膜即溶解並破壞軟骨，形成無痛性潰瘍進而<strong>鼻中膈穿孔</strong>（亦為確定肺癌致癌物）。</div>
+          <div class="callout teal" style="margin:0;"><strong>3. 現場改善三對策</strong><br>① 電鍍槽加裝<strong>槽邊抽氣 (Slot hood)</strong><br>② 添加<strong>抑霧劑／覆蓋球</strong><br>③ 落實<strong>尿中鉻＋鼻黏膜特危健檢</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>教材問題研討｜對照原教材 p.845</span><span>P.34 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.35 實戰情境演練與三句口訣 ==================== -->
+  <section class="slide" data-title="P.35 現場實戰演練與三句保命口訣" data-note="以印刷廠甲苯＋正己烷案例作為課堂實戰討論，並總結帶回工廠的三句保命口訣。">
+    <div class="slide-header">
+      <div><span class="unit-tag">實務與總結</span><h2 class="slide-title">實務情境</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="callout">
+        <strong style="color:darkred">情境討論：</strong>某印刷廠 3 名作業員反映手腳末端麻木無力，查核現場清潔溶劑同時含有<strong>甲苯與正己烷</strong>，空氣採樣皆「低於各自 PEL」，但勞工常未戴手套直接擦拭滾筒。
+        <br><em>思考：① 最可能是何種溶劑的哪一個代謝物所致？ ② 為何空氣低於各自 PEL 仍可能超標或發病？ ③ 應優先採取哪兩項改善與健檢對策？</em>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="border-top:5px solid var(--accent-danger);">
+          <h3 style="color:darkred">① 查看「皮」字</h3>
+          <p>看到 PEL 旁有「皮」字（TMAH、DMF、酚類），呼吸防護再好都沒用，<strong>手與皮膚防滲防護才是生死線</strong>。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--accent-warn);">
+          <h3>② 留意「變毒代謝物」</h3>
+          <p>肝臟 Phase I 常讓毒物變更毒！測不到母體沒關係，<strong>生物偵測直接抓尿中 2,5-己二酮等代謝指標</strong>。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--accent-teal);">
+          <h3>③ 別把 PEL 當黃金標準</h3>
+          <p>OEL/PEL 不是安全絕對界線！記得<strong>混合相加 (&Sigma;&gt;1)、變形工時、95%ile 變異性、奈米微粒與經皮吸收</strong>。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>實務與總結｜講師：何明信 (msho7336959@gmail.com)</span><span>P.35 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.36 原教材勘誤總覽 (一) ==================== -->
+  <section class="slide" data-title="P.36 原教材勘誤總覽（一）：重大科學與法規錯誤" data-note="完整彙整《勘誤表_第三十六章_工業毒物學概論.pdf》第一、二大類（課堂必糾正之重大科學與台灣法規錯誤），方便學員對照原書頁碼逐條修訂。">
+    <div class="slide-header">
+      <div><span class="unit-tag errata-tag">教材勘誤總覽（一）</span><h2 class="slide-title">可能錯誤修正速查表</h2></div>
+    </div>
+    <div class="slide-body">
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:11%;">頁碼</th><th style="width:27%;">原教材錯誤敘述</th><th style="width:62%;">正確修正內容與依據</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>p.836–837</td><td>液態無機汞「昇華」</td><td>應為<strong>蒸發／揮發</strong>；元素汞吸入 70–80%、食入 &lt;0.01%，無機汞鹽食入 2–15%。</td></tr>
+          <tr><td>p.837</td><td>G6PD 接觸「萘胺與砷化氫」</td><td>正確誘發溶血為<strong>萘 (Naphthalene) 與苯胺 (Aniline)</strong>；2-萘胺為膀胱致癌物。</td></tr>
+          <tr><td>p.838</td><td>「錫」解汞毒；漏增強作用</td><td>應為<strong>硒 (Se)</strong> 解汞毒；BAL 為<strong>二巰基丙醇</strong>（禁用甲基汞）；酒精+CCl<sub>4</sub> 屬<strong>增強作用</strong>，石綿+吸菸屬<strong>協同</strong>。</td></tr>
+          <tr><td>p.842</td><td>「重金屬主要在肝臟代謝」</td><td>重金屬為元素<strong>無法代謝分解</strong>，與金屬硫蛋白結合蓄積靶器官後緩慢排出。</td></tr>
+          <tr><td>p.843</td><td>造血溶劑列「甲苯、二元醇」</td><td><strong>苯</strong>傷骨髓；<strong>甲苯無骨髓毒性</strong>；具骨髓／生殖毒性者為<strong>乙二醇醚類 (Glycol ethers)</strong>。</td></tr>
+          <tr><td>p.844</td><td>「氯仿、三氯甲烷」並列；氯酚</td><td>氯仿與三氯甲烷為同一物 (CHCl<sub>3</sub>)；氯酚非典型溶劑；「媒油」應為「煤油」。</td></tr>
+          <tr><td>p.840, 844</td><td>沉積寫「沈積」；粒子越小越深</td><td>五大機制：撞擊、<strong>重力沉降</strong>、擴散、攔截、<strong>靜電吸引</strong>；&lt;10 nm 大量沉積於<strong>鼻咽／上呼吸道</strong>（Kuempel, 2015）。</td></tr>
+          <tr><td>p.845, 849</td><td>第 2 條寫「與」；列 9 圖式</td><td>標示規則第 2 條為「<strong>或</strong>」；職安署管 <strong>8 圖式</strong>（環境屬環境部）；對齊 114/4/11 容許標準及 115/8/26 GHS 第 8 版修法。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>教材勘誤總覽（一）｜依據《勘誤表_第三十六章_工業毒物學概論.pdf》</span><span>P.36 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.37 原教材勘誤總覽 (二) ==================== -->
+  <section class="slide" data-title="P.37 原教材勘誤總覽（二）：概念偏差與版面編排勘誤" data-note="完整彙整《勘誤表_第三十六章_工業毒物學概論.pdf》第三、四大類（概念定義偏差、p.847 圖、錯別字與 APA 格式修正）。">
+    <div class="slide-header">
+      <div><span class="unit-tag errata-tag">教材勘誤總覽（二）</span><h2 class="slide-title">概念定義偏差、版面圖與編排勘誤速查表</h2></div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>三、概念不精準或定義偏差（觀念補充）</h3>
+          <ul>
+            <li><strong>p.835：</strong>Paracelsus 為<strong>瑞士醫師／煉金術師</strong>（非德國）。</li>
+            <li><strong>p.836：</strong>急性毒性定義為 <strong>24 小時內</strong>單次或多次暴露。</li>
+            <li><strong>p.837：</strong>固態鉛塊吸入風險低，但具<strong>手口食入風險</strong>。</li>
+            <li><strong>p.838：</strong>區分 <strong>Dose-Effect</strong>（個體）與 <strong>Dose-Response</strong>（群體）並補致癌無閾值。</li>
+            <li><strong>p.839：</strong><strong>氣膠</strong>為總稱；靜息呼吸 12–20 次/分，重勞力換氣量倍增。</li>
+            <li><strong>p.840：</strong>腸胃道吸收約 <strong>90% 發生於小腸</strong>。</li>
+            <li><strong>p.841：</strong>Phase I 常致<strong>生物活化／增毒</strong>；Phase II 為主解毒排泄。</li>
+            <li><strong>p.842–843：</strong>水俁病大寫 <strong>Minamata disease（有機汞）</strong>；無機砷 IARC 確定致癌為<strong>肺、皮膚、膀胱</strong>（非肝）。</li>
+            <li><strong>p.844–845：</strong>「安全因子」改稱 <strong>UF / AF</strong> 並導入 <strong>BMDL</strong>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>四、版面圖、單位與錯別字勘誤</h3>
+          <ul>
+            <li><strong>p.847 嚴重圖與單位錯誤：</strong>原圖 1 與圖 2 影像嚴重重疊截斷、遺漏圖 1 標題；X 軸單位誤植 <code>mg/Kg</code>（公斤符號 <code>k</code> 應小寫為 <code>mg/kg</code>）。</li>
+            <li><strong>p.846 參考文獻格式：</strong>第 4 則作者姓名顛倒（<code>Zoltán, G</code> 應為 <code>Gregus, Z.</code>）；第 5–7 則遺漏年份；第 13 則網址含多餘空白且失效；全篇未用標準 APA 格式。</li>
+            <li><strong>錯別字與異體字：</strong>p.835「危害…危害」贅字、「字首一源自」多一字；p.838「有機氣」→「有機氯」；p.842/845 注音「ㄧ」誤代「一」；p.842 <code>brownpigmentation</code> 漏空格；p.843 多餘冒號與重複列舉；p.844 編號 <code>5)</code> 漏左括號；全篇異體字混用。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>教材勘誤總覽（二）｜依據《勘誤表_第三十六章_工業毒物學概論.pdf》</span><span>P.37 / 38</span></div>
+  </section>
+
+  <!-- ==================== P.38 APA 第 7 版參考文獻 ==================== -->
+  <section class="slide" data-title="P.38 參考文獻" data-note="完整列出本資料目錄內所有依據之教材、台灣法規、毒理學專書與國際 OEL 期刊報告（APA 第 7 版格式）。">
+    <div class="slide-header">
+      <div><span class="unit-tag">References</span><h2 class="slide-title">參考文獻</h2></div>
+    </div>
+    <div class="slide-body" style="justify-content:flex-start;">
+      <div class="apa-list">
+        <p>勞動部（2014年12月31日）。<strong>危害性化學品評估及分級管理辦法</strong>。全國法規資料庫。</p>
+        <p>勞動部（2025年4月11日）。<strong>勞工作業場所容許暴露標準</strong>（勞動部勞職授字第1140251225A號令修正）。全國法規資料庫。</p>
+        <p>勞動部（2026年8月26日）。<strong>危害性化學品標示及通識規則</strong>（勞動部勞授字第1150253048A號令修正）。全國法規資料庫。</p>
+        <p>勞動部。<strong>勞工健康保護規則</strong>。勞動部勞動法令查詢系統。</p>
+        <p>招名威（2023）。<strong>毒理學全書</strong>。臺灣商務印書館。</p>
+        <p>陳吉平（編譯）（2003）。<strong>最新毒理學</strong>（原著：E. Hodgson &amp; P. E. Levi）。合記圖書。（原著出版於 2000 年）</p>
+        <p>劉宗榮（主編）（2007）。<strong>基礎毒理學</strong>（第 4 版；原著：F. C. Lu &amp; S. Kacew）。藝軒圖書。</p>
+        <p>賴俊雄（總校閱）、江秀梅等（譯）。<strong>基礎毒理學</strong>（原著：C. Kent）。高立圖書。</p>
+        <p>American Conference of Governmental Industrial Hygienists. (2026). <em>Introduction to the chemical substances TLVs®</em>. ACGIH.</p>
+        <p>Dankovic, D. A., Naumann, B. D., Maier, A., Dourson, M. L., &amp; Levy, L. S. (2015). The scientific basis of uncertainty factors used in setting occupational exposure limits. <em>Journal of Occupational and Environmental Hygiene, 12</em>(Suppl. 1), S55–S68.</p>
+        <p>Hewett, P. (2007). <em>Misinterpretation and misuse of exposure limits</em> (Technical Report 07-04). Exposure Assessment Solutions, Inc.</p>
+        <p>Johanson, G. (Ed.). (2003). <em>Occupational exposure limits – approaches and criteria</em> (Arbete och Hälsa No. 2003:17). National Institute for Working Life.</p>
+        <p>Knott, P. <em>Exposure assessment statistics</em>. British Occupational Hygiene Society (BOHS) / GCG.</p>
+        <p>Kuempel, E. D., Sweeney, L. M., Morris, J. B., &amp; Jarabek, A. M. (2015). Advances in inhalation dosimetry models and methods for occupational risk assessment and exposure limit derivation. <em>Journal of Occupational and Environmental Hygiene, 12</em>(Suppl. 1), S18–S40.</p>
+        <p>Schlüter, U., &amp; Spinazzè, A. Understanding the limitations and application of occupational exposure models in a REACH context. <em>Annals of Work Exposures and Health</em>.</p>
+        <p>Schneider, K., Dilger, M., Drossard, C., Ott, H., &amp; Kaiser, E. (2022). Derivation of occupational exposure limits: Differences in methods and protection levels. <em>Journal of Applied Toxicology, 42</em>(5), 913–926.</p>
+        <p>Schneider, K., Dilger, M., Kaiser, E., Kalberlah, F., &amp; Wosniok, W. (2022). <em>Derivation of occupational exposure limits for airborne chemicals – Comparison of methods and protection levels</em> (Forschung Projekt F 2437). BAuA.</p>
+        <p>Waters, M., McKernan, L., Maier, A., Jayjock, M., Schaeffer, V., &amp; Brosseau, L. (2015). Exposure estimation and interpretation of occupational risk: Enhanced information for the occupational risk manager. <em>Journal of Occupational and Environmental Hygiene, 12</em>(Suppl. 1), S99–S111.</p>
+        <p>Williams, P. L., James, R. C., &amp; Roberts, S. M. (Eds.). (2000). <em>Principles of toxicology: Environmental and industrial applications</em> (2nd ed.). John Wiley &amp; Sons.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>第三十六章 工業毒物學概論（含 PEL/OEL 專章）</span><span>P.38 / 38</span></div>
+  </section>
+
+</div>
+
+<!-- 圖片放大燈箱 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<!-- 懸浮講師工具列 -->
+<div class="toolbar">
+  <button onclick="prevSlide()" title="上一頁 (←)">◀</button>
+  <span class="counter" id="slideCounter">1 / 38</span>
+  <button onclick="nextSlide()" title="下一頁 (→ / Space)">▶</button>
+  <button onclick="toggleDrawer('tocDrawer')" title="目錄 (M)">☰ 目錄</button>
+  <button onclick="toggleDrawer('notesDrawer')" title="講者備忘錄 (N)">📝 備忘錄</button>
+  <button onclick="adjustFont(-0.08)" title="縮小字體">A-</button>
+  <button onclick="adjustFont(0.08)" title="放大字體">A+</button>
+  <button onclick="toggleTheme()" id="themeBtn" title="切換亮/暗主題 (T)">🌙 深色</button>
+  <button onclick="window.print()" title="列印或匯出為 PDF 講義">🖨 PDF</button>
+</div>
+
+<!-- 目錄抽屜 -->
+<div class="drawer" id="tocDrawer">
+  <div class="drawer-header">
+    <span>投影片目錄（點擊跳轉）</span>
+    <button class="btn-chip" onclick="toggleDrawer('tocDrawer')">✕</button>
+  </div>
+  <div id="tocList"></div>
+</div>
+
+<!-- 講者備忘錄抽屜 -->
+<div class="drawer" id="notesDrawer">
+  <div class="drawer-header">
+    <span>📝 講者備忘錄與對照備註</span>
+    <button class="btn-chip" onclick="toggleDrawer('notesDrawer')">✕</button>
+  </div>
+  <div id="notesContent" style="font-size:0.9em;line-height:1.65;color:var(--text-sub);"></div>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+let fontScale = 1;
+
+function showSlide(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+  document.getElementById('progressBar').style.width = `${((current + 1) / slides.length) * 100}%`;
+  document.getElementById('notesContent').textContent = slides[current].dataset.note || '本頁無額外備忘錄。';
+  document.querySelectorAll('.toc-item').forEach((item, i) => item.classList.toggle('active', i === current));
+  history.replaceState(null, '', `#slide-${current + 1}`);
+}
+
+function nextSlide() { showSlide(current + 1); }
+function prevSlide() { showSlide(current - 1); }
+
+function adjustFont(delta) {
+  fontScale = Math.max(0.75, Math.min(1.4, fontScale + delta));
+  document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙 深色' : '☀ 亮色';
+}
+
+function toggleDrawer(id) {
+  const el = document.getElementById(id);
+  const willOpen = !el.classList.contains('open');
+  document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
+  if (willOpen) el.classList.add('open');
+}
+
+function openLightbox(imgEl) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = imgEl.src;
+  const capEl = imgEl.parentElement.querySelector('.fig-caption');
+  document.getElementById('lightboxCap').innerHTML = capEl ? capEl.innerHTML : (imgEl.alt || '');
+  lb.classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// 互動 1：劑量曲線切換
+function setDoseMode(mode, btn) {
+  btn.parentElement.querySelectorAll('.btn-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const isThresh = mode === 'threshold';
+  document.getElementById('svgThreshold').style.display = isThresh ? 'block' : 'none';
+  document.getElementById('svgCancer').style.display = isThresh ? 'none' : 'block';
+  document.getElementById('doseExplain').innerHTML = isThresh
+    ? `<h3>教材五大核心參數</h3>
+       <ul><li><strong>NOEL / LOEL：</strong>不造成／引發「任何指標生物反應」之最高／最低劑量。</li>
+       <li><strong>NOAEL / LOAEL：</strong>不造成／引起「不良毒性效應」之最高／最低劑量。</li>
+       <li><strong>LD<sub>50</sub> / LC<sub>50</sub>：</strong>半數致死劑量／濃度（僅作急性劇毒強度比較，<strong>不可直接當安全標準</strong>）。</li></ul>
+       <p style="margin-top:6px;"><span class="errata-pill">勘誤</span>原教材 p.847 單位誤植 <code>mg/Kg</code>（公斤符號 <code>k</code> 應小寫），且漏提致癌物無閾值模式。</p>`
+    : `<h3>基因毒性致癌物：理論上無安全閾值</h3>
+       <ul><li><strong>線性無閾值模式：</strong>基因突變一旦啟動，即使極低劑量仍具「機率性」致癌風險（如苯、石綿、六價鉻）。</li>
+       <li><strong>管理原則：</strong>透過低劑量線性外推，在社會可接受超額罹癌風險（如 10<sup>-4</sup> 至 10<sup>-6</sup>）下制定實用限值（詳見 P.24 OEL 專章）。</li></ul>`;
+}
+
+// 互動 2：粒徑沉積切換
+function setParticle(size, btn) {
+  btn.parentElement.querySelectorAll('.btn-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const card = document.getElementById('particleCard');
+  if (size === 'coarse') {
+    card.innerHTML = `<h3>&gt; 10 μm 粗粉塵／酸霧：沉積上呼吸道</h3>
+      <ul><li><strong>主導機制：</strong><strong>慣性撞擊 (Impaction)</strong> 與 <strong>重力沉降 (Sedimentation)</strong>。</li>
+      <li><strong>沉積部位：</strong>鼻腔、咽喉（例如：<strong>電鍍鉻酸霧滴</strong>卡於鼻腔前庭，易致鼻中膈穿孔）。</li></ul>
+      <div class="callout warn" style="margin-top:8px;"><span class="errata-pill">勘誤</span>原教材 p.840 稱「粒子越小，進入呼吸道範圍越深」、p.844 僅稱奈米微粒「更容易進入肺泡區」，皆忽略 <strong>&lt;10 nm</strong> 極劇烈的布朗擴散效應！</div>`;
+  } else if (size === 'fine') {
+    card.innerHTML = `<h3>1–4 μm 可呼吸性粉塵：深入肺泡區！</h3>
+      <ul><li><strong>主導機制：</strong><strong>重力沉降</strong>、<strong>攔截 (Interception，如石綿纖維)</strong> 與部分擴散。</li>
+      <li><strong>沉積部位：</strong>終末細支氣管與肺泡（矽肺症、煤塵肺症、焊接金屬燻煙）。</li></ul>
+      <div class="callout teal" style="margin-top:8px;">對應右圖 1–4 μm 區間：肺泡沉積 (Alveolar) 出現顯著波峰，為法規「可呼吸性粉塵 (Respirable dust)」重點監測範圍。</div>`;
+  } else {
+    card.innerHTML = `<h3>&lt; 10 nm 奈米微粒：<span class="errata-pill">注意</span>打破「粒徑越小越深入」迷思</h3>
+      <ul><li><strong>主導機制：</strong>極劇烈的<strong>布朗擴散 (Diffusion)</strong> 與 <strong>靜電吸引</strong>。</li>
+      <li><strong>沉積部位：</strong>對照右圖 <code>&lt;0.01 μm</code>，微粒尚未抵達肺泡前即大量撞壁沉積於<strong>頭區（鼻咽／上呼吸道）</strong>（Kuempel et al., 2015, Fig. 2）。</li></ul>
+      <div class="callout danger" style="margin-top:8px;"><strong>關鍵結論：</strong>總沉積最低點反而約在 <strong>300–500 nm (0.3–0.5 μm)</strong>，絕非粒子越小就越往肺泡跑！</div>`;
+  }
+}
+
+// 互動 3：第 9 條相加效應計算機
+function calcEM() {
+  const c1 = parseFloat(document.getElementById('c1').value) || 0;
+  const p1 = Math.max(0.001, parseFloat(document.getElementById('p1').value) || 1);
+  const c2 = parseFloat(document.getElementById('c2').value) || 0;
+  const p2 = Math.max(0.001, parseFloat(document.getElementById('p2').value) || 1);
+  const c3 = parseFloat(document.getElementById('c3').value) || 0;
+  const p3 = Math.max(0.001, parseFloat(document.getElementById('p3').value) || 1);
+
+  const r1 = c1 / p1, r2 = c2 / p2, r3 = c3 / p3;
+  const sum = r1 + r2 + r3;
+  document.getElementById('r1').textContent = r1.toFixed(2);
+  document.getElementById('r2').textContent = r2.toFixed(2);
+  document.getElementById('r3').textContent = r3.toFixed(2);
+
+  const box = document.getElementById('emResult');
+  if (sum > 1) {
+    box.className = 'callout danger';
+    box.textContent = `總和 EM = ${sum.toFixed(2)} ＞ 1.00 ➔ 判定：超標違規！（單看個別濃度皆未超標，合併卻已超標）`;
+  } else {
+    box.className = 'callout teal';
+    box.textContent = `總和 EM = ${sum.toFixed(2)} ≤ 1.00 ➔ 判定：符合第 9 條相加基準（仍建議以 0.5 作為內部行動值）。`;
+  }
+}
+
+// 初始化目錄與快捷鍵
+const tocList = document.getElementById('tocList');
+slides.forEach((s, i) => {
+  const item = document.createElement('div');
+  item.className = 'toc-item';
+  item.textContent = s.dataset.title || `P.${i + 1}`;
+  item.onclick = () => { showSlide(i); toggleDrawer('tocDrawer'); };
+  tocList.appendChild(item);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'Escape') {
+    closeLightbox();
+    document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+  else if (e.key === 'm' || e.key === 'M') { toggleDrawer('tocDrawer'); }
+  else if (e.key === 'n' || e.key === 'N') { toggleDrawer('notesDrawer'); }
+  else if (e.key === 't' || e.key === 'T') { toggleTheme(); }
+});
+
+// 支援 URL Hash 直接跳頁
+const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+showSlide(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0);
+</script>
+</body>
+</html>
