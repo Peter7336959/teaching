@@ -72,10 +72,13 @@ website:
             href: 具有危險性之機械及設備安全相關法規簡介.qmd
             target: _blank 
           - text: 危險性機械及設備管理
-            href: 11512危險性機械及設備管理_課程複習筆記本.qmd
+            href: 11512危險性機械及設備管理_課程複習筆記本.html
             target: _blank
           - text: 個人防護具
             href: PPE.qmd
+            target: _blank
+          - text: 職場健康管理
+            href: 11512管理員-職場健康管理補充教材.html
             target: _blank            
       - section: "學校種子人員"
         contents:
