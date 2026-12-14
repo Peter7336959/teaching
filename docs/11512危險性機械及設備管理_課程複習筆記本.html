@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hant" xml:lang="zh-Hant"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="何明信（成大環醫所｜職安衛技師）">
+
+<title>危險性機械及設備管理｜課程複習筆記本 – 教學網站 - 何明信老師</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-89de359f94b1cfdf3288489cff993989.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-290a2bc4dd70ff61c245ee66a3e65db1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-89de359f94b1cfdf3288489cff993989.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style/style.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">教學網站 - 何明信老師</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="搜索"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" target="_blank" aria-current="page"> 
+<span class="menu-text">首頁</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://peter7336959.github.io/HME/" target="_blank"> 
+<span class="menu-text">危險性機械及設備管理</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://peter7336959.github.io/EA/" target="_blank"> 
+<span class="menu-text">暴露評估</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.coapre.org.tw/tw/resources-download-content/f98F8f9006DF" target="_blank"> 
+<span class="menu-text">事故調查制度實務指南</span></a>
+  </li>  
+  <li class="nav-item">
+    <span class="nav-link">
+<span class="menu-text">其他(新增中)</span>
+    </span>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="切换深色模式"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">危險性機械及設備管理｜課程複習筆記本</h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">介紹</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">甲業</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./RA_Basic.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">RA 基本概念</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./HSE職安衛整體風險評估概念.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">HSE RA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./甲業＿風險評估詳實版.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">甲業安全RA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DS_營造業風險評估課程補充all.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">營甲_施工安全RA(補充教材)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./RA研究導讀.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">RA研究導讀</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./職業衛生暴露風險評估與實務.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">職業衛生EA</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">職安衛人員</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./機械設備器具安全與風險評估.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">機械設備器具安全相關法規(含風險評估)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./具有危險性之機械及設備安全相關法規簡介.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">具有危險性之機械及設備安全相關法規簡介</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11512危險性機械及設備管理_課程複習筆記本.html" class="sidebar-item-text sidebar-link active" target="_blank">
+ <span class="menu-text">危險性機械及設備管理</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./PPE.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">個人防護具</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">學校種子人員</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://peter7336959.github.io/teaching/%E6%A0%A1%E5%9C%92%EF%BC%BF%E5%8C%96%E5%AD%B8%E6%9C%89%E5%AE%B3%E7%89%A9%E5%8D%B1%E5%AE%B3%E9%A0%90%E9%98%B2%E7%AD%96%E7%95%A5.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">化學有害物危害預防策略</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./校園＿高溫接觸危害預防策略.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">高溫接觸危害預防策略</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">書籍簡讀</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://peter7336959.github.io/teaching/books/B_大腦解鎖.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">大腦解鎖(Limitless mind)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://peter7336959.github.io/teaching/books/B_反智.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">反智(The irrational age)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://peter7336959.github.io/teaching/books/B_問題是我大概會活很久.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">問題是, 我大概會活很久(Somewhere Towards the End)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reading1.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">不對稱陷阱(Skin in the game)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">職衛師</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./局部排氣控制與設計.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">局部排氣控制與設計</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./第四十五章_局部排氣控制與設計_專業教學簡報.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">局部排氣控制與設計(web)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./H_工業毒物學概論.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">工業毒物學概論</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./第三十六章_工業毒物學概論_含OEL完整版教學簡報.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">工業毒物學概論(web)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./監測及暴露評估案例實作.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">勞工作業環境監測及暴露評估訓練班</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./BDA.html" class="sidebar-item-text sidebar-link" target="_blank">
+ <span class="menu-text">BDA</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">📚 課程導覽目錄</h2>
+   
+  <ul>
+  <li><a href="#課程規劃總表" id="toc-課程規劃總表" class="nav-link active" data-scroll-target="#課程規劃總表">📅 課程規劃總表</a></li>
+  <li><a href="#壹核心課程講義" id="toc-壹核心課程講義" class="nav-link" data-scroll-target="#壹核心課程講義">壹、核心課程講義</a>
+  <ul class="collapse">
+  <li><a href="#第-1-章前言與法規體系建立" id="toc-第-1-章前言與法規體系建立" class="nav-link" data-scroll-target="#第-1-章前言與法規體系建立">第 1 章：前言與法規體系建立</a>
+  <ul class="collapse">
+  <li><a href="#為什麼要管危險性機械及設備" id="toc-為什麼要管危險性機械及設備" class="nav-link" data-scroll-target="#為什麼要管危險性機械及設備">1.1 為什麼要管「危險性機械及設備」？</a></li>
+  <li><a href="#法規體系從母法到現場規則" id="toc-法規體系從母法到現場規則" class="nav-link" data-scroll-target="#法規體系從母法到現場規則">1.2 法規體系：從母法到現場規則</a></li>
+  <li><a href="#職安法最新罰則與職災通報114.12.19-修正" id="toc-職安法最新罰則與職災通報114.12.19-修正" class="nav-link" data-scroll-target="#職安法最新罰則與職災通報114.12.19-修正">1.3 職安法最新罰則與職災通報（114.12.19 修正）</a></li>
+  <li><a href="#第-1-章-歷屆乙級檢定精選題與解析" id="toc-第-1-章-歷屆乙級檢定精選題與解析" class="nav-link" data-scroll-target="#第-1-章-歷屆乙級檢定精選題與解析">1.4 第 1 章 歷屆乙級檢定精選題與解析</a></li>
+  </ul></li>
+  <li><a href="#第-2-章危險性機械之種類與檢查" id="toc-第-2-章危險性機械之種類與檢查" class="nav-link" data-scroll-target="#第-2-章危險性機械之種類與檢查">第 2 章：危險性機械之種類與檢查</a>
+  <ul class="collapse">
+  <li><a href="#六種危險性機械與三級列管" id="toc-六種危險性機械與三級列管" class="nav-link" data-scroll-target="#六種危險性機械與三級列管">2.1 六種危險性機械與「三級列管」</a></li>
+  <li><a href="#安檢則第-3-條最新修法重點" id="toc-安檢則第-3-條最新修法重點" class="nav-link" data-scroll-target="#安檢則第-3-條最新修法重點">2.2 114.12.23《安檢則》第 3 條最新修法重點</a></li>
+  <li><a href="#核心名詞吊升荷重-vs.-額定荷重" id="toc-核心名詞吊升荷重-vs.-額定荷重" class="nav-link" data-scroll-target="#核心名詞吊升荷重-vs.-額定荷重">2.3 核心名詞：吊升荷重 vs.&nbsp;額定荷重</a></li>
+  <li><a href="#起重升降機具四大荷重與速率" id="toc-起重升降機具四大荷重與速率" class="nav-link" data-scroll-target="#起重升降機具四大荷重與速率">2.4 起重升降機具「四大荷重與速率」</a></li>
+  <li><a href="#危險性機械全生命週期檢查程序" id="toc-危險性機械全生命週期檢查程序" class="nav-link" data-scroll-target="#危險性機械全生命週期檢查程序">2.5 危險性機械「全生命週期檢查程序」</a></li>
+  <li><a href="#危險性機械檢查種類總表" id="toc-危險性機械檢查種類總表" class="nav-link" data-scroll-target="#危險性機械檢查種類總表">2.6 危險性機械檢查種類總表</a></li>
+  <li><a href="#第-2-章-歷屆乙級檢定精選題" id="toc-第-2-章-歷屆乙級檢定精選題" class="nav-link" data-scroll-target="#第-2-章-歷屆乙級檢定精選題">2.7 第 2 章 歷屆乙級檢定精選題</a></li>
+  </ul></li>
+  <li><a href="#第-3-章危險性機械之安全管理" id="toc-第-3-章危險性機械之安全管理" class="nav-link" data-scroll-target="#第-3-章危險性機械之安全管理">第 3 章：危險性機械之安全管理</a>
+  <ul class="collapse">
+  <li><a href="#起重機安全裝置與一機三證" id="toc-起重機安全裝置與一機三證" class="nav-link" data-scroll-target="#起重機安全裝置與一機三證">3.1 起重機安全裝置與「一機三證」</a></li>
+  <li><a href="#吊掛用具安全係數與禁用報廢標準" id="toc-吊掛用具安全係數與禁用報廢標準" class="nav-link" data-scroll-target="#吊掛用具安全係數與禁用報廢標準">3.2 吊掛用具安全係數與禁用（報廢）標準</a></li>
+  <li><a href="#起重機搭乘設備載人例外規定起升則-19353738" id="toc-起重機搭乘設備載人例外規定起升則-19353738" class="nav-link" data-scroll-target="#起重機搭乘設備載人例外規定起升則-19353738">3.3 起重機「搭乘設備載人」例外規定（起升則 §19/35/37/38）</a></li>
+  <li><a href="#移動式起重機事前調查與升降機安全裝置" id="toc-移動式起重機事前調查與升降機安全裝置" class="nav-link" data-scroll-target="#移動式起重機事前調查與升降機安全裝置">3.4 移動式起重機事前調查與升降機安全裝置</a></li>
+  <li><a href="#第-3-章-歷屆乙級檢定精選題與解析" id="toc-第-3-章-歷屆乙級檢定精選題與解析" class="nav-link" data-scroll-target="#第-3-章-歷屆乙級檢定精選題與解析">3.5 第 3 章 歷屆乙級檢定精選題與解析</a></li>
+  </ul></li>
+  <li><a href="#第-4-章危險性設備之種類與檢查" id="toc-第-4-章危險性設備之種類與檢查" class="nav-link" data-scroll-target="#第-4-章危險性設備之種類與檢查">第 4 章：危險性設備之種類與檢查</a>
+  <ul class="collapse">
+  <li><a href="#四種危險性設備列管容量門檻圖解" id="toc-四種危險性設備列管容量門檻圖解" class="nav-link" data-scroll-target="#四種危險性設備列管容量門檻圖解">4.1 四種危險性設備列管容量門檻圖解</a></li>
+  <li><a href="#危險性設備容量門檻與除外條款" id="toc-危險性設備容量門檻與除外條款" class="nav-link" data-scroll-target="#危險性設備容量門檻與除外條款">4.2 危險性設備容量門檻與除外條款</a></li>
+  <li><a href="#什麼是高壓氣體高壓則第-2-條四大定義" id="toc-什麼是高壓氣體高壓則第-2-條四大定義" class="nav-link" data-scroll-target="#什麼是高壓氣體高壓則第-2-條四大定義">4.3 什麼是「高壓氣體」？（高壓則第 2 條四大定義）</a></li>
+  <li><a href="#危險性設備全生命週期檢查流程" id="toc-危險性設備全生命週期檢查流程" class="nav-link" data-scroll-target="#危險性設備全生命週期檢查流程">4.4 危險性設備全生命週期檢查流程</a></li>
+  <li><a href="#危險性設備定期檢查年限與開放延長規定" id="toc-危險性設備定期檢查年限與開放延長規定" class="nav-link" data-scroll-target="#危險性設備定期檢查年限與開放延長規定">4.5 危險性設備「定期檢查年限與開放延長」規定</a></li>
+  <li><a href="#第-4-章-歷屆乙級檢定精選題" id="toc-第-4-章-歷屆乙級檢定精選題" class="nav-link" data-scroll-target="#第-4-章-歷屆乙級檢定精選題">4.6 第 4 章 歷屆乙級檢定精選題</a></li>
+  </ul></li>
+  <li><a href="#第-5-章危險性設備之安全管理" id="toc-第-5-章危險性設備之安全管理" class="nav-link" data-scroll-target="#第-5-章危險性設備之安全管理">第 5 章：危險性設備之安全管理</a>
+  <ul class="collapse">
+  <li><a href="#鍋爐與第一種壓力容器操作人員與作業主管" id="toc-鍋爐與第一種壓力容器操作人員與作業主管" class="nav-link" data-scroll-target="#鍋爐與第一種壓力容器操作人員與作業主管">5.1 鍋爐與第一種壓力容器「操作人員與作業主管」</a></li>
+  <li><a href="#鍋爐安全閥吹洩倍率與鍋爐房安全距離" id="toc-鍋爐安全閥吹洩倍率與鍋爐房安全距離" class="nav-link" data-scroll-target="#鍋爐安全閥吹洩倍率與鍋爐房安全距離">5.2 鍋爐安全閥吹洩倍率與鍋爐房安全距離</a></li>
+  <li><a href="#鍋爐操作人員職責與清掃安全" id="toc-鍋爐操作人員職責與清掃安全" class="nav-link" data-scroll-target="#鍋爐操作人員職責與清掃安全">5.3 鍋爐操作人員職責與清掃安全</a></li>
+  <li><a href="#第-5-章-歷屆乙級檢定精選題" id="toc-第-5-章-歷屆乙級檢定精選題" class="nav-link" data-scroll-target="#第-5-章-歷屆乙級檢定精選題">5.4 第 5 章 歷屆乙級檢定精選題</a></li>
+  </ul></li>
+  <li><a href="#附錄考前關鍵數字總複習" id="toc-附錄考前關鍵數字總複習" class="nav-link" data-scroll-target="#附錄考前關鍵數字總複習">附錄：考前關鍵數字總複習</a></li>
+  </ul></li>
+  <li><a href="#貳教材問題研討參考解答" id="toc-貳教材問題研討參考解答" class="nav-link" data-scroll-target="#貳教材問題研討參考解答">貳、教材「問題研討」參考解答</a>
+  <ul class="collapse">
+  <li><a href="#問題-1解釋名詞1-吊升荷重-2-額定荷重-3-額定速率-4-積載荷重" id="toc-問題-1解釋名詞1-吊升荷重-2-額定荷重-3-額定速率-4-積載荷重" class="nav-link" data-scroll-target="#問題-1解釋名詞1-吊升荷重-2-額定荷重-3-額定速率-4-積載荷重">問題 1：解釋名詞：(1) 吊升荷重 (2) 額定荷重 (3) 額定速率 (4) 積載荷重</a></li>
+  <li><a href="#問題-2某化學工廠擬於廠內增設汽電共生用鍋爐一座若該鍋爐屬職業安全衛生法所列之具有危險性之設備請回答下列問題" id="toc-問題-2某化學工廠擬於廠內增設汽電共生用鍋爐一座若該鍋爐屬職業安全衛生法所列之具有危險性之設備請回答下列問題" class="nav-link" data-scroll-target="#問題-2某化學工廠擬於廠內增設汽電共生用鍋爐一座若該鍋爐屬職業安全衛生法所列之具有危險性之設備請回答下列問題">問題 2：某化學工廠擬於廠內增設汽電共生用鍋爐一座，若該鍋爐屬職業安全衛生法所列之「具有危險性之設備」，請回答下列問題：</a></li>
+  <li><a href="#問題-3請說明鍋爐操作人員於操作鍋爐之過程中應注意事項" id="toc-問題-3請說明鍋爐操作人員於操作鍋爐之過程中應注意事項" class="nav-link" data-scroll-target="#問題-3請說明鍋爐操作人員於操作鍋爐之過程中應注意事項">問題 3：請說明鍋爐操作人員於操作鍋爐之過程中應注意事項。</a></li>
+  <li><a href="#問題-4依鍋爐及壓力容器安全規則規定勞工從事壓力容器之清掃修繕保養等作業時雇主應辦理事項為何" id="toc-問題-4依鍋爐及壓力容器安全規則規定勞工從事壓力容器之清掃修繕保養等作業時雇主應辦理事項為何" class="nav-link" data-scroll-target="#問題-4依鍋爐及壓力容器安全規則規定勞工從事壓力容器之清掃修繕保養等作業時雇主應辦理事項為何">問題 4：依鍋爐及壓力容器安全規則規定，勞工從事壓力容器之清掃、修繕、保養等作業時，雇主應辦理事項為何？</a></li>
+  <li><a href="#問題-5危險性設備鍋爐及壓力容器重新檢查的要件" id="toc-問題-5危險性設備鍋爐及壓力容器重新檢查的要件" class="nav-link" data-scroll-target="#問題-5危險性設備鍋爐及壓力容器重新檢查的要件">問題 5：危險性設備（鍋爐及壓力容器）重新檢查的要件？</a></li>
+  <li><a href="#問題-6固定式起重機設置完成後1-應向所在地何種機構申請竣工檢查2-往後應向何種中央主管機關所指定之機構申請定期檢查" id="toc-問題-6固定式起重機設置完成後1-應向所在地何種機構申請竣工檢查2-往後應向何種中央主管機關所指定之機構申請定期檢查" class="nav-link" data-scroll-target="#問題-6固定式起重機設置完成後1-應向所在地何種機構申請竣工檢查2-往後應向何種中央主管機關所指定之機構申請定期檢查">問題 6：固定式起重機，設置完成後：(1) 應向所在地何種機構申請竣工檢查？(2) 往後應向何種中央主管機關所指定之機構申請定期檢查？</a></li>
+  <li><a href="#問題-7依危險性機械及設備安全檢查規則規定鍋爐有那些情事者應由所有人或雇主向檢查機構申請重新檢查請列出-5-項" id="toc-問題-7依危險性機械及設備安全檢查規則規定鍋爐有那些情事者應由所有人或雇主向檢查機構申請重新檢查請列出-5-項" class="nav-link" data-scroll-target="#問題-7依危險性機械及設備安全檢查規則規定鍋爐有那些情事者應由所有人或雇主向檢查機構申請重新檢查請列出-5-項">問題 7：依危險性機械及設備安全檢查規則規定，鍋爐有那些情事者，應由所有人或雇主向檢查機構申請重新檢查？（請列出 5 項）</a></li>
+  </ul></li>
+  <li><a href="#參教材勘誤表最新修法對照" id="toc-參教材勘誤表最新修法對照" class="nav-link" data-scroll-target="#參教材勘誤表最新修法對照">參、教材勘誤表（最新修法對照）</a>
+  <ul class="collapse">
+  <li><a href="#一法規依據與罰則修正最新修法動態" id="toc-一法規依據與罰則修正最新修法動態" class="nav-link" data-scroll-target="#一法規依據與罰則修正最新修法動態">一、法規依據與罰則修正（最新修法動態）</a></li>
+  <li><a href="#二危險性機械管理種類容量檢查與安全管理" id="toc-二危險性機械管理種類容量檢查與安全管理" class="nav-link" data-scroll-target="#二危險性機械管理種類容量檢查與安全管理">二、危險性機械管理（種類、容量、檢查與安全管理）</a></li>
+  <li><a href="#三危險性設備管理鍋爐壓力容器高壓氣體" id="toc-三危險性設備管理鍋爐壓力容器高壓氣體" class="nav-link" data-scroll-target="#三危險性設備管理鍋爐壓力容器高壓氣體">三、危險性設備管理（鍋爐、壓力容器、高壓氣體）</a></li>
+  <li><a href="#參考資料與官方查詢連結" id="toc-參考資料與官方查詢連結" class="nav-link" data-scroll-target="#參考資料與官方查詢連結">📚 參考資料與官方查詢連結</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">危險性機械及設備管理｜課程複習筆記本</h1>
+<p class="subtitle lead">中國勞工安全衛生管理學會｜職業安全衛生管理員（乙級技術士檢定）訓練課程（3.0 小時）</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>何明信（成大環醫所｜職安衛技師） </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年12月14日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+/* 全幅畫面與閱讀排版最佳化 */
+#quarto-content .page-columns {
+  max-width: 100% !important;
+}
+main.content {
+  max-width: 100% !important;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+/* 表格欄寬自適應與舒適閱讀樣式 */
+table {
+  width: 100% !important;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+table thead th {
+  background-color: rgba(39, 128, 227, 0.12);
+  border-top: 2px solid #2780e3;
+  border-bottom: 2px solid #2780e3;
+  padding: 0.75rem 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+table tbody td {
+  padding: 0.7rem 0.85rem;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+table tbody tr:hover {
+  background-color: rgba(39, 128, 227, 0.05);
+}
+
+/* 圖片滿版清晰呈現 */
+.quarto-figure img, main.content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 展開解答區塊美化 */
+details {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(128, 128, 128, 0.06);
+  border-left: 4px solid #3fb618;
+  border-radius: 4px;
+}
+details summary {
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+details[open] summary {
+  margin-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.3);
+  padding-bottom: 0.45rem;
+}
+</style>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>👨‍🏫 講師簡介與網站學習指南
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>訓練機構</strong>：中國勞工安全衛生管理學會</li>
+<li><strong>科目名稱</strong>：危險性機械及設備管理（<strong>3.0 小時 / 180 分鐘</strong>）</li>
+<li><strong>講師姓名</strong>：<strong>何明信</strong>（成大環醫所、<strong>職安/衛技師</strong>）</li>
+<li><strong>實務經歷</strong>：勞動檢查員 <strong>30 年</strong>（製造、危機設、營造、化工職衛科、專門委員，114 年退休）</li>
+<li><strong>聯絡信箱</strong>：msho7336959@gmail.com</li>
+</ul>
+<section id="系統學習地圖三步驟" class="level3">
+<h3 class="anchored" data-anchor-id="系統學習地圖三步驟">🗺️ 系統學習地圖（三步驟）</h3>
+<ol type="1">
+<li><strong>先判定（第 1～2 章、第 4 章）</strong>：這台機具／設備有沒有超過<strong>列管容量門檻</strong>？</li>
+<li><strong>看程序（第 2 章、第 4 章）</strong>：誰申請？哪幾種<strong>法定檢查</strong>？合格證<strong>效期</strong>幾年？</li>
+<li><strong>落實管理（第 3 章、第 5 章）</strong>：現場<strong>安全裝置、操作人員資格、定期檢點</strong>怎麼管？</li>
+</ol>
+</section>
+</div>
+</div>
+<section id="課程規劃總表" class="level2">
+<h2 class="anchored" data-anchor-id="課程規劃總表">📅 課程規劃總表</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">單元</th>
+<th style="text-align: center;">時間</th>
+<th style="text-align: left;">章節</th>
+<th style="text-align: left;">核心法規</th>
+<th style="text-align: left;">學習目標</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">前言</td>
+<td style="text-align: center;">10 分鐘</td>
+<td style="text-align: left;"><strong>第 1 章：前言與法規體系建立</strong></td>
+<td style="text-align: left;">職安法 §16、§24、§37、§40～43；細則 §22～24</td>
+<td style="text-align: left;">建立「三層法規架構」與雇主兩大法定義務（含 <strong>114.12.19 新修罰則</strong>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">機械篇</td>
+<td style="text-align: center;">40 分鐘</td>
+<td style="text-align: left;"><strong>第 2 章：危險性機械之種類與檢查</strong></td>
+<td style="text-align: left;">安檢則 §3（<strong>114.12.23 修正</strong>）；起升則 §2～11</td>
+<td style="text-align: left;">6 種機械、大中小三級、吊升／額定荷重計算、一機三證</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">機械管理</td>
+<td style="text-align: center;">40 分鐘</td>
+<td style="text-align: left;"><strong>第 3 章：危險性機械之安全管理</strong></td>
+<td style="text-align: left;">起升則 §15～106；設施規則 §90～99</td>
+<td style="text-align: left;">過捲預防裝置（0.25m/0.05m）、吊掛用具安全係數（4/5/6/10）、搭乘設備載人</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">設備篇</td>
+<td style="text-align: center;">40 分鐘</td>
+<td style="text-align: left;"><strong>第 4 章：危險性設備之種類與檢查</strong></td>
+<td style="text-align: left;">安檢則 §4、§71～160；鍋壓則 §2～5；高壓則 §2</td>
+<td style="text-align: left;">4 種設備列管容量圖解、製程熔接／構造檢查與重新／變更檢查</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">設備管理</td>
+<td style="text-align: center;">40 分鐘</td>
+<td style="text-align: left;"><strong>第 5 章：危險性設備之安全管理</strong></td>
+<td style="text-align: left;">鍋壓則 §11～34；訓練則 §12～13 附表 11</td>
+<td style="text-align: left;">鍋爐操作人員分級、作業主管指派（<strong>已刪除 2 人門檻</strong>）、安全閥倍率與入槽安全</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">延伸練習</td>
+<td style="text-align: center;">10 分鐘</td>
+<td style="text-align: left;"><strong>附錄、問題研討與教材勘誤表</strong></td>
+<td style="text-align: left;">職安署指引、全國法規資料庫等</td>
+<td style="text-align: left;">考前關鍵數字總複習、7 題問題研討詳解與最新修法勘誤</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="壹核心課程講義" class="level1">
+<h1>壹、核心課程講義</h1>
+<section id="第-1-章前言與法規體系建立" class="level2">
+<h2 class="anchored" data-anchor-id="第-1-章前言與法規體系建立">第 1 章：前言與法規體系建立</h2>
+<section id="為什麼要管危險性機械及設備" class="level3">
+<h3 class="anchored" data-anchor-id="為什麼要管危險性機械及設備">1.1 為什麼要管「危險性機械及設備」？</h3>
+<ul>
+<li><strong>6 種</strong> 危險性機械（起重機具 3 種 ＋ 升降機具 3 種）</li>
+<li><strong>4 種</strong> 危險性設備（鍋爐 ＋ 第一種壓力容器 ＋ 高壓氣體特定設備 ＋ 高壓氣體容器）</li>
+<li><strong>8 種</strong> 生命週期法定檢查項目（型式、熔接、構造、竣工、使用、定期、重新、變更）</li>
+<li><strong>5 年 / 450 萬</strong>：114.12.19 修正《職業安全衛生法》最高罰則</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>⚖️ 母法兩大核心義務（職業安全衛生法第 16 條、第 24 條）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>機械／設備安全（職安法 §16-1）</strong>：非經勞動檢查機構或代行檢查機構<strong>檢查合格</strong>者，<strong>不得使用</strong>；使用超過規定期間者，非經<strong>再檢查（定期檢查）</strong>合格，不得繼續使用。</li>
+<li><strong>操作人員資格（職安法 §24）</strong>：操作人員，雇主應僱用經中央主管機關認可之<strong>訓練</strong>或經<strong>技能檢定</strong>之合格人員充任之。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="法規體系從母法到現場規則" class="level3">
+<h3 class="anchored" data-anchor-id="法規體系從母法到現場規則">1.2 法規體系：從母法到現場規則</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/01_reg_architecture.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="危險性機械及設備三層法規體系全貌圖"><img src="images/01_reg_architecture.png" class="img-fluid figure-img" style="width:100.0%" alt="危險性機械及設備三層法規體系全貌圖"></a></p>
+<figcaption>危險性機械及設備三層法規體系全貌圖</figcaption>
+</figure>
+</div>
+</section>
+<section id="職安法最新罰則與職災通報114.12.19-修正" class="level3">
+<h3 class="anchored" data-anchor-id="職安法最新罰則與職災通報114.12.19-修正">1.3 職安法最新罰則與職災通報（114.12.19 修正）</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">違規或災害情形</th>
+<th style="text-align: left;">適用法條</th>
+<th style="text-align: left;">修正後最新罰則</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">未經檢查合格使用，致發生 <strong>1 人死亡</strong>災害</td>
+<td style="text-align: left;">職安法 §40</td>
+<td style="text-align: left;">處 <strong>5 年以下</strong>有期徒刑、拘役或科或併科新臺幣 <strong>150 萬元以下</strong>罰金（法人併罰）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">未經檢查合格使用，致發生 <strong>3 人以上罹災</strong></td>
+<td style="text-align: left;">職安法 §41</td>
+<td style="text-align: left;">處 <strong>3 年以下</strong>有期徒刑、拘役或科或併科新臺幣 <strong>100 萬元以下</strong>罰金</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">違反第 16 條第 1 項（未經檢查合格或逾期使用）</td>
+<td style="text-align: left;">職安法 §43</td>
+<td style="text-align: left;">處新臺幣 <strong>5 萬元以上 300 萬元以下</strong>罰鍰（重大違規致死最高可罰 450 萬元）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">違反第 24 條（僱用無證操作人員）</td>
+<td style="text-align: left;">職安法 §45</td>
+<td style="text-align: left;">處新臺幣 <strong>3 萬元以上 75 萬元以下</strong>罰鍰</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">發生死亡、3 人以上罹災、或 1 人以上住院災害</td>
+<td style="text-align: left;">職安法 §37</td>
+<td style="text-align: left;">雇主應於 <strong>8 小時內</strong>報告勞動檢查機構；未通報處 <strong>5 萬～300 萬元</strong>罰鍰</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="第-1-章-歷屆乙級檢定精選題與解析" class="level3">
+<h3 class="anchored" data-anchor-id="第-1-章-歷屆乙級檢定精選題與解析">1.4 第 1 章 歷屆乙級檢定精選題與解析</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>📝 歷屆術科精選（10603 乙員改編）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>題目</strong>：依《職業安全衛生法》及其施行細則規定：<br>
+(一) 請列舉 <strong>3 種</strong>具有危險性之機械。（「其他經中央主管機關指定公告者」除外，寫出不計分）<br>
+(二) 前述法律賦予雇主對具有危險性之機械之<strong>兩大法定義務</strong>為何？</p>
+<details>
+<summary>
+<strong>👉 點擊展開參考解答與得分關鍵</strong>
+</summary>
+<ul>
+<li><strong>(一) 危險性機械種類（職安法施行細則第 22 條，任寫 3 種）</strong>：
+<ol type="1">
+<li><strong>固定式起重機</strong>　2. <strong>移動式起重機</strong>　3. <strong>人字臂起重桿</strong></li>
+<li><strong>營建用升降機</strong>　5. <strong>營建用提升機</strong>　6. <strong>吊籠</strong></li>
+</ol></li>
+<li><strong>(二) 雇主兩大法定義務</strong>：
+<ol type="1">
+<li><strong>檢查合格義務（職安法 §16）</strong>：非經勞動檢查機構或代行檢查機構檢查合格者，不得使用；使用超過規定期間者，非經再檢查合格，不得繼續使用。</li>
+<li><strong>合格操作人員義務（職安法 §24）</strong>：應僱用經中央主管機關認可之訓練或經技能檢定之合格人員充任操作人員。</li>
+</ol></li>
+</ul>
+</details>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="第-2-章危險性機械之種類與檢查" class="level2">
+<h2 class="anchored" data-anchor-id="第-2-章危險性機械之種類與檢查">第 2 章：危險性機械之種類與檢查</h2>
+<section id="六種危險性機械與三級列管" class="level3">
+<h3 class="anchored" data-anchor-id="六種危險性機械與三級列管">2.1 六種危險性機械與「三級列管」</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/02_machine_thresholds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="危險性機械大中小三級管理對照圖"><img src="images/02_machine_thresholds.png" class="img-fluid figure-img" style="width:100.0%" alt="危險性機械大中小三級管理對照圖"></a></p>
+<figcaption>危險性機械大中小三級管理對照圖</figcaption>
+</figure>
+</div>
+</section>
+<section id="安檢則第-3-條最新修法重點" class="level3">
+<h3 class="anchored" data-anchor-id="安檢則第-3-條最新修法重點">2.2 114.12.23《安檢則》第 3 條最新修法重點</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">🚨 修法一：增列無容量下限列管對象</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">📋 修法二：降容註銷程序</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>114 年 12 月 23 日修正發布《危險性機械及設備安全檢查規則》第 3 條（自 <strong>115 年 12 月 23 日</strong>施行）：</p>
+<ol type="1">
+<li><strong>塔式起重機</strong>：設置於<strong>營建工地</strong>，供營造作業吊掛、運搬使用之伸臂起重機（<strong>不分吊升荷重全列管</strong>）。</li>
+<li><strong>載人用移動式起重機</strong>：具有搭乘設備供乘載或吊升人員之移動式起重機（<strong>取消 3 公噸下限，全列管</strong>）。</li>
+</ol>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>修正《安檢則》第 19 條、第 29 條：</p>
+<ul>
+<li>固定式或移動式起重機若經修改將吊升荷重<strong>降至未滿規定容量</strong>（降容為中型或小型）時，雇主應填具申請書並檢附圖件，<strong>報請檢查機構認定後註銷檢查合格證</strong>，避免已降容卻仍列管之爭議。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="核心名詞吊升荷重-vs.-額定荷重" class="level3">
+<h3 class="anchored" data-anchor-id="核心名詞吊升荷重-vs.-額定荷重">2.3 核心名詞：吊升荷重 vs.&nbsp;額定荷重</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/03_load_definitions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="吊升荷重與額定荷重及過捲預防裝置示意圖"><img src="images/03_load_definitions.png" class="img-fluid figure-img" style="width:100.0%" alt="吊升荷重與額定荷重及過捲預防裝置示意圖"></a></p>
+<figcaption>吊升荷重與額定荷重及過捲預防裝置示意圖</figcaption>
+</figure>
+</div>
+</section>
+<section id="起重升降機具四大荷重與速率" class="level3">
+<h3 class="anchored" data-anchor-id="起重升降機具四大荷重與速率">2.4 起重升降機具「四大荷重與速率」</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">名詞（起升則 §5～9）</th>
+<th style="text-align: left;">適用對象</th>
+<th style="text-align: left;">精確定義</th>
+<th style="text-align: left;">實務判定重點</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>吊升荷重</strong></td>
+<td style="text-align: left;">起重機具</td>
+<td style="text-align: left;">依構造及材質所能吊升之<strong>最大荷重（含吊具重）</strong>；伸臂式依<strong>最大傾斜角、最短長度、吊運車最接近支點</strong>計算</td>
+<td style="text-align: left;"><strong>決定是否列管</strong>（一台機具只有 1 個值）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>額定荷重</strong></td>
+<td style="text-align: left;">起重機具</td>
+<td style="text-align: left;">自吊升荷重（或特定傾斜角、長度、半徑下足以承受之最大荷重）<strong>扣除吊鉤、抓斗等吊具重量</strong>所得之荷重</td>
+<td style="text-align: left;"><strong>實際可吊荷物重</strong>（隨作業半徑 <span class="math inline">\(R\)</span> 改變）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>積載荷重</strong></td>
+<td style="text-align: left;">升降機具</td>
+<td style="text-align: left;">於搬器上乘載人員或荷物上升之最大荷重（具吊臂之吊籠，依<strong>最小傾斜角</strong>狀態計算）</td>
+<td style="text-align: left;">升降機／吊籠的<strong>最大載重</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>額定速率</strong></td>
+<td style="text-align: left;">起重／升降</td>
+<td style="text-align: left;">起重機在<strong>額定荷重</strong>下（上升/直行/迴轉/橫行）之最高速率；升降機在<strong>積載荷重</strong>下<strong>上升</strong>之最高速率</td>
+<td style="text-align: left;">額定荷重下<strong>上升</strong>最高速</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>容許下降速率</strong></td>
+<td style="text-align: left;"><strong>僅限吊籠</strong></td>
+<td style="text-align: left;">於吊籠工作台上加予相當於<strong>積載荷重</strong>之重量，使其<strong>下降</strong>之最高容許速率</td>
+<td style="text-align: left;"><strong>只有吊籠</strong>有此名詞</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="危險性機械全生命週期檢查程序" class="level3">
+<h3 class="anchored" data-anchor-id="危險性機械全生命週期檢查程序">2.5 危險性機械「全生命週期檢查程序」</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/04_machine_inspection_flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="危險性機械檢查程序與效期流程圖"><img src="images/04_machine_inspection_flow.png" class="img-fluid figure-img" style="width:100.0%" alt="危險性機械檢查程序與效期流程圖"></a></p>
+<figcaption>危險性機械檢查程序與效期流程圖</figcaption>
+</figure>
+</div>
+</section>
+<section id="危險性機械檢查種類總表" class="level3">
+<h3 class="anchored" data-anchor-id="危險性機械檢查種類總表">2.6 危險性機械檢查種類總表</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">檢查種類</th>
+<th style="text-align: left;">適用對象</th>
+<th style="text-align: left;">申請時機與申請人</th>
+<th style="text-align: left;">合格證效期與荷重試驗</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>型式檢查</strong></td>
+<td style="text-align: left;">全部危險性機械</td>
+<td style="text-align: left;">新製造或大修改<strong>前</strong>（<strong>製造人</strong>申請）</td>
+<td style="text-align: left;">核發「製造設施型式檢查合格證明」（同型式免除）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>竣工檢查</strong></td>
+<td style="text-align: left;">固定式起重機、人字臂起重桿、營建用升降機、營建用提升機</td>
+<td style="text-align: left;"><strong>設置完成時</strong>或變更設置位置時（<strong>雇主</strong>申請）</td>
+<td style="text-align: left;">● 固起／人字臂：<span class="math inline">\(1.25 \times \text{額定荷重}\)</span>（<span class="math inline">\(&gt;200\text{ t}\)</span> 為 <span class="math inline">\(\text{額定荷重} + 50\text{ t}\)</span>）；有翻倒之虞加做安定性試驗（<span class="math inline">\(1.27 \times \text{額定荷重}\)</span>）<br>● 營建升降／提升機：<span class="math inline">\(1.2 \times \text{積載荷重}\)</span>（紀錄保存 <strong>3 年</strong>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>使用檢查</strong></td>
+<td style="text-align: left;">移動式起重機、吊籠</td>
+<td style="text-align: left;">國內製造完成或外國進口<strong>使用前</strong>（<strong>雇主</strong>申請）</td>
+<td style="text-align: left;">● 移動式起重機：<span class="math inline">\(1.25 \times \text{額定荷重}\)</span>（<span class="math inline">\(&gt;200\text{ t}\)</span> 為 <span class="math inline">\(+50\text{ t}\)</span>）<br>● 吊籠：<span class="math inline">\(1.0 \times \text{積載荷重}\)</span>（紀錄保存 <strong>3 年</strong>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>定期檢查</strong></td>
+<td style="text-align: left;">全部危險性機械</td>
+<td style="text-align: left;">合格證效期屆滿<strong>前 1 個月</strong>（<strong>雇主</strong>向代檢機構申請）</td>
+<td style="text-align: left;">效期：<strong>起重機具及營建提升機 2 年</strong>；<strong>營建升降機及吊籠 1 年</strong>（荷重試驗以 <span class="math inline">\(1.0 \times \text{額定/積載荷重}\)</span>實施）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>重新檢查</strong></td>
+<td style="text-align: left;">全部危險性機械</td>
+<td style="text-align: left;">停用超過合格證效期 <strong>1 年以上</strong>擬恢復使用、外國進口中古機（<strong>雇主</strong>申請）</td>
+<td style="text-align: left;">於原證簽註（或發證），最長 <strong>2 年</strong>（升降/吊籠 <strong>1 年</strong>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>變更檢查</strong></td>
+<td style="text-align: left;">全部危險性機械</td>
+<td style="text-align: left;">桁架、伸臂、主桿、搬器、工作台等<strong>主要構造部分</strong>變更（吊籠 7 項任一項變更均須申請）</td>
+<td style="text-align: left;">於原證簽註（變更原動機、鋼索、吊具等非主結構件僅須<strong>報請備查</strong>）</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="第-2-章-歷屆乙級檢定精選題" class="level3">
+<h3 class="anchored" data-anchor-id="第-2-章-歷屆乙級檢定精選題">2.7 第 2 章 歷屆乙級檢定精選題</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>📝 歷屆術科計算與問答精選（102 安師／106 乙員改編）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>題目 1（計算題）</strong>：某鋼鐵廠擬新設吊運車架空式起重機一座，其吊升荷重為 <strong>270 公噸</strong>，吊具重 <strong>30 公噸</strong>。試問：<br>
+(1) 該固定式起重機之<strong>額定荷重</strong>為多少公噸？<br>
+(2) 設置完成應申請何種檢查？實施<strong>荷重試驗</strong>時應準備多重之荷物？</p>
+<p><strong>題目 2（問答題）</strong>：依《起重升降機具安全規則》規定，何謂「中型固定式起重機」及「中型移動式起重機」？</p>
+<details>
+<summary>
+<strong>👉 點擊展開參考解答</strong>
+</summary>
+<ul>
+<li><strong>題目 1 解析</strong>：
+<ol type="1">
+<li><strong>額定荷重</strong> ＝ 吊升荷重 － 吊具重 ＝ <span class="math inline">\(270 - 30 =\)</span> <strong>240 公噸</strong>。<br>
+</li>
+<li>固定式起重機設置完成應申請<strong>竣工檢查</strong>；因額定荷重 <span class="math inline">\(W = 240\text{ t} &gt; 200\text{ t}\)</span>，荷重試驗實施荷重為 <span class="math inline">\(W + 50\text{ t} = 240 + 50 =\)</span> <strong>290 公噸</strong>。</li>
+</ol></li>
+<li><strong>題目 2 解析（起升則第 3 條）</strong>：
+<ul>
+<li><strong>中型固定式起重機</strong>：吊升荷重在 <strong>0.5 公噸以上未滿 3 公噸</strong>之固定式起重機，或<strong>0.5 公噸以上未滿 1 公噸</strong>之斯達卡式起重機。</li>
+<li><strong>中型移動式起重機</strong>：吊升荷重在 <strong>0.5 公噸以上未滿 3 公噸</strong>之移動式起重機。</li>
+</ul></li>
+</ul>
+</details>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="第-3-章危險性機械之安全管理" class="level2">
+<h2 class="anchored" data-anchor-id="第-3-章危險性機械之安全管理">第 3 章：危險性機械之安全管理</h2>
+<section id="起重機安全裝置與一機三證" class="level3">
+<h3 class="anchored" data-anchor-id="起重機安全裝置與一機三證">3.1 起重機安全裝置與「一機三證」</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">📜 一機三證制度</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">🛡️ 關鍵安全裝置</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<ol type="1">
+<li><strong>機械檢查合格證</strong>：在有效期限內（2 年或 1 年）。</li>
+<li><strong>操作人員合格證</strong>：經認可訓練或技能檢定合格。</li>
+<li><strong>吊掛作業人員證書</strong>：18 小時吊掛訓練合格（或具大型起重機操作資格）。</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>★ 例外可由操作人員兼任吊掛</strong>：<br>
+① 於地面以<strong>按鍵方式</strong>操作之固定式起重機；<br>
+② <strong>積載型卡車起重機</strong>（但以無線遙控按鍵操作者<strong>不得兼任</strong>）。</p>
+</blockquote>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<ul>
+<li><strong>過捲預防裝置（起升則 §15/27）</strong>：
+<ul>
+<li><strong>間接式（非直動式）</strong>：吊具上方與捲揚胴等保持 <strong>0.25 公尺</strong>以上。</li>
+<li><strong>直動式（重錘式）</strong>：保持 <strong>0.05 公尺</strong>以上，並於鋼索上作顯著標示或設警報裝置。</li>
+</ul></li>
+<li><strong>防脫落裝置（設施規則 §90）</strong>：吊鉤須設<strong>防滑舌片</strong>防止吊物脫落。</li>
+<li><strong>屋外走行起重機防逸走（起升則 §24）</strong>：風速 <strong>16 m/s</strong> 時仍能安全駛至軌夾處；瞬間風速超過 <strong>30 m/s</strong> 時應使軌夾作用（室外升降機 30 m/s、營建提升機 35 m/s 增設拉索）。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="吊掛用具安全係數與禁用報廢標準" class="level3">
+<h3 class="anchored" data-anchor-id="吊掛用具安全係數與禁用報廢標準">3.2 吊掛用具安全係數與禁用（報廢）標準</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">吊掛用具</th>
+<th style="text-align: center;">最低安全係數 (<span class="math inline">\(SF\)</span>)</th>
+<th style="text-align: left;">禁用（汰換報廢）法定標準（起升則 §68～69；設施規則 §98～99）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>吊掛用鋼索</strong></td>
+<td style="text-align: center;"><span class="math inline">\(SF \ge 6\)</span></td>
+<td style="text-align: left;">① 鋼索<strong>一撚間有 10% 以上素線截斷</strong>者<br>② <strong>直徑減少達公稱直徑 7% 以上</strong>者<br>③ 有顯著變形或腐蝕者　④ 已扭結者</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>吊鏈</strong></td>
+<td style="text-align: center;"><span class="math inline">\(SF \ge 5\)</span>（特定材質 <span class="math inline">\(\ge 4\)</span>）</td>
+<td style="text-align: left;">① <strong>延伸長度超過製造時長度 5% 以上</strong>者<br>② <strong>斷面直徑減少超過製造時 10% 以上</strong>者<br>③ 有龜裂者</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>吊鉤</strong></td>
+<td style="text-align: center;"><span class="math inline">\(SF \ge 4\)</span></td>
+<td style="text-align: left;">鉤口張開變形、裂紋或磨耗達規定限度（設防脫舌片）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>馬鞍環</strong></td>
+<td style="text-align: center;"><span class="math inline">\(SF \ge 5\)</span></td>
+<td style="text-align: left;">變形、裂紋或插銷損壞</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>載人搭乘設備懸吊索</strong></td>
+<td style="text-align: center;">鋼索 <span class="math inline">\(SF \ge 10\)</span><br>吊鏈／吊帶 <span class="math inline">\(SF \ge 5\)</span></td>
+<td style="text-align: left;">任何損傷、變形、腐蝕或扭結即嚴禁使用</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>🧠 記憶口訣：「鉤 4、環 5、索 6、人 10」
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>安全係數公式：<span class="math inline">\(SF = \text{斷裂荷重} \div \text{所承受之最大荷重}\)</span>。</li>
+<li>務必區分 <strong>鋼索（10% 斷絲、7% 縮徑）</strong> 與 <strong>吊鏈（5% 伸長、10% 縮徑）</strong>！</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="起重機搭乘設備載人例外規定起升則-19353738" class="level3">
+<h3 class="anchored" data-anchor-id="起重機搭乘設備載人例外規定起升則-19353738">3.3 起重機「搭乘設備載人」例外規定（起升則 §19/35/37/38）</h3>
+<ul>
+<li><strong>大原則</strong>：起重機之使用，<strong>以吊物為限，不得乘載或吊升勞工</strong>從事作業。</li>
+<li><strong>例外門檻（須同時符合）</strong>：從事貨櫃裝卸、船舶維修、高煙囪施工等<strong>尚無其他安全作業替代方法</strong>，或<strong>臨時性、小規模、短時間、作業性質特殊</strong>，且移動式起重機須在<strong>垂直高度 20 公尺以上</strong>（使用道路或鄰接道路作業者<strong>無高度限制</strong>）。</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">強制安全規定（起升則 §19、§20、§35～38）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>設備簽認與構造</strong></td>
+<td style="text-align: left;">搭乘設備及懸掛裝置須委託<strong>認可專業機構簽認（效期最長 2 年）</strong>；周圍設 <strong>90 cm 以上扶手</strong>、中欄杆及腳趾板；明顯標示自重與最大荷重</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>試吊測試</strong></td>
+<td style="text-align: left;">作業前先以預期最大荷重荷物吊升至最大作業高度<strong>保持 5 分鐘以上</strong>確認平衡性；<strong>移動設置位置者應重新辦理試吊</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>荷重與人員防護</strong></td>
+<td style="text-align: left;">（搭乘設備自重＋搭乘者＋積載物）<strong>不得超過該作業半徑對應額定荷重之 50%</strong>；勞工佩戴安全帽及 <strong>CNS 14253-1 全身背負式安全帶</strong>；採<strong>動力下降</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>20 公尺以上防撞</strong></td>
+<td style="text-align: left;">垂直高度超過 <strong>20 公尺</strong>禁止使用直結式搭乘設備（但設有無線電通訊及作業監視或預防碰撞警報裝置者不在此限）；外伸撐座<strong>全部伸出</strong>且作業中<strong>不得走行</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="移動式起重機事前調查與升降機安全裝置" class="level3">
+<h3 class="anchored" data-anchor-id="移動式起重機事前調查與升降機安全裝置">3.4 移動式起重機事前調查與升降機安全裝置</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">🚜 移動式起重機事前調查（起升則 §29）</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">🛗 升降機四大安全裝置（起升則 §77/78；設則 §93～96）</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<p>為防止翻倒、被夾、感電危害，雇主應<strong>事前調查</strong>： 1. 作業範圍之<strong>地形、地質狀況</strong>、作業空間。 2. <strong>運搬物重量</strong>與所用起重機種類、型式及性能。</p>
+<p>並決定下列事項及採取措施（紀錄留存備查）： - 作業方法、吊掛方法及運搬路徑。 - 軟弱地盤採取<strong>鋪設鐵板、墊料及外伸撐座全部伸出</strong>等補強方法。 - 配置操作者、吊掛者、指揮者及作業指揮體系。</p>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<ol type="1">
+<li><strong>內外門連鎖裝置</strong>：搬器及升降路出入口<strong>任一門開啟時，不能開動</strong>；開動中任一門開啟時，能停止上下。</li>
+<li><strong>外門樓層連鎖裝置</strong>：搬器地板與樓板<strong>相差 7.5 公分以上時，升降路出入口門不能開啟</strong>（防止人員踩空墜落）。</li>
+<li><strong>荷重／人數標示</strong>：明顯標示積載荷重或最高人數。</li>
+<li><strong>終點極限開關、緊急剎車</strong>（緩衝器／調速器）。</li>
+</ol>
+<ul>
+<li><em>鎖匙應懸掛標示牌警語，禁止擅自從外面開啟。</em></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="第-3-章-歷屆乙級檢定精選題與解析" class="level3">
+<h3 class="anchored" data-anchor-id="第-3-章-歷屆乙級檢定精選題與解析">3.5 第 3 章 歷屆乙級檢定精選題與解析</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>📝 歷屆術科精選（109.8.20 修法新題／10611 乙員改編）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>題目</strong>：依《起重升降機具安全規則》規定，雇主對於移動式起重機之使用，以吊物為限，不得乘載或吊升勞工從事作業。但符合特殊情況並採取防止墜落措施者，不在此限。請問該但書所定「防止墜落措施」應辦理事項包括哪 <strong>6 項</strong>？</p>
+<details>
+<summary>
+<strong>👉 點擊展開參考解答（起升則第 35 條第 2 項，完整 6 項）</strong>
+</summary>
+<ol type="1">
+<li>以<strong>搭乘設備</strong>乘載或吊升勞工，並防止其翻轉及脫落。</li>
+<li>搭乘設備需設置<strong>安全母索或防墜設施</strong>，並使勞工佩戴安全帽及符合國家標準 <strong>CNS 14253-1</strong> 同等以上規定之<strong>全身背負式安全帶</strong>。</li>
+<li>搭乘設備之使用<strong>不得超過限載員額</strong>。</li>
+<li>搭乘設備自重加上搭乘者、積載物等之最大荷重，<strong>不得超過該起重機作業半徑所對應之額定荷重之 50%</strong>。</li>
+<li>搭乘設備下降時，採<strong>動力下降</strong>之方法。</li>
+<li><strong>垂直高度超過 20 公尺</strong>之高處作業，禁止使用直結式搭乘設備（但設有無線電通訊聯絡及作業監視或預防碰撞警報裝置者，不在此限）。</li>
+</ol>
+</details>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="第-4-章危險性設備之種類與檢查" class="level2">
+<h2 class="anchored" data-anchor-id="第-4-章危險性設備之種類與檢查">第 4 章：危險性設備之種類與檢查</h2>
+<section id="四種危險性設備列管容量門檻圖解" class="level3">
+<h3 class="anchored" data-anchor-id="四種危險性設備列管容量門檻圖解">4.1 四種危險性設備列管容量門檻圖解</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/05_boiler_pv_thresholds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="危險性設備列管容量門檻座標圖解"><img src="images/05_boiler_pv_thresholds.png" class="img-fluid figure-img" style="width:100.0%" alt="危險性設備列管容量門檻座標圖解"></a></p>
+<figcaption>危險性設備列管容量門檻座標圖解</figcaption>
+</figure>
+</div>
+</section>
+<section id="危險性設備容量門檻與除外條款" class="level3">
+<h3 class="anchored" data-anchor-id="危險性設備容量門檻與除外條款">4.2 危險性設備容量門檻與除外條款</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">設備種類（安檢則 §4）</th>
+<th style="text-align: left;">「危險性設備」列管容量</th>
+<th style="text-align: left;">除外（不適用安檢則）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. 蒸汽鍋爐</strong></td>
+<td style="text-align: left;">① 最高使用壓力 <span class="math inline">\(P &gt; 1\text{ kg/cm}^2\)</span> <strong>或</strong> 傳熱面積 <span class="math inline">\(HS &gt; 1\text{ m}^2\)</span>（裝有內徑 <span class="math inline">\(\ge 25\text{ mm}\)</span> 開放通氣管或 U 形豎立管水頭 <span class="math inline">\(&gt; 5\text{ m}\)</span> 者，為 <span class="math inline">\(HS &gt; 3.5\text{ m}^2\)</span>）<br>② <strong>或</strong> 胴體內徑 <span class="math inline">\(D &gt; 300\text{ mm}\)</span> 且長度 <span class="math inline">\(L &gt; 600\text{ mm}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P \le 1\)</span> 且 <span class="math inline">\(HS \le 1\)</span>（或 <span class="math inline">\(D \le 300\)</span> 且 <span class="math inline">\(L \le 600\)</span>）屬<strong>小型鍋爐</strong>；若 <span class="math inline">\(HS \le 0.5\text{ m}^2\)</span>（或 <span class="math inline">\(D \le 200\)</span> 且 <span class="math inline">\(L \le 400\)</span>）則<strong>不適用鍋壓則</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. 貫流鍋爐</strong></td>
+<td style="text-align: left;"><span class="math inline">\(P &gt; 10\text{ kg/cm}^2\)</span> <strong>或</strong> <span class="math inline">\(HS &gt; 10\text{ m}^2\)</span>（含集管器內徑 <span class="math inline">\(&gt; 150\text{ mm}\)</span>／剖面積 <span class="math inline">\(&gt; 177\text{ cm}^2\)</span>，或汽水分離器內徑 <span class="math inline">\(&gt; 300\text{ mm}\)</span>／容積 <span class="math inline">\(&gt; 0.07\text{ m}^3\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(P \le 10\)</span> 且 <span class="math inline">\(HS \le 10\)</span> 屬小型貫流鍋爐（<span class="math inline">\(HS \le 5\text{ m}^2\)</span> 不適用鍋壓則）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. 熱水／熱媒鍋爐</strong></td>
+<td style="text-align: left;">水頭壓力 <span class="math inline">\(P_h &gt; 10\text{ m}\)</span> <strong>或</strong> <span class="math inline">\(HS &gt; 8\text{ m}^2\)</span>（熱水鍋爐限出口水溫 <span class="math inline">\(&gt; 100^\circ\text{C}\)</span>；液相熱媒鍋爐溫度不限）</td>
+<td style="text-align: left;"><span class="math inline">\(P_h \le 10\text{ m}\)</span> 且 <span class="math inline">\(HS \le 8\text{ m}^2\)</span> 屬小型熱水鍋爐（<span class="math inline">\(HS \le 4\text{ m}^2\)</span> 不適用鍋壓則）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. 第一種壓力容器</strong></td>
+<td style="text-align: left;">① <span class="math inline">\(P &gt; 1\text{ kg/cm}^2\)</span> <strong>且</strong> 內容積 <span class="math inline">\(V &gt; 0.2\text{ m}^3\)</span>（或 <span class="math inline">\(D &gt; 500\text{ mm}\)</span> 且 <span class="math inline">\(L &gt; 1000\text{ mm}\)</span>）<br>② <strong>或</strong> <span class="math inline">\(P \times V &gt; 0.2\)</span>（加熱器、反應器、蒸發器、超過沸點飽和液容器）</td>
+<td style="text-align: left;"><span class="math inline">\(P \le 1\)</span> 且 <span class="math inline">\(V \le 0.2\)</span> 屬<strong>小型壓力容器</strong>；<strong>第二種壓力容器</strong>（內存氣體 <span class="math inline">\(P \ge 2\text{ kg/cm}^2\)</span> 且 <span class="math inline">\(V \ge 0.04\text{ m}^3\)</span>，空氣 <span class="math inline">\(&lt; 50\)</span>）免安檢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. 高壓氣體特定設備</strong></td>
+<td style="text-align: left;">固定於地盤之高壓氣體製造（含儲存）設備及支持構造物（塔高 <span class="math inline">\(\ge 5\text{ m}\)</span> 或儲槽 <span class="math inline">\(\ge 300\text{ m}^3\)</span> / <span class="math inline">\(3\text{ t}\)</span>），且設計壓力 <span class="math inline">\(P \times V &gt; 0.04\)</span></td>
+<td style="text-align: left;">泵／壓縮機容器、緩衝器、計測濾器、空調容器、<span class="math inline">\(35^\circ\text{C}\)</span> 時 <span class="math inline">\(P \le 50\text{ kg/cm}^2\)</span> 之空壓裝置、高壓氣體容器</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>6. 高壓氣體容器</strong></td>
+<td style="text-align: left;">灌裝高壓氣體，<strong>相對於地面可移動</strong>，內容積 <span class="math inline">\(V \ge 500\text{ 公升}\)</span>（<span class="math inline">\(0.5\text{ m}^3\)</span>）者（如槽車、大型鋼瓶）</td>
+<td style="text-align: left;">未密閉容器、<span class="math inline">\(35^\circ\text{C}\)</span> 時 <span class="math inline">\(P \le 50\text{ kg/cm}^2\)</span> 空壓容器、未滿 500 公升鋼瓶</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="什麼是高壓氣體高壓則第-2-條四大定義" class="level3">
+<h3 class="anchored" data-anchor-id="什麼是高壓氣體高壓則第-2-條四大定義">4.3 什麼是「高壓氣體」？（高壓則第 2 條四大定義）</h3>
+<ol type="1">
+<li><strong>壓縮氣體（不含乙炔）</strong>：
+<ul>
+<li>常用溫度下，表壓力 <span class="math inline">\(P \ge \mathbf{10\text{ kg/cm}^2}\)</span>；<strong>或</strong>溫度在 <span class="math inline">\(35^\circ\text{C}\)</span> 時之壓力可達 <span class="math inline">\(\mathbf{10\text{ kg/cm}^2}\)</span> 以上者。（<em>壓縮空氣於</em> <span class="math inline">\(35^\circ\text{C}\)</span> 時達 <span class="math inline">\(50\text{ kg/cm}^2\)</span> 以上才受高壓則全部適用）</li>
+</ul></li>
+<li><strong>壓縮乙炔氣</strong>：
+<ul>
+<li>常用溫度下，表壓力 <span class="math inline">\(P \ge \mathbf{2\text{ kg/cm}^2}\)</span>；<strong>或</strong>溫度在 <span class="math inline">\(15^\circ\text{C}\)</span> 時之壓力可達 <span class="math inline">\(\mathbf{2\text{ kg/cm}^2}\)</span> 以上者。（<em>乙炔極不穩定，基準溫度為</em> <span class="math inline">\(15^\circ\text{C}\)</span>、壓力 <span class="math inline">\(2\text{ kg/cm}^2\)</span>）</li>
+</ul></li>
+<li><strong>液化氣體</strong>：
+<ul>
+<li>常用溫度下，表壓力 <span class="math inline">\(P \ge \mathbf{2\text{ kg/cm}^2}\)</span>；<strong>或</strong>壓力達 <span class="math inline">\(\mathbf{2\text{ kg/cm}^2}\)</span> 時之溫度在 <span class="math inline">\(35^\circ\text{C}\)</span> 以下者（如液化石油氣 LPG、液氨）。</li>
+</ul></li>
+<li><strong>特殊指定液化氣體</strong>：
+<ul>
+<li>溫度在 <span class="math inline">\(35^\circ\text{C}\)</span> 時，壓力超過 <span class="math inline">\(\mathbf{0\text{ kg/cm}^2}\)</span>（即沸點低於 <span class="math inline">\(35^\circ\text{C}\)</span>）之<strong>液化氰化氫、液化溴甲烷、液化環氧乙烷</strong>。</li>
+</ul></li>
+</ol>
+</section>
+<section id="危險性設備全生命週期檢查流程" class="level3">
+<h3 class="anchored" data-anchor-id="危險性設備全生命週期檢查流程">4.4 危險性設備全生命週期檢查流程</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/06_equipment_inspection_flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="危險性設備全生命週期檢查流程圖"><img src="images/06_equipment_inspection_flow.png" class="img-fluid figure-img" style="width:100.0%" alt="危險性設備全生命週期檢查流程圖"></a></p>
+<figcaption>危險性設備全生命週期檢查流程圖</figcaption>
+</figure>
+</div>
+</section>
+<section id="危險性設備定期檢查年限與開放延長規定" class="level3">
+<h3 class="anchored" data-anchor-id="危險性設備定期檢查年限與開放延長規定">4.5 危險性設備「定期檢查年限與開放延長」規定</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">設備種類</th>
+<th style="text-align: left;">一般定期檢查期限（屆滿前 1 個月申請）</th>
+<th style="text-align: left;">符合特定條件之延長與替代檢查規定（安檢則 §84、§107～109、§133、§155）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>鍋爐</strong></td>
+<td style="text-align: left;">合格證效期 <strong>1 年</strong>（內、外部檢查每年 1 次）</td>
+<td style="text-align: left;">● <strong>連續生產程序所附屬鍋爐</strong>或<strong>發電用鍋爐</strong>：內部檢查得延長為 <strong>2 年 1 次</strong><br>● 發電容量 <strong>2 萬瓩（kW）以上</strong>發電鍋爐：外部檢查得隨同內部檢查延長為 <strong>2 年 1 次</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>第一種壓力容器</strong></td>
+<td style="text-align: left;">合格證效期 <strong>1 年</strong>（第一次定檢為 1 年後）</td>
+<td style="text-align: left;">● <strong>連續生產程序所附屬</strong>或<strong>發電鍋爐附屬</strong>之一壓：內部檢查延長為 <strong>2 年 1 次</strong>（2 萬 kW 以上發電附屬一壓：內、外部均延長為 2 年 1 次）<br>● 免設人孔、內存觸媒／分子篩、連續製程無法分隔者：得申請<strong>延長內檢或替代檢查</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>高壓氣體特定設備</strong></td>
+<td style="text-align: left;">合格證效期 <strong>1 年</strong></td>
+<td style="text-align: left;">● 冷箱、平底低溫儲槽（液氧／液氮／液氬）、內存觸媒、連續製程無法分隔、隔膜式儲槽等：得申請<strong>延長內檢或替代檢查</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>高壓氣體容器</strong></td>
+<td style="text-align: left;">依製造日起算年齡分級：<br>● <strong>未滿 15 年</strong>：每 <strong>5 年</strong> 1 次<br>● <strong>15 年以上未滿 20 年</strong>：每 <strong>2 年</strong> 1 次<br>● <strong>20 年以上</strong>：每 <strong>1 年</strong> 1 次</td>
+<td style="text-align: left;">● <strong>無縫高壓氣體容器</strong>：內、外部檢查均為每 <strong>5 年</strong> 1 次<br>● <strong>固定於車輛之容器（槽車）</strong>：內部依年齡（5/2/1 年），<strong>外部檢查每年 1 次</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="第-4-章-歷屆乙級檢定精選題" class="level3">
+<h3 class="anchored" data-anchor-id="第-4-章-歷屆乙級檢定精選題">4.6 第 4 章 歷屆乙級檢定精選題</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>📝 歷屆術科精選（101 安師／10607 乙員／高壓氣體計算）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>題目 1（問答題）</strong>：依《危險性機械及設備安全檢查規則》規定，<strong>鍋爐</strong>有哪些情事者，應由所有人或雇主向檢查機構申請<strong>重新檢查</strong>？（請列出 5 項）</p>
+<p><strong>題目 2（計算題）</strong>：車架固定有一內容積 <strong>10 立方公尺</strong>容器之槽車，灌裝有比重 <strong>0.67</strong> 之液氨 <strong>2,500 公斤</strong>，該容器依《高壓氣體勞工安全規則》規定之<strong>儲存能力</strong>為若干？至少應再灌裝多少公斤才屬<strong>灌氣容器</strong>？</p>
+<details>
+<summary>
+<strong>👉 點擊展開參考解答與得分關鍵</strong>
+</summary>
+<ul>
+<li><strong>題目 1 解析（安檢則第 89 條，任列 5 項）</strong>：<br>
+① 從<strong>外國進口</strong>者；② 構造、重新、竣工或定期檢查合格後，經<strong>閒置 1 年以上</strong>，擬裝設或恢復使用者；③ 經<strong>禁止使用</strong>，擬恢復使用者；④ 固定式鍋爐<strong>遷移裝置地點</strong>而重新裝設者；⑤ 擬<strong>提升最高使用壓力</strong>者；⑥ 擬<strong>變更傳熱面積</strong>者。</li>
+<li><strong>題目 2 解析（高壓則第 2、11 條）</strong>：
+<ul>
+<li>液化氣體儲存能力 <span class="math inline">\(W = 0.9 \times d \times V_L = 0.9 \times 0.67 \times (10 \times 1000) =\)</span> <strong>6,030 公斤</strong>。</li>
+<li>灌氣容器指灌裝質量達儲存能力 <strong>1/2 以上</strong>（<span class="math inline">\(6030 \div 2 = 3,015\text{ kg}\)</span>），故至少應再灌裝 <span class="math inline">\(3,015 - 2,500 =\)</span> <strong>515 公斤</strong>。</li>
+</ul></li>
+</ul>
+</details>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="第-5-章危險性設備之安全管理" class="level2">
+<h2 class="anchored" data-anchor-id="第-5-章危險性設備之安全管理">第 5 章：危險性設備之安全管理</h2>
+<section id="鍋爐與第一種壓力容器操作人員與作業主管" class="level3">
+<h3 class="anchored" data-anchor-id="鍋爐與第一種壓力容器操作人員與作業主管">5.1 鍋爐與第一種壓力容器「操作人員與作業主管」</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">管理角色</th>
+<th style="text-align: left;">鍋爐（鍋壓則 §14～15；訓練則 §13 附表 11）</th>
+<th style="text-align: left;">第一種壓力容器（鍋壓則 §26～29）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>專任操作人員</strong></td>
+<td style="text-align: left;">運轉中應僱用<strong>專任操作人員</strong>，不得使其從事與鍋爐操作無關之工作；按傳熱面積（<span class="math inline">\(HS\)</span>）分三級：<br>● <strong>甲級</strong>：<span class="math inline">\(HS \ge 500\text{ m}^2\)</span><br>● <strong>乙級</strong>：<span class="math inline">\(50\text{ m}^2 \le HS &lt; 500\text{ m}^2\)</span><br>● <strong>丙級</strong>：<span class="math inline">\(HS &lt; 50\text{ m}^2\)</span></td>
+<td style="text-align: left;">運轉中應僱用<strong>專任操作人員</strong>（經第一種壓力容器操作人員訓練合格或技能檢定合格），不得使其從事無關之工作</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>作業主管指派條件</strong></td>
+<td style="text-align: left;">同一鍋爐房或設置場所設有 <strong>2 座以上</strong>鍋爐者，應指派鍋爐作業主管（<strong>現行法已刪除「操作人員 2 人以上」門檻</strong>）</td>
+<td style="text-align: left;">同一作業場所設有 <strong>2 座以上</strong>第一種壓力容器者，應指派作業主管（<strong>業務執行紀錄及簽認表單保存 3 年備查</strong>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>作業主管資格與職責</strong></td>
+<td style="text-align: left;">按<strong>各鍋爐傳熱面積合計值</strong>決定等級（全屬貫流式者，500 以上得由乙級擔任、50～500 得由丙級擔任）；負責指揮、監督操作、管理及異常處置</td>
+<td style="text-align: left;">具第一種壓力容器操作人員資格及相當專業知識經驗；初次使用、變更操作方法或變更內容物種類時，事前告知勞工並由作業主管指揮監督</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="鍋爐安全閥吹洩倍率與鍋爐房安全距離" class="level3">
+<h3 class="anchored" data-anchor-id="鍋爐安全閥吹洩倍率與鍋爐房安全距離">5.2 鍋爐安全閥吹洩倍率與鍋爐房安全距離</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/07_safety_valves_distances.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="鍋爐安全閥設定與鍋爐房安全距離圖解"><img src="images/07_safety_valves_distances.png" class="img-fluid figure-img" style="width:100.0%" alt="鍋爐安全閥設定與鍋爐房安全距離圖解"></a></p>
+<figcaption>鍋爐安全閥設定與鍋爐房安全距離圖解</figcaption>
+</figure>
+</div>
+</section>
+<section id="鍋爐操作人員職責與清掃安全" class="level3">
+<h3 class="anchored" data-anchor-id="鍋爐操作人員職責與清掃安全">5.3 鍋爐操作人員職責與清掃安全</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">👨‍🔧 鍋爐操作人員 9 大法定職責（鍋壓則 §16）</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">🚧 進入鍋爐／壓力容器內部作業 5 大安全措施（鍋壓則 §23、§31）</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<ol type="1">
+<li>監視<strong>壓力、水位、燃燒狀態</strong>等運轉動態。</li>
+<li>避免發生<strong>急劇負荷變動</strong>之現象。</li>
+<li>防止壓力上升超過最高使用壓力。</li>
+<li>保持壓力表、安全閥等安全裝置機能正常。</li>
+<li><strong>每日檢點水位測定裝置之機能 1 次以上</strong>。</li>
+<li>確保水質（符合 <strong>CNS 10231</strong>），適時化驗並<strong>沖放鍋爐水</strong>防止濃縮（人工沖放不得 1 人同時沖放 2 座以上）。</li>
+<li>保持給水裝置機能正常。</li>
+<li>檢點低水位燃燒遮斷、火焰檢出及自動控制裝置。</li>
+<li>發現有異狀時，即採取必要措施。</li>
+</ol>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<p>勞工進入鍋爐、燃燒室、煙道或第一種壓力容器內部從事清掃、修繕、保養時，雇主應辦理：</p>
+<ol type="1">
+<li>將鍋爐、燃燒室、煙道或容器<strong>適當冷卻</strong>。</li>
+<li>實施內部之<strong>通風換氣</strong>。</li>
+<li>內部使用之移動電線，應為<strong>可撓性雙重絕緣電纜</strong>（或同等以上絕緣效力強度）；移動電燈應裝設<strong>適當護罩</strong>。</li>
+<li>與其他使用中之鍋爐或壓力容器有管連通者，應<strong>確實隔斷或阻斷</strong>（盲板封閉）。</li>
+<li>置<strong>監視人員</strong>隨時保持連絡，有災害發生之虞時立即採取危害防止、通報、緊急應變及搶救措施。</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="第-5-章-歷屆乙級檢定精選題" class="level3">
+<h3 class="anchored" data-anchor-id="第-5-章-歷屆乙級檢定精選題">5.4 第 5 章 歷屆乙級檢定精選題</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>📝 歷屆術科高頻必考題（鍋壓則 §16、§23、§31）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>題目 1</strong>：依《鍋爐及壓力容器安全規則》規定，勞工進入鍋爐或其燃燒室、煙道（或第一種壓力容器）之內部，從事清掃、修繕、保養等作業時，雇主應辦理哪 <strong>5 項</strong>安全措施？</p>
+<p><strong>題目 2</strong>：某工廠同一鍋爐房內設有 3 座蒸汽鍋爐，傳熱面積分別為 <span class="math inline">\(200\text{ m}^2\)</span>、<span class="math inline">\(250\text{ m}^2\)</span> 與 <span class="math inline">\(100\text{ m}^2\)</span>（僅僱用 1 名專任操作人員巡檢），請問該廠是否須指派「鍋爐作業主管」？若須指派，應具備何種等級資格？</p>
+<details>
+<summary>
+<strong>👉 點擊展開參考解答與得分關鍵</strong>
+</summary>
+<ul>
+<li><strong>題目 1 解析（鍋壓則第 23 條／第 31 條）</strong>：<br>
+① 適當冷卻；② 實施內部通風換氣；③ 內部移動電線採用可撓性雙重絕緣電纜，移動電燈裝設適當護罩；④ 與其他使用中之鍋爐或壓力容器有管連通者確實隔斷或阻斷；⑤ 置監視人員隨時保持連絡與緊急應變。</li>
+<li><strong>題目 2 解析（鍋壓則第 15 條）</strong>：
+<ul>
+<li>依現行《鍋壓則》第 15 條，同一鍋爐房設有 <strong>2 座以上</strong>鍋爐即應指派鍋爐作業主管（<strong>無須受限於操作人員 2 人以上</strong>）。</li>
+<li>合計總傳熱面積 <span class="math inline">\(= 200 + 250 + 100 = 550\text{ m}^2 \ge 500\text{ m}^2\)</span>，故應指派具備<strong>甲級鍋爐操作人員資格</strong>者擔任鍋爐作業主管。</li>
+</ul></li>
+</ul>
+</details>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="附錄考前關鍵數字總複習" class="level2">
+<h2 class="anchored" data-anchor-id="附錄考前關鍵數字總複習">附錄：考前關鍵數字總複習</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">考點類別</th>
+<th style="text-align: left;">關鍵法規數字</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>列管容量紅線</strong></td>
+<td style="text-align: left;">固起／移起／人字臂：<span class="math inline">\(\ge \mathbf{3\text{ t}}\)</span>（斯達卡 <span class="math inline">\(\ge \mathbf{1\text{ t}}\)</span>；<strong>115.12.23 起營建塔吊及載人移起不分容量全列管</strong>）；營建升降機：工地用全列管；營建提升機：導軌 <span class="math inline">\(\ge \mathbf{20\text{ m}}\)</span>；吊籠：載人全列管；高壓氣體容器：<span class="math inline">\(\ge \mathbf{500\text{ L}}\)</span>（<span class="math inline">\(0.5\text{ m}^3\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>合格證與紀錄年限</strong></td>
+<td style="text-align: left;">定期檢查申請：<strong>效期屆滿前 1 個月</strong>；起重機具／營建提升機效期：<strong>2 年</strong>；營建升降／吊籠／鍋爐／一壓／高特效期：<strong>1 年</strong>（特定連續製程或發電鍋爐延長為 <strong>2 年</strong>）；高容依年齡：<strong>5 年（</strong><span class="math inline">\(&lt;15\)</span>）／2 年（<span class="math inline">\(15\sim 20\)</span>）／1 年（<span class="math inline">\(\ge 20\)</span>）；荷重試驗與一壓主管簽認紀錄保存：<strong>3 年</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>荷重試驗倍率</strong></td>
+<td style="text-align: left;">固定式／移動式／人字臂：<span class="math inline">\(1.25 \times \text{額定荷重}\)</span>（<span class="math inline">\(&gt;200\text{ t}\)</span> 為 <span class="math inline">\(\text{額定荷重} + 50\text{ t}\)</span>）；安定性試驗：<span class="math inline">\(1.27 \times \text{額定荷重}\)</span>；營建升降／提升機：<span class="math inline">\(1.2 \times \text{積載荷重}\)</span>；吊籠與定期檢查：<span class="math inline">\(1.0 \times \text{荷重}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>安全裝置與係數</strong></td>
+<td style="text-align: left;">過捲預防裝置：間接式 <span class="math inline">\(\ge 0.25\text{ m}\)</span>、直動式 <span class="math inline">\(\ge 0.05\text{ m}\)</span>；升降機外門連鎖樓層差：<span class="math inline">\(\ge 7.5\text{ cm}\)</span>；吊掛安全係數：<strong>吊鉤</strong> <span class="math inline">\(\ge 4\)</span>、馬鞍環 <span class="math inline">\(\ge 5\)</span>、吊鏈 <span class="math inline">\(\ge 5(4)\)</span>、吊掛鋼索 <span class="math inline">\(\ge 6\)</span>、載人鋼索 <span class="math inline">\(\ge 10\)</span>；鋼索淘汰：<strong>一撚斷絲 10%、縮徑 7%</strong>；吊鏈淘汰：<strong>伸長 5%、縮徑 10%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>鍋爐安全與淨距</strong></td>
+<td style="text-align: left;">安全閥吹洩：<strong>第 1 具</strong> <span class="math inline">\(\le 1.00\)</span> 倍、第 2 具 <span class="math inline">\(\le 1.03\)</span> 倍、貫流鍋爐 <span class="math inline">\(\le 1.16\)</span> 倍；水位計檢點：<strong>每日 1 次以上</strong>；鍋爐房頂部淨距 <span class="math inline">\(\ge 1.2\text{ m}\)</span>、側方淨距 <span class="math inline">\(\ge 45\text{ cm}\)</span>（小型 <span class="math inline">\(30\text{ cm}\)</span>）、固體燃料 <span class="math inline">\(\ge 1.2\text{ m}\)</span>、液氣體燃料 <span class="math inline">\(\ge 2.0\text{ m}\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="貳教材問題研討參考解答" class="level1">
+<h1>貳、教材「問題研討」參考解答</h1>
+<p>本單元針對教材（P.701）所列之「問題研討」7 道題目，依據最新現行職業安全衛生法規編撰標準參考解答。建議同學先自行思考作答後，再展開參考解答核對得分關鍵。</p>
+<section id="問題-1解釋名詞1-吊升荷重-2-額定荷重-3-額定速率-4-積載荷重" class="level3">
+<h3 class="anchored" data-anchor-id="問題-1解釋名詞1-吊升荷重-2-額定荷重-3-額定速率-4-積載荷重">問題 1：解釋名詞：(1) 吊升荷重 (2) 額定荷重 (3) 額定速率 (4) 積載荷重</h3>
+<blockquote class="blockquote">
+<p><em>※註：原教材題目誤將第 4 小題重複印為「額定速率」，依歷屆考題與教材脈絡，此處併同補充「積載荷重」之完整定義。</em></p>
+</blockquote>
+<details>
+<summary>
+<strong>👉 點擊展開問題 1 參考解答</strong>
+</summary>
+<p>依據《起重升降機具安全規則》第 5 條至第 9 條規定，各名詞定義如下：</p>
+<ol type="1">
+<li><strong>吊升荷重（第 5 條）</strong>：
+<ul>
+<li><strong>一般起重機具</strong>：指依起重機具之構造及材質，所能吊升之最大荷重（包含吊鉤、抓斗等吊具之重量）。</li>
+<li><strong>具有伸臂之固定式起重機、移動式起重機或具有吊桿之人字臂起重桿</strong>：指依其伸臂或吊桿於最大傾斜角、最短長度及於伸臂之支點與吊運車位置為最接近時，分別計算所能承受之最大荷重。</li>
+</ul></li>
+<li><strong>額定荷重（第 6 條）</strong>：
+<ul>
+<li><strong>未具伸臂之固定式起重機或未具吊桿之人字臂起重桿</strong>：指自吊升荷重扣除吊鉤、抓斗等吊具之重量所得之荷重。</li>
+<li><strong>具有伸臂之固定式起重機、移動式起重機或具有吊桿之人字臂起重桿</strong>：指依其構造及材質、伸臂或吊桿之傾斜角、長度及伸臂或吊桿上吊運車之位置，決定其足以承受之最大荷重後，扣除吊鉤、抓斗等吊具之重量所得之荷重。</li>
+</ul></li>
+<li><strong>額定速率（第 8 條）</strong>：
+<ul>
+<li><strong>固定式起重機、移動式起重機或人字臂起重桿</strong>：指在額定荷重下，使其上升、直行、迴轉或橫行時之各該最高速率。</li>
+<li><strong>升降機、簡易提升機、營建用提升機或吊籠</strong>：指搬器在積載荷重下，使其上升之最高速率。</li>
+</ul></li>
+<li><strong>積載荷重（第 7 條，補充）</strong>：
+<ul>
+<li><strong>升降機、簡易提升機、營建用提升機或未具吊臂之吊籠</strong>：指依其構造及材質，於搬器上乘載人員或荷物上升之最大荷重。</li>
+<li><strong>具有吊臂之吊籠</strong>：指於其最小傾斜角狀態下，依其構造、材質，於其工作台上乘載人員或荷物上升之最大荷重。</li>
+</ul></li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-2某化學工廠擬於廠內增設汽電共生用鍋爐一座若該鍋爐屬職業安全衛生法所列之具有危險性之設備請回答下列問題" class="level3">
+<h3 class="anchored" data-anchor-id="問題-2某化學工廠擬於廠內增設汽電共生用鍋爐一座若該鍋爐屬職業安全衛生法所列之具有危險性之設備請回答下列問題">問題 2：某化學工廠擬於廠內增設汽電共生用鍋爐一座，若該鍋爐屬職業安全衛生法所列之「具有危險性之設備」，請回答下列問題：</h3>
+<ul>
+<li><strong>(1)</strong> 請列出該鍋爐於設計至使用前申請之檢查項目，並簡要說明申請該檢查之時機。</li>
+<li><strong>(2)</strong> 該鍋爐檢查合格證之最長有效期限幾年？該合格證未到有效期限前應申請何項檢查？</li>
+<li><strong>(3)</strong> 該鍋爐使用 2 年後，為提高其蒸汽產出量，修改鍋爐之燃燒裝置，該鍋爐應申請何項檢查？</li>
+<li><strong>(4)</strong> 若因市場需求不佳，停用該鍋爐超過 1 年，日後若欲使用該鍋爐，應申請何項檢查？</li>
+</ul>
+<details>
+<summary>
+<strong>👉 點擊展開問題 2 參考解答</strong>
+</summary>
+<p>依據《職業安全衛生法》第 16 條、《職業安全衛生法施行細則》第 24 條及《危險性機械及設備安全檢查規則》第 71 條至第 92 條規定：</p>
+<ol type="1">
+<li><strong>設計至使用前之檢查項目與申請時機</strong>（假設為國內新造，且非鉚釘製造）：
+<ul>
+<li><strong>型式檢查（第 71 條）</strong>：於鍋爐<strong>製造或修改前</strong>，由製造人向製造所在地檢查機構申請（同型式已取得合格證明者免除）。</li>
+<li><strong>熔接檢查（第 73 條）</strong>：取得型式檢查合格證明後，於<strong>鍋爐製造過程中施行熔接前</strong>，由製造人向製造所在地檢查機構申請。</li>
+<li><strong>構造檢查（第 74 條）</strong>：鍋爐本體製造完成後，於<strong>實施水壓（耐壓）試驗前</strong>（出廠前），由製造人向製造所在地檢查機構申請。</li>
+<li><strong>竣工檢查（第 81 條）</strong>：鍋爐於化學工廠<strong>安裝設置完成後、正式使用前</strong>，由雇主向設置所在地檢查機構申請。</li>
+<li><em>（註：若該鍋爐係自外國進口，則於進口後安裝前申請「重新檢查」，安裝完成後申請「竣工檢查」。）</em></li>
+</ul></li>
+<li><strong>合格證最長有效期限及屆滿前應申請之檢查</strong>：
+<ul>
+<li>鍋爐竣工檢查合格證之最長有效期限為 <strong>1 年</strong>（第 82 條）。</li>
+<li>有效期限屆滿前 <strong>1 個月</strong>，雇主應填具申請書向檢查機構（或中央主管機關指定之代行檢查機構）申請<strong>定期檢查</strong>（第 83 條）。</li>
+</ul></li>
+<li><strong>修改燃燒裝置應申請之檢查</strong>：
+<ul>
+<li>依據《危險性機械及設備安全檢查規則》第 92 條第 1 項第 3 款規定，鍋爐經修改致「<strong>燃燒裝置</strong>」有變動者，雇主應於修改前向檢查機構申請<strong>變更檢查</strong>。</li>
+</ul></li>
+<li><strong>停用超過 1 年後擬恢復使用應申請之檢查</strong>：
+<ul>
+<li>依據《危險性機械及設備安全檢查規則》第 89 條第 1 項第 2 款規定，鍋爐經檢查合格後，<strong>閒置 1 年以上</strong>，擬裝設或恢復使用者，雇主應向檢查機構申請<strong>重新檢查</strong>。</li>
+</ul></li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-3請說明鍋爐操作人員於操作鍋爐之過程中應注意事項" class="level3">
+<h3 class="anchored" data-anchor-id="問題-3請說明鍋爐操作人員於操作鍋爐之過程中應注意事項">問題 3：請說明鍋爐操作人員於操作鍋爐之過程中應注意事項。</h3>
+<details>
+<summary>
+<strong>👉 點擊展開問題 3 參考解答</strong>
+</summary>
+<p>依據《鍋爐及壓力容器安全規則》第 14 條、第 16 條及第 21 條規定，鍋爐操作人員於操作鍋爐過程中應實施下列事項：</p>
+<ol type="1">
+<li><strong>專任操作</strong>：鍋爐運轉中應專心從事鍋爐操作管理，不得從事與鍋爐操作無關之工作（第 14 條）。</li>
+<li><strong>監視運轉動態</strong>：隨時監視壓力、水位、燃燒狀態等運轉動態（第 16 條第 1 款）。</li>
+<li><strong>避免負荷急劇變動</strong>：穩定控制燃燒與蒸汽輸出，避免發生急劇負荷變動之現象（第 16 條第 2 款）。</li>
+<li><strong>防止超壓</strong>：防止鍋爐壓力上升超過最高使用壓力（第 16 條第 3 款）。</li>
+<li><strong>保持安全裝置機能正常</strong>：保持壓力表、安全閥及其他安全裝置之機能正常（第 16 條第 4 款）。</li>
+<li><strong>每日檢點水位測定裝置</strong>：每日檢點水位測定裝置（如玻璃水位計）之機能 <strong>1 次以上</strong>（第 16 條第 5 款）。</li>
+<li><strong>鍋爐水質管理與沖放</strong>：適時化驗鍋爐用水（符合 CNS 10231 標準），並適當實施沖放鍋爐水，防止鍋爐水之濃縮；且以人工方式沖放鍋爐水時，不得從事其他作業，亦不得單獨 1 人同時從事 2 座以上鍋爐之沖放工作（第 16 條第 6 款、第 21 條）。</li>
+<li><strong>保持給水裝置機能正常</strong>：確保給水泵、逆止閥等給水裝置機能正常運作，防止低水位乾燒（第 16 條第 7 款）。</li>
+<li><strong>檢點自動控制裝置</strong>：檢點及適當調整低水位燃燒遮斷裝置、火焰檢出裝置及其他自動控制裝置，以保持機能正常（第 16 條第 8 款）。</li>
+<li><strong>異常緊急處置</strong>：發現鍋爐有異狀時，應即採取必要之緊急應變措施（第 16 條第 9 款）。</li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-4依鍋爐及壓力容器安全規則規定勞工從事壓力容器之清掃修繕保養等作業時雇主應辦理事項為何" class="level3">
+<h3 class="anchored" data-anchor-id="問題-4依鍋爐及壓力容器安全規則規定勞工從事壓力容器之清掃修繕保養等作業時雇主應辦理事項為何">問題 4：依鍋爐及壓力容器安全規則規定，勞工從事壓力容器之清掃、修繕、保養等作業時，雇主應辦理事項為何？</h3>
+<details>
+<summary>
+<strong>👉 點擊展開問題 4 參考解答</strong>
+</summary>
+<p>依據《鍋爐及壓力容器安全規則》第 31 條規定，雇主對於勞工進入壓力容器內部，從事壓力容器之清掃、修繕、保養等作業時，應依下列規定辦理：</p>
+<ol type="1">
+<li><strong>適當冷卻</strong>：將壓力容器適當冷卻（避免高溫熱危害或燙傷）。</li>
+<li><strong>通風換氣</strong>：實施壓力容器內部之通風換氣（防止缺氧及有害氣體中毒，並應符合《缺氧症預防規則》及《職業安全衛生設施規則》局限空間作業規定）。</li>
+<li><strong>安全用電設備</strong>：壓力容器內部使用之移動電線，應為<strong>可撓性雙重絕緣電纜</strong>或具同等以上絕緣效力及強度者；移動電燈應裝設適當護罩（防止感電及燈泡破裂引發火災爆炸）。</li>
+<li><strong>管線確實隔斷</strong>：與其他使用中之鍋爐或壓力容器有管連通者，應確實隔斷或阻斷（例如使用盲板隔離並上鎖標示）。</li>
+<li><strong>設置監視人員與緊急應變</strong>：置監視人員隨時保持連絡，如有災害發生之虞時，立即採取危害防止、通報、緊急應變及搶救等必要措施。</li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-5危險性設備鍋爐及壓力容器重新檢查的要件" class="level3">
+<h3 class="anchored" data-anchor-id="問題-5危險性設備鍋爐及壓力容器重新檢查的要件">問題 5：危險性設備（鍋爐及壓力容器）重新檢查的要件？</h3>
+<details>
+<summary>
+<strong>👉 點擊展開問題 5 參考解答</strong>
+</summary>
+<p>依據《危險性機械及設備安全檢查規則》第 89 條（鍋爐）及第 114 條（第一種壓力容器）規定，鍋爐或第一種壓力容器有下列各款情事之一者，應由所有人或雇主向檢查機構申請<strong>重新檢查</strong>：</p>
+<ol type="1">
+<li><strong>從外國進口者</strong>。</li>
+<li><strong>構造檢查、重新檢查、竣工檢查或定期檢查合格後，經閒置 1 年以上，擬裝設或恢復使用者</strong>。</li>
+<li><strong>經禁止使用，擬恢復使用者</strong>。</li>
+<li><strong>遷移裝置地點而重新裝設者</strong>。</li>
+<li><strong>擬提升最高使用壓力者</strong>。</li>
+<li><strong>擬變更傳熱面積（鍋爐）或變更內容物種類（第一種壓力容器）者</strong>。</li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-6固定式起重機設置完成後1-應向所在地何種機構申請竣工檢查2-往後應向何種中央主管機關所指定之機構申請定期檢查" class="level3">
+<h3 class="anchored" data-anchor-id="問題-6固定式起重機設置完成後1-應向所在地何種機構申請竣工檢查2-往後應向何種中央主管機關所指定之機構申請定期檢查">問題 6：固定式起重機，設置完成後：(1) 應向所在地何種機構申請竣工檢查？(2) 往後應向何種中央主管機關所指定之機構申請定期檢查？</h3>
+<details>
+<summary>
+<strong>👉 點擊展開問題 6 參考解答</strong>
+</summary>
+<p>依據《職業安全衛生法》第 16 條第 1 項及《危險性機械及設備安全檢查規則》第 12 條、第 17 條規定：</p>
+<ol type="1">
+<li><strong>設置完成後（竣工檢查）</strong>：雇主應填具固定式起重機竣工檢查申請書及檢附相關書件，向設置所在地之<strong>勞動檢查機構</strong>（如勞動部職業安全衛生署各區職業安全衛生中心，或經授權之直轄市勞動檢查處、科學園區管理局、產業園區管理局等）申請竣工檢查。</li>
+<li><strong>往後定期檢查</strong>：檢查合格證有效期限屆滿前 1 個月，雇主應向中央主管機關（勞動部）指定之<strong>代行檢查機構</strong>（或勞動檢查機構）申請定期檢查。</li>
+</ol>
+</details>
+<hr>
+</section>
+<section id="問題-7依危險性機械及設備安全檢查規則規定鍋爐有那些情事者應由所有人或雇主向檢查機構申請重新檢查請列出-5-項" class="level3">
+<h3 class="anchored" data-anchor-id="問題-7依危險性機械及設備安全檢查規則規定鍋爐有那些情事者應由所有人或雇主向檢查機構申請重新檢查請列出-5-項">問題 7：依危險性機械及設備安全檢查規則規定，鍋爐有那些情事者，應由所有人或雇主向檢查機構申請重新檢查？（請列出 5 項）</h3>
+<details>
+<summary>
+<strong>👉 點擊展開問題 7 參考解答</strong>
+</summary>
+<p>依據《危險性機械及設備安全檢查規則》第 89 條第 1 項規定，鍋爐有下列各款情事之一者，應由所有人或雇主向檢查機構申請重新檢查（任選 5 項作答即可）：</p>
+<ol type="1">
+<li><strong>從外國進口者</strong>。</li>
+<li><strong>構造檢查、重新檢查、竣工檢查或定期檢查合格後，經閒置一年以上，擬裝設或恢復使用者</strong>。</li>
+<li><strong>經禁止使用，擬恢復使用者</strong>。</li>
+<li><strong>固定式鍋爐遷移裝置地點而重新裝設者</strong>。</li>
+<li><strong>擬提升最高使用壓力者</strong>。</li>
+<li><strong>擬變更傳熱面積者</strong>。</li>
+</ol>
+</details>
+<hr>
+</section>
+</section>
+<section id="參教材勘誤表最新修法對照" class="level1">
+<h1>參、教材勘誤表（最新修法對照）</h1>
+<p>本勘誤表係依據全國法規資料庫、勞動部職業安全衛生署（職安署）及相關代行檢查機構之最新現行法規進行校對，涵蓋<strong>《職業安全衛生法》（114年12月19日修正）</strong>、<strong>《危險性機械及設備安全檢查規則》（114年12月23日修正，部分條文自115年12月23日施行）</strong>、<strong>《起重升降機具安全規則》（109年8月20日修正）</strong>、<strong>《鍋爐及壓力容器安全規則》（103年7月1日修正）</strong>、<strong>《高壓氣體勞工安全規則》（111年9月14日修正）</strong>及<strong>《職業安全衛生教育訓練規則》（115年6月25日修正）</strong>等最新規定。</p>
+<section id="一法規依據與罰則修正最新修法動態" class="level3">
+<h3 class="anchored" data-anchor-id="一法規依據與罰則修正最新修法動態">一、法規依據與罰則修正（最新修法動態）</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">項次</th>
+<th style="text-align: left;">來源與頁碼</th>
+<th style="text-align: left;">原內容</th>
+<th style="text-align: left;">修正後內容</th>
+<th style="text-align: left;">修正原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">教材 P.664</td>
+<td style="text-align: left;">1. 致發生勞工死亡職業災害時，處<strong>3年以下有期徒刑、拘役或科或併科新台幣30萬元以下罰金</strong>。<br>2. 致發生3人以上罹災之重大職業災害時，處<strong>1年以下有期徒刑、拘役或科或併科新台幣18萬元以下罰金</strong>。<br>3. 違反第8條第1項等，處<strong>新台幣3萬元以上30萬元以下罰鍰</strong>。</td>
+<td style="text-align: left;">1. 違反第6條第1項或第16條第1項規定，致發生第37條第2項第1款（死亡）災害者，處<strong>五年以下有期徒刑、拘役或科或併科新臺幣一百五十萬元以下罰金</strong>（職安法第40條）。<br>2. 致發生第37條第2項第2款（3人以上罹災）災害者，處<strong>三年以下有期徒刑、拘役或科或併科新臺幣一百萬元以下罰金</strong>（職安法第41條）。<br>3. 違反第8條第1項者，處<strong>新臺幣十萬元以上一百萬元以下罰鍰</strong>（職安法第44條）；違反第15條或第28條第1項者，處<strong>新臺幣五萬元以上三百萬元以下罰鍰</strong>（職安法第43條）。</td>
+<td style="text-align: left;">114年12月19日修正《職業安全衛生法》，大幅提高刑事罰金與行政罰鍰額度，原教材所載之舊罰則金額及刑度已過期失效。</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">教材 P.701</td>
+<td style="text-align: left;">參考文獻：<br>1. 職業安全衛生法，108年，勞動部。<br>2. 危險性機械及設備安全檢查規則，105年，勞動部。<br>3. 起重升降機具安全規則，109年，勞動部。<br>4. 鍋爐及壓力容器安全規則，103年，勞動部。<br>5. 高壓氣體勞工安全規則，111年，勞動部。<br>6. 既有危險性機械及設備安全檢查規則，103年，勞動部。</td>
+<td style="text-align: left;">應更新法規最新修正年份：<br>1. 職業安全衛生法（民國114年12月19日修正）。<br>2. 危險性機械及設備安全檢查規則（民國114年12月23日修正）。<br>3. 起重升降機具安全規則（民國109年8月20日修正）。<br>4. 鍋爐及壓力容器安全規則（民國103年7月1日修正）。<br>5. 高壓氣體勞工安全規則（民國111年9月14日修正）。<br>6. 既有危險性機械及設備安全檢查規則（民國103年7月3日修正）。</td>
+<td style="text-align: left;">法規版本年份過舊，未反映114年底最新修正公布之《職業安全衛生法》及《危險性機械及設備安全檢查規則》。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="二危險性機械管理種類容量檢查與安全管理" class="level3">
+<h3 class="anchored" data-anchor-id="二危險性機械管理種類容量檢查與安全管理">二、危險性機械管理（種類、容量、檢查與安全管理）</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">項次</th>
+<th style="text-align: left;">來源與頁碼</th>
+<th style="text-align: left;">原內容</th>
+<th style="text-align: left;">修正後內容</th>
+<th style="text-align: left;">修正原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">教材 P.665</td>
+<td style="text-align: left;">危險性機械之種類與列管容量：<br>1. 固定式起重機：吊升荷重3公噸以上（斯達卡式1公噸以上）。<br>2. 移動式起重機：吊升荷重3公噸以上。<br>4. 營建用升降機：供營造施工用（積載荷重未規定）。</td>
+<td style="text-align: left;">依據114年12月23日修正之《危險性機械及設備安全檢查規則》第3條（115年12月23日施行）：<br>1. <strong>固定式起重機</strong>：<br>(1) <strong>塔式起重機</strong>（設置於營建工地供營造作業者）：<strong>無容量下限（全面納管）</strong>。<br>(2) 斯達卡式起重機：吊升荷重1公噸以上。<br>(3) 前二目以外之固定式起重機：吊升荷重3公噸以上。<br>2. <strong>移動式起重機</strong>：<br>(1) <strong>具有搭乘設備供乘載或吊升人員之移動式起重機</strong>：<strong>無容量下限（全面納管）</strong>。<br>(2) 前目以外之移動式起重機：吊升荷重3公噸以上。<br>4. <strong>營建用升降機</strong>：設置於營建工地，供營造施工使用之升降機。</td>
+<td style="text-align: left;">《危險性機械及設備安全檢查規則》第3條已將「設置於營建工地之塔式起重機」及「具有搭乘設備載人之移動式起重機」全面納入危險性機械列管，不再受3公噸下限限制。</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">教材 P.678</td>
+<td style="text-align: left;">固定式起重機搭乘設備防止墜落措施僅列出 a ～ e 五項，缺少「直結式搭乘設備」限制規定。</td>
+<td style="text-align: left;">須補充第 (6) 款（《起重升降機具安全規則》第19條第2項第6款）：「<strong>垂直高度超過二十公尺之高處作業，禁止使用直結式搭乘設備。但設有無線電通訊聯絡及作業監視或預防碰撞警報裝置者，不在此限。</strong>」</td>
+<td style="text-align: left;">109年8月20日《起重升降機具安全規則》第19條已增訂直結式搭乘設備限制，教材 P.678 漏列。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">教材 P.682</td>
+<td style="text-align: left;">吊籠部分第4點：「雇主使用勞工於吊籠工作台上作業時，應確實使勞工配戴<strong>安全帶</strong>及安全帽。」</td>
+<td style="text-align: left;">依據109年8月20日修正之《起重升降機具安全規則》第103條，應修正為：「應確實使勞工佩戴安全帽及符合國家標準 <strong>CNS 14253-1 同等以上規定之全身背負式安全帶</strong>。」</td>
+<td style="text-align: left;">教材未隨109年修法更新為「全身背負式安全帶（CNS 14253-1）」。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="三危險性設備管理鍋爐壓力容器高壓氣體" class="level3">
+<h3 class="anchored" data-anchor-id="三危險性設備管理鍋爐壓力容器高壓氣體">三、危險性設備管理（鍋爐、壓力容器、高壓氣體）</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">項次</th>
+<th style="text-align: left;">來源與頁碼</th>
+<th style="text-align: left;">原內容</th>
+<th style="text-align: left;">修正後內容</th>
+<th style="text-align: left;">修正原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">教材 P.695</td>
+<td style="text-align: left;">危險性設備檢查流程圖中文字誤植：<br>1. 「體積 <strong>0.5 m²</strong> 以下非車載型壓力容器免」<br>2. 「向<strong>代行檢察機構</strong>申請」</td>
+<td style="text-align: left;">1. 體積單位「0.5 <strong>m²</strong>」應修正為「0.5 <strong>m³</strong>」（或 500 公升）。<br>2. 錯別字「代行檢<strong>察</strong>機構」應修正為「代行檢<strong>查</strong>機構」。</td>
+<td style="text-align: left;">流程圖單位誤植（面積單位誤用為體積單位）及錯別字。</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">教材 P.696</td>
+<td style="text-align: left;">鍋爐安全管理第3點：「同一作業場所或同一機組設置之鍋爐，其操作人員如有<strong>2人以上</strong>者。應依鍋爐之傳熱面積合計值，指派甲級、乙級或丙級鍋爐作業主管…」</td>
+<td style="text-align: left;">依據《鍋爐及壓力容器安全規則》第15條，應修正為：「雇主對於<strong>同一鍋爐房內或同一鍋爐設置場所中，設有二座以上鍋爐者</strong>，應依下列規定指派鍋爐作業主管…」</td>
+<td style="text-align: left;">現行法規（103年修正後）指派鍋爐作業主管之要件為「<strong>設有二座以上鍋爐</strong>」，而非舊法之「操作人員有2人以上」。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">教材 P.698</td>
+<td style="text-align: left;">第一種壓力容器安全管理第1點第3段：「同一作業場所或同一機組設置之第一種壓力容器，其操作人員如有<strong>2人以上</strong>者。應指派…擔任第一種壓力容器作業主管」</td>
+<td style="text-align: left;">依據《鍋爐及壓力容器安全規則》第27條，應修正為：「雇主對於<strong>同一作業場所中，設有二座以上第一種壓力容器者</strong>，應指派…擔任第一種壓力容器作業主管…」</td>
+<td style="text-align: left;">現行法規要件為「<strong>設有二座以上第一種壓力容器</strong>」。</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">教材 P.699</td>
+<td style="text-align: left;">1. 標題：「(三) <strong>高壓氣體特定設備</strong>」內文第3點結尾出現亂碼/錯植：「…承諾之風險控制<strong>宅熱媒鍋爐</strong>。」<br>2. 危險性設備檢查規則第126條之1規定：地下式液化天然氣儲槽等特殊構造設備，風險評估報告應送中央主管機關審查（114年12月23日修正為「風險評估報告及風險控制對策，應經<strong>設計者、製造者</strong>簽認」）。</td>
+<td style="text-align: left;">1. 刪除錯植文字「宅熱媒鍋爐」，修正為「<strong>評估、評估結果、風險控制對策及承諾之風險控制措施。</strong>」<br>2. 依114年12月23日修正之《危險性機械及設備安全檢查規則》第126條之1第2項第2款，將「規劃設計者或製造者」修正為「<strong>設計者、製造者</strong>」。</td>
+<td style="text-align: left;">錯植亂碼（「宅熱媒鍋爐」），未更新114年底最新修正文字。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="參考資料與官方查詢連結" class="level2">
+<h2 class="anchored" data-anchor-id="參考資料與官方查詢連結">📚 參考資料與官方查詢連結</h2>
+<ol type="1">
+<li>勞動部（2025年12月19日）。<strong>職業安全衛生法</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001</a></li>
+<li>勞動部（2020年2月27日）。<strong>職業安全衛生法施行細則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060002" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060002</a></li>
+<li>勞動部（2025年12月23日）。<strong>危險性機械及設備安全檢查規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060039" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060039</a></li>
+<li>勞動部（2020年8月20日）。<strong>起重升降機具安全規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060013" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060013</a></li>
+<li>勞動部（2014年7月1日）。<strong>鍋爐及壓力容器安全規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060011" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060011</a></li>
+<li>勞動部（2022年9月14日）。<strong>高壓氣體勞工安全規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060030" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060030</a></li>
+<li>勞動部（2026年6月30日）。<strong>職業安全衛生設施規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009</a></li>
+<li>勞動部（2026年6月25日）。<strong>職業安全衛生教育訓練規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060010" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060010</a></li>
+<li>勞動部（2014年7月3日）。<strong>既有危險性機械及設備安全檢查規則</strong>。全國法規資料庫。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060053" class="uri">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060053</a></li>
+<li>勞動部職業安全衛生署（2026年）。<strong>預防職災！最新修正！危險性機械及設備安全檢查規則 QA 一次看</strong>。勞動部職業安全衛生署全球資訊網。<a href="https://www.osha.gov.tw/" class="uri">https://www.osha.gov.tw/</a></li>
+<li>何明信（2026年）。<strong>危險性機械管理數位互動教材</strong>。<a href="https://peter7336959.github.io/HME/machine.html" class="uri">https://peter7336959.github.io/HME/machine.html</a></li>
+<li>何明信（2026年）。<strong>危險性設備管理數位互動教材</strong>。<a href="https://peter7336959.github.io/HME/equipment.html" class="uri">https://peter7336959.github.io/HME/equipment.html</a></li>
+</ol>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> 回到顶部</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>製作者：何明信老師2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
