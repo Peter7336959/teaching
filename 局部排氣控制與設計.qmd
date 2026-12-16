@@ -29,8 +29,35 @@ format:
     background-transition: fade
     width: 100%
     height: 800
-    css: style/custom.css
-    
+    css: style/slides.css
+    include-after-body:
+      text: |
+        <script>
+        window.addEventListener("load", function () {
+          const timerBox = document.createElement("div");
+          timerBox.id = "lecture-timer-widget";
+          timerBox.innerHTML = '<span id="live-clock">--:--:--</span><span class="divider">|</span><span>講課計時：<strong id="elapsed-time">00:00</strong></span><button id="timer-reset-btn" type="button" title="重設計時器">↺</button>';
+          document.body.appendChild(timerBox);
+
+          let startTime = Date.now();
+          function updateClockAndTimer() {
+            const now = new Date();
+            document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
+            const diffSec = Math.floor((Date.now() - startTime) / 1000);
+            const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+            const secs = String(diffSec % 60).padStart(2, "0");
+            document.getElementById("elapsed-time").textContent = mins + ":" + secs;
+          }
+
+          setInterval(updateClockAndTimer, 1000);
+          updateClockAndTimer();
+
+          document.getElementById("timer-reset-btn").addEventListener("click", function () {
+            startTime = Date.now();
+            updateClockAndTimer();
+          });
+        });
+        </script>
 bibliography: references.bib
 ---
 
@@ -485,17 +512,17 @@ Common processes , sources and possible controls (see HSG 258 Table 2)
   - 外裝型氣罩**加上凸緣**。
 - **捕集風速：**在有害物發生源處所需之氣流速率(抽進氣罩內)
 
-+--------------------------------+----------------------------+-----------------+
-| 有害物雲團逸散方式             | 製程例                     | 捕集風速m/s     |
-+================================+============================+=================+
-| 以很少能量的方式進入空氣中     | **蒸發**、來自電鍍槽之霧滴 | 0.25～0.5       |
-+--------------------------------+----------------------------+-----------------+
-| 以低能量的方式進入空氣中       | **焊接**、焊錫、轉移液體   | 0.5～1.0        |
-+--------------------------------+----------------------------+-----------------+
-| 以溫和能量的方式進入空氣中     | 碎石、**塗布**             | 1.0～2.5        |
-+--------------------------------+----------------------------+-----------------+
-| 以高能量的方式進入空氣中\*     | **切割、噴砂、打磨**       | 2.5～\>10       |
-+--------------------------------+----------------------------+-----------------+
++----------------------------+----------------------------+----------------+
+| 有害物雲團逸散方式         | 製程例                     | 捕集風速m/s    |
++============================+============================+================+
+| 以很少能量的方式進入空氣中 | **蒸發**、來自電鍍槽之霧滴 | 0.25～0.5      |
++----------------------------+----------------------------+----------------+
+| 以低能量的方式進入空氣中   | **焊接**、焊錫、轉移液體   | 0.5～1.0       |
++----------------------------+----------------------------+----------------+
+| 以溫和能量的方式進入空氣中 | 碎石、**塗布**             | 1.0～2.5       |
++----------------------------+----------------------------+----------------+
+| 以高能量的方式進入空氣中\* | **切割、噴砂、打磨**       | 2.5～\>10      |
++----------------------------+----------------------------+----------------+
 
 > \*這類型的有害物雲團是難以用外裝型氣罩控制的。
 
@@ -776,6 +803,7 @@ Common processes , sources and possible controls (see HSG 258 Table 2)
 - **標準狀態假設**：在一般溫濕度及大氣壓力下（即 20°C，70% 相對濕度，1 大氣壓），空氣密度約為 $1.2 \text{ kg/m}^3$。
 
 - **工程轉換公式**：代入密度後，動壓與風速（m/s）的關係可簡化為我們在現場最常使用的經驗公式：
+
   - $V = 4.04 \sqrt{VP}$
 
   - $VP = \left(\frac{V}{4.04}\right)^2$

@@ -1,0 +1,266 @@
+/* =========================================================
+   Quarto RevealJS 課堂投影教學樣式表 (slides.css)
+   專為大教室高對比投影 (30px+ 基準字級) 與單頁 PDF 列印設計
+   ========================================================= */
+
+:root {
+  --bg-slide: #f8fafc;
+  --navy-primary: #0f294a;
+  --teal-accent: #0d7377;
+  --amber-warn: #b45309;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+  --card-bg: #ffffff;
+}
+
+.reveal {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-size: 30px;
+  color: var(--text-main);
+  background-color: var(--bg-slide);
+}
+
+.reveal .slides section {
+  text-align: left;
+  padding: 28px 44px;
+  box-sizing: border-box;
+}
+
+/* 封面投影片樣式 */
+.reveal .slides section.title-slide,
+.reveal .slides section:first-child {
+  background: white;
+  color: #ffffff;
+  text-align: left;
+  padding: 60px 70px;
+}
+
+.reveal .slides section:first-child h1.title {
+  font-size: 2.05em;
+  font-weight: 800;
+  color: black;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.reveal .slides section:first-child p.subtitle {
+  font-size: 1.15em;
+  color: darkblue;
+  margin-bottom: 40px;
+}
+
+.reveal .slides section:first-child .quarto-title-authors,
+.reveal .slides section:first-child p.date,
+.reveal .slides section:first-child p.institute {
+  font-size: 0.95em;
+  color: black;
+  margin: 6px 0;
+}
+
+/* 標題層級 */
+.reveal h2 {
+  font-size: 1.48em;
+  font-weight: 800;
+  color: var(--navy-primary);
+  border-bottom: 4px solid var(--teal-accent);
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
+
+.reveal h3 {
+  font-size: 1.12em;
+  font-weight: 700;
+  color: var(--teal-accent);
+  margin-bottom: 14px;
+}
+
+.reveal h4 {
+  font-size: 1.02em;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 10px;
+}
+
+/* 條列與內文 */
+.reveal ul, .reveal ol {
+  margin-left: 1.1em;
+  line-height: 1.48;
+}
+
+.reveal li {
+  margin-bottom: 12px;
+  color: var(--navy-primary);
+
+}
+
+.reveal strong {
+  color: var(--navy-primary);
+}
+
+/* 模組化卡片與網格 */
+.card-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-left: 7px solid var(--navy-primary);
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.card-teal {
+  border-left-color: var(--teal-accent);
+}
+
+.card-accent {
+  border-left-color: #2563eb;
+}
+
+.card-warn {
+  border-left-color: var(--amber-warn);
+  background: #fffbeb;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.step-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 6px solid var(--teal-accent);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 0.92em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 提示框 (Callouts) */
+.callout-info, .callout-tip {
+  background: #eff6ff;
+  border-left: 7px solid #2563eb;
+  padding: 16px 22px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 0.96em;
+}
+
+.callout-tip {
+  background: #f0fdfa;
+  border-left-color: var(--teal-accent);
+  margin-top: 18px;
+}
+
+/* 表格樣式 */
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84em;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.reveal table th {
+  background-color: var(--navy-primary);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px 14px;
+  border: 1px solid #1e3a5f;
+}
+
+.reveal table td {
+  padding: 11px 14px;
+  border: 1px solid var(--border-subtle);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.reveal table tr:nth-child(even) td {
+  background-color: #f1f5f9;
+}
+
+/* 參考文獻 APA 格式清單 (懸掛縮排) */
+.ref-list ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+  font-size: 0.76em;
+  line-height: 1.42;
+}
+
+.ref-list li {
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 8px;
+  font-family: "Times New Roman", "Noto Sans TC", serif;
+}
+
+/* 左下角即時時鐘與講課計時器（向右挪移避開 Quarto 內建選單鈕） */
+#lecture-timer-widget {
+  position: fixed;
+  bottom: 14px;
+  left: 72px;
+  z-index: 900;
+  background: rgba(15, 41, 74, 0.88);
+  color: #f8fafc;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Consolas", "Noto Sans TC", monospace;
+}
+
+#lecture-timer-widget .divider {
+  opacity: 0.5;
+}
+
+#timer-reset-btn {
+  background: transparent;
+  color: #bae6fd;
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* =========================================================
+   PDF 匯出列印防分頁規則 (單頁投影片完整不切斷)
+   ========================================================= */
+@media print {
+  #lecture-timer-widget,
+  .reveal .controls,
+  .reveal .progress {
+    display: none !important;
+  }
+
+  .reveal .slides section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+}

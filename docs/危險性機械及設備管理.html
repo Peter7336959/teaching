@@ -6,13 +6,13 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/quarto-contrib/videojs/video.min.js"></script>
 <link href="site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="講師：何明信">
   <meta name="dcterms.date" content="2026-10-11">
@@ -42,7 +42,7 @@
     }
   </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
-  <link rel="stylesheet" href="style/custom.css">
+  <link rel="stylesheet" href="style/slides.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -1361,8 +1361,8 @@
 <h2>壓力容器安全閥及其他附屬品管理</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 26%">
-<col style="width: 73%">
+<col style="width: 20%">
+<col style="width: 79%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1571,8 +1571,8 @@
 <h2>高壓氣體的定義</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 28%">
-<col style="width: 71%">
+<col style="width: 23%">
+<col style="width: 76%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1983,8 +1983,8 @@
 <h2>適用範圍</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 74%">
+<col style="width: 21%">
+<col style="width: 78%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2765,6 +2765,32 @@
         }
       });
       </script>
+    <script>
+    window.addEventListener("load", function () {
+      const timerBox = document.createElement("div");
+      timerBox.id = "lecture-timer-widget";
+      timerBox.innerHTML = '<span id="live-clock">--:--:--</span><span class="divider">|</span><span>講課計時：<strong id="elapsed-time">00:00</strong></span><button id="timer-reset-btn" type="button" title="重設計時器">↺</button>';
+      document.body.appendChild(timerBox);
+
+      let startTime = Date.now();
+      function updateClockAndTimer() {
+        const now = new Date();
+        document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
+        const diffSec = Math.floor((Date.now() - startTime) / 1000);
+        const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+        const secs = String(diffSec % 60).padStart(2, "0");
+        document.getElementById("elapsed-time").textContent = mins + ":" + secs;
+      }
+
+      setInterval(updateClockAndTimer, 1000);
+      updateClockAndTimer();
+
+      document.getElementById("timer-reset-btn").addEventListener("click", function () {
+        startTime = Date.now();
+        updateClockAndTimer();
+      });
+    });
+    </script>
     <script>videojs(video_shortcode_videojs_video1);</script>
     <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {

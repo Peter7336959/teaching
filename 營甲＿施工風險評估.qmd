@@ -28,7 +28,35 @@ format:
     background-transition: fade
 #    width: 1050
 #    height: 720
-    css: style/custom.css
+    css: style/slides.css
+    include-after-body:
+      text: |
+        <script>
+        window.addEventListener("load", function () {
+          const timerBox = document.createElement("div");
+          timerBox.id = "lecture-timer-widget";
+          timerBox.innerHTML = '<span id="live-clock">--:--:--</span><span class="divider">|</span><span>講課計時：<strong id="elapsed-time">00:00</strong></span><button id="timer-reset-btn" type="button" title="重設計時器">↺</button>';
+          document.body.appendChild(timerBox);
+
+          let startTime = Date.now();
+          function updateClockAndTimer() {
+            const now = new Date();
+            document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
+            const diffSec = Math.floor((Date.now() - startTime) / 1000);
+            const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+            const secs = String(diffSec % 60).padStart(2, "0");
+            document.getElementById("elapsed-time").textContent = mins + ":" + secs;
+          }
+
+          setInterval(updateClockAndTimer, 1000);
+          updateClockAndTimer();
+
+          document.getElementById("timer-reset-btn").addEventListener("click", function () {
+            startTime = Date.now();
+            updateClockAndTimer();
+          });
+        });
+        </script>
 ---
 
 ## 講師簡介

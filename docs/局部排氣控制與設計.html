@@ -59,7 +59,7 @@
       margin-left: 2em;
     }  </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
-  <link rel="stylesheet" href="style/custom.css">
+  <link rel="stylesheet" href="style/slides.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -722,8 +722,8 @@ Peter Ho.
 </ul>
 <table class="caption-top" style="width:99%;">
 <colgroup>
-<col style="width: 40%">
-<col style="width: 35%">
+<col style="width: 38%">
+<col style="width: 38%">
 <col style="width: 22%">
 </colgroup>
 <thead>
@@ -2669,6 +2669,32 @@ Brown, James S., Terry Gordon, Owen Price, and Bahman Asgharian. 2013. <span>“
         }
       });
       </script>
+    <script>
+    window.addEventListener("load", function () {
+      const timerBox = document.createElement("div");
+      timerBox.id = "lecture-timer-widget";
+      timerBox.innerHTML = '<span id="live-clock">--:--:--</span><span class="divider">|</span><span>講課計時：<strong id="elapsed-time">00:00</strong></span><button id="timer-reset-btn" type="button" title="重設計時器">↺</button>';
+      document.body.appendChild(timerBox);
+
+      let startTime = Date.now();
+      function updateClockAndTimer() {
+        const now = new Date();
+        document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
+        const diffSec = Math.floor((Date.now() - startTime) / 1000);
+        const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+        const secs = String(diffSec % 60).padStart(2, "0");
+        document.getElementById("elapsed-time").textContent = mins + ":" + secs;
+      }
+
+      setInterval(updateClockAndTimer, 1000);
+      updateClockAndTimer();
+
+      document.getElementById("timer-reset-btn").addEventListener("click", function () {
+        startTime = Date.now();
+        updateClockAndTimer();
+      });
+    });
+    </script>
     <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {
       let previousOnload = window.onload;
