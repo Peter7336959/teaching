@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>危險性機械及設備｜檢查缺失照片教學圖庫</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent-mech: #d97706;
+      --accent-equip: #0284c7;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* 頁首區塊 */
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 28px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .source-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .source-badge a {
+      color: #bae6fd;
+      text-decoration: underline;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    /* 控制列：頁籤 + 搜尋 */
+    .controls-bar {
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    /* 狀態提示列 */
+    .status-bar {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 圖片網格 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 210px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover .img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .tag-mech {
+      background-color: var(--accent-mech);
+    }
+
+    .tag-equip {
+      background-color: var(--accent-equip);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filename-note {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .card-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* 空白 / 載入提示 */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 2px dashed #cbd5e1;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    /* Lightbox 燈箱模式 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 1000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+
+    .lb-img {
+      max-width: 90vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .lb-caption {
+      margin-top: 16px;
+      text-align: center;
+      color: #f8fafc;
+      max-width: 900px;
+    }
+
+    .lb-filename {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .lb-meta {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .lb-meta a {
+      color: #7dd3fc;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>危險性機械及設備｜檢查缺失照片教學圖庫</h1>
+        <div class="source-badge">
+          資料出處：<a href="https://www.aia.org.tw/site/media?tree_id=197" target="_blank" rel="noopener">https://www.aia.org.tw/site/media?tree_id=197</a>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" id="btnReloadGithub" title="重新從 GitHub 的 docs 目錄讀取兩個子資料夾">
+          重新載入 GitHub 圖庫
+        </button>
+        <label class="btn btn-outline" for="localFolderInput" title="本機離線測試或直接選取資料夾展示">
+          選取本機資料夾
+        </label>
+        <input type="file" id="localFolderInput" webkitdirectory multiple hidden />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="ALL">全部 (<span id="countAll">0</span>)</button>
+        <button class="tab-btn" data-category="危險性機械">危險性機械 (<span id="countMech">0</span>)</button>
+        <button class="tab-btn" data-category="危險性設備">危險性設備 (<span id="countEquip">0</span>)</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜尋檔名關鍵字（如：鋼索、安全閥、腐蝕）..." />
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="statusText">正在準備載入照片...</span>
+      <span>提示：點擊任一照片可全螢幕放大投影（支援 ← / → 鍵切換）</span>
+    </div>
+
+    <section class="gallery-grid" id="galleryGrid"></section>
+  </main>
+
+  <!-- Lightbox 全螢幕檢視 -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" title="關閉 (ESC)">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" title="上一張 (←)">&#10094;</button>
+    <img class="lb-img" id="lbImg" src="" alt="放大檢視" />
+    <button class="lb-nav lb-next" id="lbNext" title="下一張 (→)">&#10095;</button>
+    <div class="lb-caption">
+      <div class="lb-filename" id="lbFilename"></div>
+      <div class="lb-meta">
+        <span id="lbCategory"></span> ｜ 資料出處：
+        <a href="https://www.aia.org.tw/site/media?tree_id=197" target="_blank" rel="noopener">https://www.aia.org.tw/site/media?tree_id=197</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    統一資料出處：<a href="https://www.aia.org.tw/site/media?tree_id=197" target="_blank" rel="noopener">https://www.aia.org.tw/site/media?tree_id=197</a>
+  </footer>
+
+  <script>
+    /**
+     * =================================================================
+     * 【GitHub 設定區】
+     * 已預設讀取專案根目錄下的 docs/危險性機械 與 docs/危險性設備
+     * =================================================================
+     */
+    const GITHUB_CONFIG = {
+      owner: "",       // 例："peter7336959"（留空則自動從網址推斷）
+      repo: "",        // 例："aia-defects"（留空則自動從網址推斷）
+      branch: "main",  // 預設分支，通常為 "main" 或 "master"
+      basePath: "docs", // 照片所在的上層目錄
+      folders: ["危險性機械", "危險性設備"]
+    };
+
+    const IMAGE_EXT = /\.(jpg|jpeg|png|webp|gif|bmp)$/i;
+
+    let allPhotos = [];
+    let filteredPhotos = [];
+    let currentCategory = "ALL";
+    let currentIndex = 0;
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const statusText = document.getElementById("statusText");
+    const searchInput = document.getElementById("searchInput");
+
+    // 自動從 GitHub Pages 網址解析 owner 與 repo
+    function resolveGithubConfig() {
+      let { owner, repo, branch, basePath, folders } = GITHUB_CONFIG;
+      if (!owner || !repo) {
+        const host = window.location.hostname;
+        if (host.endsWith(".github.io")) {
+          owner = owner || host.replace(".github.io", "");
+          const pathParts = window.location.pathname.split("/").filter(Boolean);
+          repo = repo || (pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`);
+        }
+      }
+      return { owner, repo, branch, basePath, folders };
+    }
+
+    // 從 GitHub API 讀取 docs 底下兩個子資料夾內的照片
+    async function loadFromGithub() {
+      const { owner, repo, branch, basePath, folders } = resolveGithubConfig();
+      if (!owner || !repo) {
+        statusText.textContent = "目前為本機開啟模式：請點擊右上角「選取本機資料夾」載入照片，或上傳至 GitHub Pages 後自動讀取。";
+        renderEmpty("尚未連接 GitHub 儲存庫", "請將此 HTML 上傳至 GitHub Pages（並確認專案中存在 docs/危險性機械 與 docs/危險性設備），或直接點擊上方「選取本機資料夾」按鈕進行課堂展示。");
+        return;
+      }
+
+      statusText.textContent = `正在從 GitHub (${owner}/${repo}/${basePath}/) 讀取照片目錄...`;
+      allPhotos = [];
+
+      try {
+        for (const folder of folders) {
+          const fullPath = basePath ? `${basePath}/${folder}` : folder;
+          const encodedPath = fullPath.split("/").map(encodeURIComponent).join("/");
+          const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) continue;
+
+          const items = await res.json();
+          if (!Array.isArray(items)) continue;
+
+          items.forEach(item => {
+            if (item.type === "file" && IMAGE_EXT.test(item.name)) {
+              allPhotos.push({
+                name: item.name,
+                category: folder,
+                // 使用 download_url，無論 index.html 放在根目錄或 docs/ 下都能直接載入
+                url: item.download_url || `./${fullPath}/${encodeURIComponent(item.name)}`
+              });
+            }
+          });
+        }
+
+        if (allPhotos.length === 0) {
+          statusText.textContent = "未在 GitHub 指定資料夾中找到符合格式的圖片。";
+          renderEmpty("找不到照片", `請確認 ${owner}/${repo}（分支：${branch}）的 ${basePath}/ 目錄下存在「危險性機械」與「危險性設備」資料夾並包含圖片檔。`);
+        } else {
+          statusText.textContent = `已成功從 GitHub (${basePath}/) 載入 ${allPhotos.length} 張檢查缺失照片。`;
+          applyFilter();
+        }
+      } catch (err) {
+        statusText.textContent = "讀取 GitHub 目錄失敗，可改用「選取本機資料夾」按鈕。";
+        renderEmpty("無法連線至 GitHub API", "可能是網路問題或 API 請求次數達上限，請稍後再試或改用右上角「選取本機資料夾」。");
+      }
+    }
+
+    // 本機資料夾直接讀取（備援 / 離線教學）
+    document.getElementById("localFolderInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files);
+      allPhotos = [];
+
+      files.forEach(file => {
+        if (!IMAGE_EXT.test(file.name)) return;
+        const relPath = file.webkitRelativePath || "";
+        let category = "其他";
+        if (relPath.includes("危險性機械")) {
+          category = "危險性機械";
+        } else if (relPath.includes("危險性設備")) {
+          category = "危險性設備";
+        } else {
+          return;
+        }
+
+        allPhotos.push({
+          name: file.name,
+          category,
+          url: URL.createObjectURL(file)
+        });
+      });
+
+      if (allPhotos.length === 0) {
+        statusText.textContent = "所選資料夾中未找到「危險性機械」或「危險性設備」內的圖片。";
+        renderEmpty("未偵測到目標子資料夾圖片", "請選取 docs 資料夾（或包含「危險性機械」與「危險性設備」的上層目錄）。");
+      } else {
+        statusText.textContent = `已從本機資料夾載入 ${allPhotos.length} 張照片。`;
+        applyFilter();
+      }
+    });
+
+    // 更新統計數量與篩選
+    function applyFilter() {
+      const countAll = allPhotos.length;
+      const countMech = allPhotos.filter(p => p.category === "危險性機械").length;
+      const countEquip = allPhotos.filter(p => p.category === "危險性設備").length;
+
+      document.getElementById("countAll").textContent = countAll;
+      document.getElementById("countMech").textContent = countMech;
+      document.getElementById("countEquip").textContent = countEquip;
+
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      filteredPhotos = allPhotos.filter(photo => {
+        const matchCategory = currentCategory === "ALL" || photo.category === currentCategory;
+        const matchKeyword = !keyword || photo.name.toLowerCase().includes(keyword);
+        return matchCategory && matchKeyword;
+      });
+
+      renderGallery();
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      if (filteredPhotos.length === 0) {
+        renderEmpty("沒有符合篩選條件的照片", "請嘗試切換分類頁籤或清除搜尋關鍵字。");
+        return;
+      }
+
+      filteredPhotos.forEach((photo, idx) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        const tagClass = photo.category === "危險性機械" ? "tag-mech" : "tag-equip";
+
+        card.innerHTML = `
+          <div class="img-wrapper">
+            <img src="${photo.url}" alt="${photo.name}" loading="lazy" />
+            <span class="category-tag ${tagClass}">${photo.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="filename-note">${photo.name}</div>
+            <div class="card-hint">點擊放大投影檢視</div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openLightbox(idx));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function renderEmpty(title, desc) {
+      galleryGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </div>
+      `;
+    }
+
+    // 頁籤切換
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        applyFilter();
+      });
+    });
+
+    // 即時搜尋
+    searchInput.addEventListener("input", applyFilter);
+    document.getElementById("btnReloadGithub").addEventListener("click", loadFromGithub);
+
+    // Lightbox 操作
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbFilename = document.getElementById("lbFilename");
+    const lbCategory = document.getElementById("lbCategory");
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    function updateLightbox() {
+      const photo = filteredPhotos[currentIndex];
+      if (!photo) return;
+      lbImg.src = photo.url;
+      lbFilename.textContent = photo.name;
+      lbCategory.textContent = `[${photo.category}] (${currentIndex + 1} / ${filteredPhotos.length})`;
+    }
+
+    function showPrev() {
+      if (filteredPhotos.length === 0) return;
+      currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    function showNext() {
+      if (filteredPhotos.length === 0) return;
+      currentIndex = (currentIndex + 1) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", showPrev);
+    document.getElementById("lbNext").addEventListener("click", showNext);
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    });
+
+    // 頁面載入後自動嘗試從 GitHub 讀取
+    window.addEventListener("DOMContentLoaded", loadFromGithub);
+  </script>
+</body>
+</html>

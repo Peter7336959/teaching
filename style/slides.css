@@ -6,7 +6,7 @@
 :root {
   --bg-slide: #f8fafc;
   --navy-primary: #0f294a;
-  --teal-accent: #0d7377;
+  --teal-accent: lightgrey;
   --amber-warn: #b45309;
   --text-main: #1e293b;
   --text-muted: #475569;
@@ -39,14 +39,14 @@
 .reveal .slides section:first-child h1.title {
   font-size: 2.05em;
   font-weight: 800;
-  color: black;
+  color: #ffffff;
   line-height: 1.25;
   margin-bottom: 18px;
 }
 
 .reveal .slides section:first-child p.subtitle {
   font-size: 1.15em;
-  color: darkblue;
+  color: #bae6fd;
   margin-bottom: 40px;
 }
 
@@ -54,7 +54,7 @@
 .reveal .slides section:first-child p.date,
 .reveal .slides section:first-child p.institute {
   font-size: 0.95em;
-  color: black;
+  color: #e2e8f0;
   margin: 6px 0;
 }
 
@@ -90,8 +90,6 @@
 
 .reveal li {
   margin-bottom: 12px;
-  color: var(--navy-primary);
-
 }
 
 .reveal strong {
